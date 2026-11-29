@@ -4,8 +4,8 @@
 // Usage: php scripts/export-scenarios.php <path to the plugin> [output file]
 //
 // The plugin is the single source: this script only reads its scenario definitions, the English titles and
-// descriptions of its language file, and the family of each scenario as published in skills/ (the scenario headings
-// "## <title> (`<slug>`)" of each SKILL.md). It needs no Moodle installation.
+// descriptions of its language file, and the family of each scenario as published in skills/ (the list of scenarios of
+// each SKILL.md). It needs no Moodle installation.
 
 declare(strict_types=1);
 
@@ -63,13 +63,15 @@ foreach (glob($root . '/skills/*/SKILL.md') as $skillfile) {
         continue;
     }
     $name = preg_match('/^name:\s*["\']?([a-z0-9-]+)/m', $m[1], $n) ? $n[1] : basename(dirname($skillfile));
-    // Each scenario of a skill is a heading "## <title> (`<slug>`)" of its body.
-    if (!preg_match_all('/^## .*\(`([a-z0-9_]+)`\)\s*$/m', $text, $s) || !$s[1]) {
-        fwrite(STDERR, "ERROR: no scenario heading \"## <title> (`<slug>`)\" in $skillfile\n");
+    // Each scenario of a skill is a line "- [<title>](references/<file>) (`<slug>`, ...)" of its list of scenarios, or a
+    // heading "## <title> (`<slug>`)" in a skill without reference files.
+    $pattern = '/^(?:- \[[^\]]+\]\(references\/[^)]+\) \(`([a-z0-9_]+)`|## .*\(`([a-z0-9_]+)`\)\s*$)/m';
+    if (!preg_match_all($pattern, $text, $s, PREG_SET_ORDER) || !$s) {
+        fwrite(STDERR, "ERROR: no scenario line \"- [<title>](references/<file>) (`<slug>`\" in $skillfile\n");
         exit(1);
     }
-    foreach ($s[1] as $slug) {
-        $families[$slug] = $name;
+    foreach ($s as $match) {
+        $families[$match[1] !== '' ? $match[1] : $match[2]] = $name;
     }
 }
 

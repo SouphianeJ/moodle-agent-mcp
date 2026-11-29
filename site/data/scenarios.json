@@ -1,5 +1,5 @@
 {
-    "source": "local_mcpcourse 2.5.4",
+    "source": "local_mcpcourse 2.5.7",
     "count": 44,
     "scenarios": [
         {
@@ -93,17 +93,17 @@
         {
             "slug": "group_differentiation",
             "family": "moodle-communicate-and-organize",
-            "title": "Groups and extra time",
-            "summary": "Create groups and groupings, place their members, and give a group extra time on a quiz or an assignment.",
-            "goal": "Create groups and groupings, place members, and apply per-group quiz overrides or assignment extensions such as extra time.",
+            "title": "Groups and group extra time",
+            "summary": "Create groups and groupings, place their members, and give a whole group extra time on a quiz or an assignment.",
+            "goal": "Create groups and groupings, place members, and apply per-group quiz overrides or assignment extensions such as extra time to a GROUP (the extra time of one student goes by student_accommodation_apply, not here).",
             "risk": "medium"
         },
         {
             "slug": "student_accommodation_apply",
             "family": "moodle-communicate-and-organize",
             "title": "Accommodation of a student",
-            "summary": "Apply the extra time of one student to all their quizzes, assignments and lessons after a preview, and take it back with the undo.",
-            "goal": "Apply the accommodation of one student (extra time, a third by default) to all their assessments of a course: more time on the quizzes and lessons with a time limit, an extension on the assignments and lessons with a deadline, shown first as a preview, applied after the agreement, and taken back by the undo.",
+            "summary": "Apply the extra time or accommodation of one student (a person, not a group) to all their quizzes, assignments and lessons after a preview, and take it back with the undo.",
+            "goal": "Apply the accommodation of ONE student (extra time, a third by default; for a whole group, see group_differentiation) to all their assessments of a course: more time on the quizzes and lessons with a time limit, an extension on the assignments and lessons with a deadline, shown first as a preview, applied after the agreement, and taken back by the undo.",
             "risk": "medium"
         },
         {
@@ -231,7 +231,7 @@
             "family": "moodle-follow-class",
             "title": "Certificates of the end of a training",
             "summary": "Set up and follow the certificates of the end of a training: a certificate activity from a template, who received it, a code checked.",
-            "goal": "Give the learners of a course a certificate of the end of the training: create a certificate activity from a template (mod_customcert), open it only once the course or its last activity is completed, then list who received it and verify a code; or, with tool_certificate, issue the certificate of a template to named users.",
+            "goal": "Give the learners of a course a certificate of the end of the training: create a certificate activity from a template (mod_customcert), open it only once its last activity is completed, then list who received it and verify a code; or, with tool_certificate, issue the certificate of a template to named users.",
             "risk": "medium"
         },
         {
@@ -287,7 +287,7 @@
             "family": "moodle-maintain-course",
             "title": "Find content in a course",
             "summary": "Find where a text appears in a course, then read what was found.",
-            "goal": "Find where a text appears in one course (sections, activities, pages, book chapters, glossary entries, wiki pages, forum posts, lesson pages), then read the object found.",
+            "goal": "Find where a text appears in one course (sections, activities, pages, book chapters, glossary entries, wiki pages, forum posts, lesson pages, questions of the banks), then read the object found.",
             "risk": "none"
         },
         {
