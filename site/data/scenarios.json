@@ -1,6 +1,6 @@
 {
-    "source": "local_mcpcourse 2.5.7",
-    "count": 44,
+    "source": "local_mcpcourse 2.5.9",
+    "count": 45,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -153,6 +153,14 @@
             "summary": "Organise the gradebook of a course: categories, weights, manual items and visibility.",
             "goal": "Structure the course gradebook: categories, weights, manual items and visibility.",
             "risk": "medium"
+        },
+        {
+            "slug": "scorm_build",
+            "family": "moodle-create-game",
+            "title": "Create a SCORM module or a game",
+            "summary": "Write a SCORM module or a game, have it built and checked, create the activity, then check it in Moodle.",
+            "goal": "Create a SCORM module or a game from scratch: have the server build and check the .zip, from the JSON of a game that its engine plays or from the files of the package, create the SCORM activity from it, then check it in Moodle.",
+            "risk": "low"
         },
         {
             "slug": "assignment_follow_up",

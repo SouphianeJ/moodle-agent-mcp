@@ -27,6 +27,7 @@ const families: Record<string, (p: P) => React.JSX.Element> = {
   grade: (p) => (<svg {...base} {...p}><path d="m4 20 4-1 11-11-3-3L5 16z" /><path d="m14 7 3 3" /></svg>),
   follow: (p) => (<svg {...base} {...p}><path d="M4 19h16" /><path d="M7 16v-4M12 16V8M17 16v-7" /></svg>),
   talk: (p) => (<svg {...base} {...p}><path d="M4 5h16v10H9l-5 4z" /><path d="M8 9h8M8 12h5" /></svg>),
+  game: (p) => (<svg {...base} {...p}><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1 5.4a3 3 0 0 0 5.1 2.6L8.6 14h6.8l1.7 2.2a3 3 0 0 0 5.1-2.6l-1-5.4A4 4 0 0 0 17.3 5z" /></svg>),
   maintain: (p) => (<svg {...base} {...p}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" /></svg>),
   plan: (p) => (<svg {...base} {...p}><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="5" cy="6" r="1.2" /><circle cx="5" cy="12" r="1.2" /><circle cx="5" cy="18" r="1.2" /></svg>),
   rights: (p) => (<svg {...base} {...p}><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>),
