@@ -13,6 +13,7 @@ you propose, so that the teacher only corrects what does not suit. Do not build 
 | **Length**: 10, 20, 30 minutes | number of scenes (about one per minute) or of rounds | 10 minutes |
 | **Endings**: how many, what makes a good and a bad one | 3 endings at least, 2 real branches at least | good, middle, bad |
 | **Scoring**: what makes the grade (the quiz alone, the decisions alone, or a mix such as 60 % decisions and 40 % quiz) and the **pass mark** | `meta.score`, `meta.seuil_reussite` | 60 % decisions + 40 % quiz, pass at 70 |
+| **Grade or practice?** and any completion or restriction downstream | a game with no score is created without a grade; `maxgrade`, completion | graded, passing at 70 |
 | **Does the bad ending fail the module?** | forgotten by every client in tests: without it, a bad ending with a perfect quiz passes | yes |
 | **Quiz**: how many questions, which types (one answer, several, true or false, order, matching, text, number), in the game or apart, counted or not | `question` scenes | 2 questions in the game, counted |
 | **Tone**: *tu* or *vous*, kept from start to end; register; language | the texts; the buttons of the player are in French | *vous* |

@@ -43,6 +43,13 @@ Every point below is a defect seen in real games built by agents, or what avoide
   passes through it), make the lengths say which force is larger, and write the values of the lever arms and the angles in
   `cotes`. At a contact, draw both forces of the support: the normal reaction AND the friction along the surface (the
   braking of a wheel, the push of a foot); a body that moves fast in the air also feels the drag, against its speed. In a question, label the arrows A, B, C and ask which one is which force. See `examples/sport-biomechanics.json`.
+- **A figure of the lesson** (a circuit, a cell, a body in profile or from the front set by its joints, a lens, a
+  cycle, a game plan): when no model of `diagramme` and no illustration of `values` shows it, draw it in the drawing
+  language: `drawing_schema_get`, then `drawing_check` until the drawing is valid with no warning (`preview: true` when
+  you can see images; read `notes`, which say what each legend and each arrow points at). Copy the checked drawing as it
+  is into the scene: `"dessin": {"titre": "...", "alt": "...", "figure": {points, elements}}`, `alt` written in the
+  language of the game for screen readers. `scorm_game_build` checks it again and gives each error at its path in the
+  game (`scenes[2] (circuit).dessin.figure.elements[3].a`).
 - **People**: fictional first names; no real person, school, company or brand.
 - **Warnings are defects**: fix each one and build again (a unit written twice, a best score under 100, a score that depends on
   no choice, a game where no ending fails, an ending that passes with every question wrong, a flag read but never set, an ending in a meeting room after a stadium, a strategy that

@@ -19,15 +19,19 @@ these pages differ from it.
 ## How to work
 
 1. **Ask first, in one message**: [what to ask the teacher](references/ask-the-teacher.md), each point with a value you
-   propose. Wait for the answers; the course and the section are required.
+   propose (audience, objective, length, grade or not, endings, tone). Do not build or call a write tool before the
+   answers; the course and the section are required.
 2. **Choose the way**: a branching story or a management game goes through the engine of the server (a JSON game,
    `scorm_game_schema_get` then `scorm_game_build`); any other genre (memory, crossword, sorting, timed quiz, hangman...)
    is a package you write (`scorm_package_build`). With a browser (Claude Code, Claude Desktop), preview and iterate.
 3. **Start from an example**: open [the examples by sector](references/examples.md) and read only the closest one. Call
    `scorm_game_schema_get` for the values (settings, outfits, protective equipment, objects, expressions) and the limits:
    never invent a value, never publish an example as it is. For the schema itself, ask one section at a time
-   (`include_schema: "illustration"`, `"scene"`, `"question"`...): the whole schema is long.
-4. **Check before staging**: `scorm_game_build` with `check_only: true`, until it is accepted **with no warning**. Read
+   (`include_schema: "illustration"`, `"scene"`, `"question"`...): the whole schema is long. A figure that no model nor
+   illustration shows (a circuit, a cell, a body set by its joints) is drawn with `drawing_check`, then copied as it is
+   into the `dessin` of a scene ([build and check](references/build-and-check.md)).
+4. **Reread** with [the lessons](references/lessons.md): palette, scientific accuracy (the answer never in the statement),
+   phone, grade and completion, drawings. Then **check before staging**: `scorm_game_build` with `check_only: true`, until it is accepted **with no warning**. Read
    `checks`: every ending reached, the score of each ending, the share of games that pass. A warning on the grade (a bad
    ending that passes, a pass mark out of reach) is fixed before `activity_create`, never published. Then
    [what the checks do not see](references/build-and-check.md).
@@ -39,6 +43,9 @@ these pages differ from it.
    with `scorm_attempt_get`, give the teacher the `render_check` sentence of the answer, and finish with `session_check`.
 7. **Fix later**, in any conversation: `scorm_package_get` returns the JSON of the game; change it, check it, build it, then
    `scorm_package_replace` (same activity, settings and attempts kept). `undo` puts the package before back.
+
+A SCORM game with no score is created without a grade; a completion restriction that no learner can meet is refused:
+[the lessons](references/lessons.md) say how to ask and set it. Fix every warning of the server; never ignore one.
 
 ## Model
 
