@@ -179,5 +179,13 @@
   "scorm_build": [
     "Créer un module SCORM ou un jeu",
     "Créer un jeu sérieux (récit à embranchements, jeu de gestion) ou un module SCORM, le vérifier puis le publier comme activité du cours."
+  ],
+  "dormant_accounts_cleanup": [
+    "Suspendre les comptes dormants",
+    "Suspendre, après un avertissement, les comptes inutilisés depuis un certain temps : les lister, écarter les administrateurs et les titulaires d'un rôle, prévisualiser, puis suspendre une fois la liste approuvée par une personne dans Moodle."
+  ],
+  "site_health_review": [
+    "Bilan de santé du site",
+    "Faire le bilan de santé du site, en lecture seule : vérifications, tâches en échec, sauvegardes automatiques, plugins et changements de réglages, avec la page qui corrige chaque constat."
   ]
 }

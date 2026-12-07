@@ -1,6 +1,6 @@
 {
-    "source": "local_mcpcourse 2.6.0",
-    "count": 45,
+    "source": "local_mcpcourse 2.6.1",
+    "count": 47,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -337,6 +337,22 @@
             "summary": "Hide a course and set its end date, move it to the archive category, and take a backup when asked, saying how long it is kept.",
             "goal": "Archive a course at the end of the year: hide it and set its end date, move it to the archive category, and take a backup when asked.",
             "risk": "medium"
+        },
+        {
+            "slug": "dormant_accounts_cleanup",
+            "family": "moodle-maintain-course",
+            "title": "Suspend dormant accounts",
+            "summary": "Suspend, after a notice, the accounts nobody used for a while: list them, set the administrators and role holders aside, preview, then suspend once a person approved the list in Moodle.",
+            "goal": "Suspend, after a notice, the accounts of the site that nobody used for a given number of days: list them, set aside the administrators, the holders of a role of the site or of a category and the accounts the person excludes, preview the batch, then suspend it once a person approved the whole list in Moodle; suspend rather than delete.",
+            "risk": "high"
+        },
+        {
+            "slug": "site_health_review",
+            "family": "moodle-maintain-course",
+            "title": "Site health review",
+            "summary": "Review the health of the site, read only: checks, failing tasks, automated backups, plugins and setting changes, with the page that fixes each finding.",
+            "goal": "Review the health of the Moodle site and propose fixes, read only: the checks that are not ok, the scheduled and ad hoc tasks that fail and why, the automated backups, the plugins that need a look, and on demand who changed a setting; then a short list of findings, each with its probable cause and the page of the administration that fixes it, for a person to act.",
+            "risk": "low"
         },
         {
             "slug": "storage_cleanup_run",

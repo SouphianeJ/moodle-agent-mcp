@@ -35,7 +35,8 @@ these pages differ from it.
    `checks`: every ending reached, the score of each ending, the share of games that pass. A warning on the grade (a bad
    ending that passes, a pass mark out of reach) is fixed before `activity_create`, never published. Then
    [what the checks do not see](references/build-and-check.md).
-5. **Publish**: `scorm_game_build` without `check_only`, then `activity_create` module `scorm` with `params.uploadid`, the
+5. **Publish**: `scorm_game_build` without `check_only` (a long game goes as a JSON file staged with `staged_file_add`,
+   passed as `game_uploadid` instead of `game`), then `activity_create` module `scorm` with `params.uploadid`, the
    display settings and the completion on the pass mark that its `next_step` gives (the game shows alone, full width, and
    is complete when passed). Give each write a `request_id` of this conversation, with a suffix of its own (date and time,
    or a few random letters): an id already used, even in another conversation, is refused.
