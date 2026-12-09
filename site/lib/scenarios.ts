@@ -36,4 +36,5 @@ export function scenarioFamilies(lang: Locale): Family[] {
 }
 
 export const scenarioCount: number = data.count;
+export const toolCount: number = data.tools;
 export const scenarioSource: string = data.source;

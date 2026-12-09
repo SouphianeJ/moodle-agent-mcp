@@ -79,8 +79,20 @@ $version = '';
 if (is_readable($plugin . '/version.php')) {
     $vt = file_get_contents($plugin . '/version.php');
     if (preg_match('/->release\s*=\s*\'([^\']+)\'/', $vt, $vm)) {
-        $version = $vm[1];
+        // A working version (2.6.4-dev) is published as its release (2.6.4).
+        $version = preg_replace('/-dev$/', '', $vm[1]);
     }
+}
+
+// The number of tools, from the generated tool list of the README of the plugin ("599 tools: 276 read, 323 write.").
+$toolcount = 0;
+if (is_readable($plugin . '/README.md')
+        && preg_match('/^(\d+) tools: \d+ read, \d+ write\./m', file_get_contents($plugin . '/README.md'), $tm)) {
+    $toolcount = (int) $tm[1];
+}
+if ($toolcount < 1) {
+    fwrite(STDERR, "ERROR: no line \"<n> tools: <r> read, <w> write.\" in the README of the plugin\n");
+    exit(1);
 }
 
 $out = [];
@@ -107,6 +119,7 @@ usort($out, fn($a, $b) => [$a['family'], $a['slug']] <=> [$b['family'], $b['slug
 $json = json_encode([
     'source' => 'local_mcpcourse ' . $version,
     'count' => count($out),
+    'tools' => $toolcount,
     'scenarios' => $out,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
 @mkdir(dirname($output), 0775, true);

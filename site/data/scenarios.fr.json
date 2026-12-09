@@ -190,6 +190,6 @@
   ],
   "category_year_end_closure": [
     "Clôturer l'année d'une catégorie",
-    "Lister et auditer les cours d'une catégorie, sauvegarder chacun, les masquer par lots une fois la liste approuvée dans Moodle, puis fixer leur date de fin, les archiver ou désinscrire leurs cohortes sur demande ; jamais de réinitialisation ici."
+    "Lister et auditer les cours d'une catégorie, sauvegarder chacun, les masquer par lots une fois la liste approuvée dans Moodle, puis fixer leur date de fin, les archiver ou désinscrire leurs cohortes sur demande ; enfin, seulement sur demande, les réinitialiser cinq par cinq, chacun sauvegardé d'abord sauf si la personne choisit de ne pas sauvegarder."
   ]
 }

@@ -1,6 +1,7 @@
 {
-    "source": "local_mcpcourse 2.6.4-dev",
+    "source": "local_mcpcourse 2.6.4",
     "count": 48,
+    "tools": 599,
     "scenarios": [
         {
             "slug": "course_full_build",
