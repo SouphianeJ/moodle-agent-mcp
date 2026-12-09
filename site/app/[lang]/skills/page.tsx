@@ -41,7 +41,7 @@ export default async function SkillsPage({ params }: Props) {
                 <h3 style={{ margin: 0 }}>{f.label}</h3>
                 <code>{f.id}</code>
                 <p className="card-muted" style={{ margin: 0, fontSize: '0.95rem' }}>
-                  {t.descriptions[f.id]} ({f.scenarios.length} {t.scenarios})
+                  {t.descriptions[f.id]} ({f.scenarios.length} {f.scenarios.length === 1 ? t.scenario : t.scenarios})
                 </p>
                 <a className="btn btn-ghost" href={skillZip(f.id)} rel="noopener" aria-label={`${t.download} ${f.id}`}>
                   <Download /> {t.download}

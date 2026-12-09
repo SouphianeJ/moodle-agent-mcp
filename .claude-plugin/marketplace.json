@@ -9,7 +9,7 @@
     {
       "name": "moodle-agent-mcp",
       "source": "./",
-      "description": "Six skills for teachers and course managers: build content, create assessments, grade, follow a class, communicate and organize, maintain a course.",
+      "description": "Eight skills for teachers and course managers: build content, create assessments, grade, follow a class, communicate and organize, maintain a course, create a game, review an exam.",
       "category": "education",
       "tags": ["moodle", "mcp", "education", "lms"]
     }
