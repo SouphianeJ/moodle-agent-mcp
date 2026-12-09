@@ -22,11 +22,17 @@ are usual and why they are only conventions, and what the data cannot tell. Read
   that went past their time limit or closing date. There is no time per question.
 - `cached_at`: when the core cached the statistics read (null when this call computed them). Statistics older than the last
   attempts can be refreshed by opening the Statistics page or calling again later.
+- `slots`, `random_slots` and `random_share`: how many slots the quiz has, how many are random, and their share. The core
+  computes `cic`, `error_ratio` and the figures of a random slot over the slots: a random slot mixes the questions drawn in
+  it, so the more random slots, the less these figures describe the questions themselves. `summary.flags` names it (below).
 
 ## The questions
 
 `questions` is a table: `columns` names the values of each row of `rows`. `kind` is `question` (a fixed question), `random`
-(a random slot, all the questions drawn there together) or `drawn` (one question drawn at random in that slot).
+(a random slot, all the questions drawn there together; `questions_drawn` says how many different ones) or `drawn` (one
+question drawn at random, with its own figures over all its attempts). A drawn question has one row, after the first slot it
+was drawn in; `slots` lists every slot it was drawn in (several when slots draw from the same pool). Talk about a drawn
+question by its name, not by a slot number: the students did not meet it at the same place.
 
 - `facility` (0 to 1): the mean share of the mark won. An extreme value is not a defect: a question that checks a basic skill
   may aim at 0.9, a question for the best students at 0.3. Compare it with `random_guess_score`, the score of a pure guess: a
@@ -62,23 +68,40 @@ the threshold (as the call applied it), n a count. The list is closed:
   key to check.
 - `wrong_answer_share_gt_right`: a wrong answer chosen more often than the right one: a widespread confusion, an ambiguous
   statement or a wrong key; read the question (`question_get`) before saying which.
+- `right_answer_share_lt_X`: on a multiple-answer question, a right answer ticked by less than X of the attempts (default
+  0.50): a part of the expected answer that most students miss; check that it is right and clearly stated.
 - `needs_grading_n`: n responses to the question wait for a manual grade; the attempts that hold them are left out of every
   figure until graded. Say it before any figure of the quiz.
+- `slot_mixes_questions`: on a random slot, more than one question was drawn in it. Its facility and discrimination are
+  those of the slot over different questions: do not comment them; read the rows of its drawn questions instead.
 
-The share flags concern single-answer multiple choice and true/false questions only; `choices` lists their answers (text cut
-at 120 characters, the answers nobody chose with 0) for the questions flagged by shares or discrimination.
+The share flags concern the choice questions: single-answer and multiple-answer multiple choice, true/false. `choices` lists
+their answers (text cut at 120 characters, the answers nobody chose with 0) for the questions flagged by shares or
+discrimination. `multiple` true marks a multiple-answer question: each answer is counted when it is ticked and its share is
+over the attempts at the question (the frequency of the Statistics page), so the shares of its answers do not add up to 1.
+On such a question a wrong answer rarely ticked (`wrong_answer_share_lt_X`) is the expected case, not a weak distractor.
+
+Two flags concern the quiz as a whole, in `summary.flags`:
+
+- `random_share_ge_X`: at least X of the slots are random (default 0.50). The cic, the error ratio and the figures of the
+  random slots then mix different questions: give them as figures of the slots, not of the questions.
+- `cic_out_of_range`: `cic` below 0 or above 100, or `error_ratio` above 100 %. The cic is then not a consistency that
+  can be read: do not interpret it nor the error ratio (an exam drawn at random, or parts of the quiz that measure different
+  things, can give it); say that the reliability of the total cannot be estimated this way, and review question by question.
 
 ## The ranking
 
 `ranking.items` lists the flagged questions in the order `ranking.order_by` declares: most flags first, then the lowest
-discrimination. It is an order to read in, not a priority decided for the teacher: a `needs_grading_n` flag or the purpose of
+discrimination. The random slots flagged `slot_mixes_questions` are left out: their drawn questions are ranked instead. It is an order to read in, not a priority decided for the teacher: a `needs_grading_n` flag or the purpose of
 a question can change what comes first.
 
 ## Precautions
 
 - Under `min_attempts` (15 by default), do not comment the discrimination; under 5 attempts, comment no figure of the
   question.
-- A random slot spreads its attempts over the questions drawn: compare the drawn questions with care.
+- A random slot spreads its attempts over the questions drawn: compare the drawn questions with care, each on its own
+  `attempts`, and never use the discrimination of a random slot that mixes questions.
+- With `cic_out_of_range` or `random_share_ge_X`, do not describe the quiz as consistent or not: speak question by question.
 - Essays not yet graded leave their attempts out: the figures may describe only part of the class, perhaps not a random part.
 - `whichattempts` changes the figures: first attempts show the first understanding, the highest attempts the best reached.
 - A flag is a signal, never a proof: it tells where to look, the question text and the teacher's intent tell what it means.

@@ -7,9 +7,11 @@ The review is for the teacher alone, in their language. It is short (a screen), 
 
 1. **Overview, three lines**: how many attempts the figures count (and, when not zero, how many are in progress or wait for a
    manual grade, and how many enrolled people have none), the median and how the grades spread (`grade_bands`, the pass
-   grade when there is one), and the reliability of the quiz as a whole (`cic`).
-2. **Three questions at most to look at first**, taken from `ranking` with judgement: each with its number (the slot), the
-   figure that flags it and one cautious hypothesis. A negative discrimination or a wrong answer chosen more than the right
+   grade when there is one), and the reliability of the quiz as a whole (`cic`), except when `summary.flags` holds
+   `cic_out_of_range` or `random_share_ge_X`: then say that the consistency of the total cannot be read on this exam and
+   give no figure for it.
+2. **Three questions at most to look at first**, taken from `ranking` with judgement: each with its number (the slot), or
+   its name for a question drawn at random, the figure that flags it and one cautious hypothesis. A negative discrimination or a wrong answer chosen more than the right
    one comes before an easy question.
 3. **Notions to teach again**: what the questions with a low facility or a frequent wrong answer have in common, named by
    their content (`question_get` gives the text when the name is not enough).

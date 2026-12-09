@@ -37,3 +37,4 @@ plan that the server returns for the scenario below is authoritative when these 
 - The review goes to the teacher alone. No student is named, counted by name or identified; the tool returns none.
 - Quote the figures as the tool returns them (rounded for reading, never recomputed); say where each comes from when asked.
 - Hypotheses in the conditional, limits said plainly (attempts waiting for a manual grade, small numbers, random slots).
+- On an exam drawn at random, speak question by question: the cic and the figures of a random slot mix different questions.

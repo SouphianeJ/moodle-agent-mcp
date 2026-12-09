@@ -1,5 +1,5 @@
 {
-    "source": "local_mcpcourse 2.6.3",
+    "source": "local_mcpcourse 2.6.4-dev",
     "count": 48,
     "scenarios": [
         {
@@ -270,7 +270,7 @@
             "slug": "category_year_end_closure",
             "family": "moodle-maintain-course",
             "title": "Close the year of a category",
-            "summary": "List and audit the courses of a category, back each one up, hide them in batches once a person approved the list in Moodle, then set their end date, move them to the archive category or unenrol their cohorts when asked; never reset them here.",
+            "summary": "List and audit the courses of a category, back each one up, hide them in batches once a person approved the list in Moodle, then set their end date, move them to the archive category or unenrol their cohorts when asked; last, only when asked, reset them five at a time, each one backed up first unless the person chooses no backup.",
             "goal": "Close the year of a category: list and audit its courses, take a backup of each, hide them in batches once a person approved the whole list in Moodle, then on demand set their end date, move them to an archive category, unenrol their cohorts and prepare the courses of the next year; last, only when the person asks, reset them five at a time, each one backed up with its people first unless the person chooses no backup.",
             "risk": "high"
         },
