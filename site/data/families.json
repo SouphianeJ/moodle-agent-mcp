@@ -65,5 +65,14 @@
       "fr": "Et si mon cours devenait un jeu ?",
       "en": "What if my course became a game?"
     }
+  },
+  "moodle-review-exam": {
+    "fr": "Faire le bilan d'un examen",
+    "en": "Review an exam",
+    "icon": "follow",
+    "quip": {
+      "fr": "Qui a compris quoi ? Les chiffres, puis l'avis.",
+      "en": "Who understood what? The figures, then the reading."
+    }
   }
 }

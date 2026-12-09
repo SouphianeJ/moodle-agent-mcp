@@ -187,5 +187,9 @@
   "site_health_review": [
     "Bilan de santé du site",
     "Faire le bilan de santé du site, en lecture seule : vérifications, tâches en échec, sauvegardes automatiques, plugins et changements de réglages, avec la page qui corrige chaque constat."
+  ],
+  "category_year_end_closure": [
+    "Clôturer l'année d'une catégorie",
+    "Lister et auditer les cours d'une catégorie, sauvegarder chacun, les masquer par lots une fois la liste approuvée dans Moodle, puis fixer leur date de fin, les archiver ou désinscrire leurs cohortes sur demande ; jamais de réinitialisation ici."
   ]
 }

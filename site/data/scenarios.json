@@ -1,6 +1,6 @@
 {
-    "source": "local_mcpcourse 2.6.2",
-    "count": 47,
+    "source": "local_mcpcourse 2.6.3",
+    "count": 48,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -211,14 +211,6 @@
             "risk": "low"
         },
         {
-            "slug": "quiz_results_analysis",
-            "family": "moodle-follow-class",
-            "title": "Quiz results analysis",
-            "summary": "Analyse the results of a quiz: the questions that failed, the students who struggle, what to teach again.",
-            "goal": "Analyse the results of a quiz from the statistics of Moodle: which questions failed and why, which students struggle, what to teach again, without writing anything.",
-            "risk": "low"
-        },
-        {
             "slug": "scorm_progress_review",
             "family": "moodle-follow-class",
             "title": "SCORM progress",
@@ -273,6 +265,14 @@
             "summary": "Follow a peer-assessment workshop: who owes work or assessments, reminders, then the grades.",
             "goal": "Follow a peer-assessment workshop: who handed in a work and who still owes assessments, read the assessments, remind the late reviewers, then compute the grading grades once the assessments are in.",
             "risk": "medium"
+        },
+        {
+            "slug": "category_year_end_closure",
+            "family": "moodle-maintain-course",
+            "title": "Close the year of a category",
+            "summary": "List and audit the courses of a category, back each one up, hide them in batches once a person approved the list in Moodle, then set their end date, move them to the archive category or unenrol their cohorts when asked; never reset them here.",
+            "goal": "Close the year of a category: list and audit its courses, take a backup of each, hide them in batches once a person approved the whole list in Moodle, then on demand set their end date, move them to an archive category, unenrol their cohorts and prepare the courses of the next year; last, only when the person asks, reset them five at a time, each one backed up with its people first unless the person chooses no backup.",
+            "risk": "high"
         },
         {
             "slug": "content_backup_restore",
@@ -343,7 +343,7 @@
             "family": "moodle-maintain-course",
             "title": "Suspend dormant accounts",
             "summary": "Suspend, after a notice, the accounts nobody used for a while: list them, set the administrators and role holders aside, preview, then suspend once a person approved the list in Moodle.",
-            "goal": "Suspend, after a notice, the accounts of the site that nobody used for a given number of days: list them, set aside the administrators, the holders of a role of the site or of a category and the accounts the person excludes, preview the batch, then suspend it once a person approved the whole list in Moodle; suspend rather than delete.",
+            "goal": "Suspend, after a notice, the accounts of the site that nobody used for a given number of days: list them, set aside the administrators, the holders of a role of the site or of a category and the accounts the person excludes, preview the batch, then suspend it once a person approved the whole list in Moodle; suspend rather than delete. Variant on an explicit request: export them for a deletion that the administrator makes in Moodle, by uploading their file on the page Upload users.",
             "risk": "high"
         },
         {
@@ -377,6 +377,14 @@
             "summary": "Read and shape the category tree: create, rename, move or merge categories, place courses, open or hide a category, add a module of another course.",
             "goal": "Shape the training offer: read the category tree, create, rename, move or merge categories, place courses in them, open or hide a category, and add a module of another course to a course.",
             "risk": "medium"
+        },
+        {
+            "slug": "quiz_results_analysis",
+            "family": "moodle-review-exam",
+            "title": "Quiz results analysis",
+            "summary": "Analyse the results of a quiz: the questions that failed, the students who struggle, what to teach again.",
+            "goal": "Analyse the results of a quiz from the statistics of Moodle: which questions failed and why, which students struggle, what to teach again, without writing anything.",
+            "risk": "low"
         }
     ]
 }

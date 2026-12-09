@@ -16,13 +16,14 @@ Inputs to collect (a required input blocks until the teacher gives it):
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - read-only
-- statistics first, then the answers of the failed questions, one student last
+- quiz_results_insight_get first: one call gives the summary, the figures and flags of every question and the answers of the questions concerned; quiz_statistics_get and quiz_response_analysis_get only to go further on a question, one student last
+- to read the flags and write the review for the teacher, use the agent skill moodle-review-exam when it is installed: a flag is a signal to check, never a conclusion
 - who did not take the quiz, who went over the time, when each person started and handed in: quiz_attempts_list {cmid, include_not_attempted: true}
 
 Steps:
 
 1. Read first (pre): `course_get`, `activity_list`, `quiz_attempts_list`
-2. Write (run): `quiz_statistics_get`, `quiz_response_analysis_get`
+2. Write (run): `quiz_results_insight_get`, `quiz_statistics_get`, `quiz_response_analysis_get`
 3. When needed (opt): `quiz_question_list?drawn`, `quiz_attempt_review_get?student`, `question_get?review`
 4. Prove the result (check): `quiz_statistics_get`
 5. Close with `session_check`.
@@ -34,7 +35,7 @@ Guards, before any write:
 - questions are paged (page, perpage): a first page of 20 to 50, the next ones (has_more) only to analyse every question; the review of one attempt (compact) comes last
 - the first reading of the statistics makes Moodle write its statistics cache, as opening the page does
 
-Done when: A concise analysis, each figure quoted from the tool that gives it: from quiz_statistics_get the questions with a low facility or a poor discrimination and the answers that attract students (it has no student), the students under the threshold from quiz_attempts_list (final_grade), and what to teach again; no write tool was called.
+Done when: A concise analysis, each figure quoted from the tool that gives it: from quiz_results_insight_get the summary, the questions with a low facility or a poor discrimination and the answers that attract students (it has no student), the students under the threshold from quiz_attempts_list (final_grade), and what to teach again; no write tool was called.
 
 ## Pedagogical rules
 
