@@ -55,7 +55,8 @@ export type Dict = {
     lead: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    facts: { value: string; label: string }[];
+    /** `count` names the figure read from the generated catalog (the value is then ignored). */
+    facts: { value: string; label: string; count?: 'scenarios' | 'tools' }[];
     benefitsTitle: string;
     benefits: Step[];
     titleAccent: string;
@@ -81,7 +82,11 @@ export type Dict = {
     trustLead: string;
     trustTitle: string;
     trust: Step[];
+    /** One line after the five locks: what guards what cannot be taken back. */
+    trustMore: string;
     trustCta: string;
+    /** What 2.6 added: one short line each. */
+    news: { title: string; items: string[] };
     testsLine: string;
     testsCta: string;
     measuredCta: string;
@@ -125,7 +130,6 @@ export type Dict = {
       search: string;
       level: string;
       button: string;
-      cohortSoon: string;
     };
     familiesTitle: string;
     familiesText: string;
@@ -149,6 +153,7 @@ export type Dict = {
     listTitle: string;
     download: string;
     scenarios: string;
+    scenario: string;
     platformsTitle: string;
     platformsLead: string;
     syncTitle: string;
@@ -159,6 +164,8 @@ export type Dict = {
   tests: {
     title: string;
     lead: string;
+    /** Notice: the measurements predate 2.6. */
+    before26: string;
     when: string;
     verdictTitle: string;
     verdict: Step[];

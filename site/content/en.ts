@@ -36,8 +36,8 @@ const en: Dict = {
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
-      { value: '44', label: 'guided scenarios' },
-      { value: '545', label: 'Moodle tools' },
+      { value: '48', count: 'scenarios', label: 'guided scenarios' },
+      { value: '599', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
     benefitsTitle: 'What you gain',
@@ -50,7 +50,7 @@ const en: Dict = {
       {
         tag: 'A plan if you want one, a check where it matters',
         title: 'Hmm… yes, that looks about right. Go for it.',
-        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, released grades), the server requires a consent ticket: the assistant reviews the preview it returns and only asks you when it differs from your request. Your institution can also require your click in Moodle.',
+        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site; on an upgraded site, the administrator turns it on. The assistant reviews the preview it returns and only asks you when it differs from your request. Your institution can also require your click in Moodle.',
       },
       {
         tag: 'Your rights, no more',
@@ -85,7 +85,7 @@ const en: Dict = {
       {
         tag: 'Your institution installs the plugin',
         title: 'We install it… and double-lock the door.',
-        text: 'A zip to upload in *Site administration > Plugins*, closed by default. The administrator chooses the OAuth mode, opens the access gate to a role (read-only to start) and the useful tool families.',
+        text: 'A zip to upload in *Site administration > Plugins*, closed by default. The administrator chooses the authentication mode (OAuth recommended; the gateway is the installation setting), opens the access gate to a role (read-only to start) and the useful tool families.',
       },
       {
         tag: 'You connect your assistant',
@@ -98,18 +98,17 @@ const en: Dict = {
         text: 'The assistant picks the right scenario. Clear request: it acts step by step, then checks and quotes what Moodle returns. Vague request: it is tuned to ask one short question. It shows its plan first if you ask for it.',
       },
     ],
-    scenariosTitle: '44 scenarios for recurring tasks',
+    scenariosTitle: '48 scenarios for recurring tasks',
     scenariosText:
       'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which guards to respect and how to prove it is done.',
-    scenariosCta: 'See the 44 scenarios',
+    scenariosCta: 'See the 48 scenarios',
     trustTitle: 'Built for trust',
-    trustLead: 'Five locks that add up. None of them opens by itself.',
+    trustLead: 'Five locks that add up, closed by default on a new site.',
     trust: [
-      { tag: "Moodle's own permissions", title: "It can't do anything I couldn't. Not even sneakily.", text: "Moodle's own permissions on every call." },
       {
-        tag: 'A switch per course',
-        title: 'Hands off that course. Unless I hand it over.',
-        text: 'A course accepts AI writes only once a person opened it: a switch on the course page, or by category for the administrator.',
+        tag: 'Authentication',
+        title: 'No pass, no entry.',
+        text: 'Every request identifies a person: OAuth, or the signature of a gateway. Without a valid identity, nothing gets through.',
       },
       {
         tag: 'Access gate',
@@ -117,12 +116,35 @@ const en: Dict = {
         text: 'Access gate closed by default, by role or by person, read or read and write.',
       },
       {
-        tag: 'Consent ticket',
-        title: 'A sent message never comes back. So we read it first.',
-        text: 'Server consent ticket for what cannot be taken back: messages, deletions, released grades. The assistant reviews the preview; your click in Moodle if your institution requires it.',
+        tag: 'Tool families',
+        title: 'Only the useful drawers get opened.',
+        text: 'Only the course content family is on at installation; every other family is opened explicitly.',
       },
-      { tag: 'Log and stop switch', title: "Who did what, and when? It's all written down.", text: 'Every write logged, undo, emergency switch.' },
+      {
+        tag: 'Open course',
+        title: 'Hands off that course. Unless I hand it over.',
+        text: 'A course accepts AI writes only once a person opened it: a switch on the course page, or by category for the administrator.',
+      },
+      {
+        tag: 'Moodle permissions',
+        title: "It can't do anything I couldn't. Not even sneakily.",
+        text: "Moodle's own permissions on every call.",
+      },
     ],
+    trustMore: 'And for what cannot be taken back: a consent ticket, a log of every write, undo and an emergency stop.',
+    news: {
+      title: 'What is new in 2.6',
+      items: [
+        'Drawings: checked figures (contrast, legibility), in games and badges.',
+        'Badges: a finished badge (medal, shield, rosette, seal, pill, hexagon) drawn in one line.',
+        'SCORM games: a long game is staged as a file and read from it, not retyped in the call.',
+        'Copy of questions from one course to another, with undo.',
+        'Images in questions, on creation and in the XML export.',
+        'Exam review: statistics and reliability flags, also for a quiz with random questions.',
+        'Bulk reset: the choice of backup is explicit, before any consent ticket.',
+        'Site administration: theme, read-only diagnosis, GDPR requests, bulk operations behind their own settings.',
+      ],
+    },
     trustCta: 'Read the security page',
     testsLine: 'What it really does: four requests measured on a 200-student course, with what was done, their tokens and their duration. And which model to pick.',
     testsCta: 'See the model tests',
@@ -142,7 +164,7 @@ const en: Dict = {
     scenario: 'Scenario',
   },
   scenarios: {
-    title: 'The 44 scenarios',
+    title: 'The 48 scenarios',
     lead:
       'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the guards and the success criterion. The assistant picks the right scenario from your request.',
     generated: 'List generated from the catalog of the plugin ({source}).',
@@ -161,7 +183,7 @@ const en: Dict = {
         id: 'rights',
         title: "Moodle's own permissions",
         text:
-          'Every call runs with the Moodle capabilities of the signed-in person, in the context of the targeted course or activity. Separate groups, roles, overrides: everything Moodle applies by hand applies to the assistant.',
+          'Every call runs with the Moodle capabilities of the signed-in person, in the context of the targeted course or activity. Separate groups, roles, overrides: everything Moodle applies by hand applies to the assistant. Every request goes through a single entry point, `mcp.php`, which applies authentication, the access gate and the guards before any tool runs. Before each published version, a manual check compares what the tools write with what the Moodle interface writes; it is not a continuous proof.',
       },
       {
         id: 'editable',
@@ -179,19 +201,19 @@ const en: Dict = {
         id: 'families',
         title: 'Tool families',
         text:
-          'Tools are grouped in families (course content, grading, enrolments, site accounts…). Only the course content family is on by default; every other family is opened explicitly.',
+          'Tools are grouped in families (course content, grading, enrolments, site accounts…). Only the course content family is on by default; every other family is opened explicitly. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools (inactive accounts, account selection, bulk suspension, login report) can be used to monitor staff by name: run a data protection impact assessment before that use.',
       },
       {
         id: 'consent',
         title: 'The consent ticket',
         text:
-          'What cannot be taken back (a deletion, a sent message, released grades) does not run on the first call: the server answers with a preview and a single-use ticket. The assistant reviews the preview itself and only asks you when it differs from your request. This is the default “ticket” mode. In “ticket and click” mode, the writes that reach people (a message, an announcement, released grades, a cleanup request) also wait for the person’s click in Moodle. When the assistant reads copies, forum posts or messages written by students, prefer the “ticket and click” mode: text read in Moodle is data, never an instruction, and only your click proves that a person approved the action.',
+          'What cannot be taken back (a deletion, a sent message, an assignment’s grades released to students) does not run on the first call: the server answers with a preview and a single-use ticket. The assistant reviews the preview itself and only asks you when it differs from your request. This is the “ticket” mode, the default on a new site; on an upgraded site, the administrator turns it on. In “ticket and click” mode, the writes that reach people (a message, an announcement, released grades, a badge or certificate awarded by hand, a cleanup or course request) also wait for the person’s click in Moodle; the site theme, bulk operations on accounts and courses, the roles of a category and the sending of a GDPR export wait for it whatever the mode. When the assistant reads copies, forum posts or messages written by students, prefer the “ticket and click” mode: text read in Moodle is data, never an instruction, and only your click proves that a person approved the action.',
       },
       {
         id: 'journal',
         title: 'Log and undo',
         text:
-          'Every write is logged (secrets and tokens masked), 90 days by default. Many writes record their inverse: the undo tool reverts them with the rights of the person. Grades go through drafts first.',
+          'Every write is logged (secrets and tokens masked), 90 days by default. Many writes record their inverse: the undo tool reverts them with the rights of the person. Grades go through drafts first, and writing them to the gradebook can be undone.',
       },
       {
         id: 'stop',
@@ -240,7 +262,7 @@ const en: Dict = {
       {
         title: 'Upload the zip',
         text:
-          '*Site administration > Plugins > Install plugins*, upload the zip (about 3 MB) and follow the screens. On the server: unzip into `local/mcpcourse` (`public/local/mcpcourse` from Moodle 5.1).',
+          '*Site administration > Plugins > Install plugins*, upload the zip (about 4 MB) and follow the screens. On the server: unzip into `local/mcpcourse` (`public/local/mcpcourse` from Moodle 5.1).',
       },
       {
         title: 'Check',
@@ -262,7 +284,7 @@ const en: Dict = {
         ],
       },
     ],
-    otherMode: 'Another route, the gateway, is only for institutions that already run one: it is described in the advanced options at the bottom of the page.',
+    otherMode: 'Another route, the gateway, is only for institutions that already run one: it is the setting of a new installation, which refuses every request until its secrets are set; it is described in the advanced options at the bottom of the page.',
     apikeysTitle: 'Personal API keys',
     apikeysText:
       'For a client that speaks neither OAuth nor through a gateway (a script, a command-line tool), each person can create their own keys, on top of the chosen mode. The setting “Accept API keys” is off by default.',
@@ -288,7 +310,6 @@ const en: Dict = {
       search: 'User or cohort…',
       level: 'Read',
       button: 'Add',
-      cohortSoon: 'cohorts: since 2.5.3',
     },
     familiesTitle: 'Tool families',
     familiesText:
@@ -348,16 +369,17 @@ const en: Dict = {
   skills: {
     title: 'Skills for your assistant',
     lead:
-      'Skills are instruction sheets that the assistant loads when a task calls for them. The six skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, guards and final check. They complement the connector; they do not replace it.',
-    listTitle: 'The six skills',
+      'Skills are instruction sheets that the assistant loads when a task calls for them. The eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, guards and final check. They complement the connector; they do not replace it.',
+    listTitle: 'The eight skills: six generated from the scenario catalog, two written by hand (create a game, exam review)',
     download: 'Download the zip',
     scenarios: 'scenarios',
+    scenario: 'scenario',
     platformsTitle: 'Install for your assistant',
     platformsLead:
       'The skills follow the open Agent Skills format: one folder per skill, a `SKILL.md` file with a `name` and `description` header. Here is what each platform allows today, according to its documentation.',
     syncTitle: 'One source',
     syncText:
-      'The skills are generated by the plugin from its scenario catalog; this repository publishes them as they are (`scripts/sync-skills.sh`). Do not edit them by hand.',
+      'The skills come from the plugin: six are generated from its scenario catalog, two are written by hand in the plugin. This repository publishes them as they are (`scripts/sync-skills.sh`). Do not edit them by hand.',
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
       'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P.',
@@ -366,19 +388,22 @@ const en: Dict = {
       'moodle-follow-class': 'Activity, missing submissions, results, SCORM, plans, attendance, reports, logs, certificates.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
       'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, storage.',
+      'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity: a branching story or a management simulation.',
+      'moodle-review-exam': 'Write the review of a quiz for its teacher from its statistics and flags, read-only.',
     },
   },
   tests: {
     title: 'Model tests',
     lead:
       'Which AI model should drive your Moodle? We put real agents to work on a test Moodle and counted what they actually did, not what they said they did.',
+    before26: 'Measurements from before 2.6: taken with versions 2.4 to 2.5, they say nothing of the tools and guards added since.',
     when: 'Tests from 20 to 24 November 2026, Moodle 5.3 bench, plugin versions 2.4 to 2.5.1. Models: Claude Haiku, Claude Sonnet, Claude Opus.',
     verdictTitle: 'In short',
     verdict: [
       {
         tag: 'Claude Sonnet · mid-range',
         title: 'The right pick for the job.',
-        text: 'It does the whole job reliably: every step of three end-to-end scenarios out of five, 5/6 and 10/11 on the other two, the right scenario 37 times out of 37, no needless question, 96 to 97 % of calls right the first time.',
+        text: 'The most consistent in our trials: every step of three end-to-end scenarios out of five, 5/6 and 10/11 on the other two, the right scenario 37 times out of 37, no needless question, 96 to 97 % of calls right the first time.',
       },
       {
         tag: 'Claude Haiku · small and cheap',
@@ -491,7 +516,17 @@ const en: Dict = {
       {
         id: 'covered',
         title: 'Already covered',
-        points: ['`mod_attendance`', '`mod_customcert`', '`tool_certificate`', '`qtype_multichoiceset`'],
+        points: [
+          '`mod_attendance`',
+          '`mod_customcert`',
+          '`tool_certificate`',
+          '`mod_checklist`',
+          '`mod_scheduler`',
+          '`mod_questionnaire`',
+          '`qtype_multichoiceset`',
+          '`qtype_gapfill`',
+          '`qtype_formulas`',
+        ],
       },
       {
         id: 'contact',
@@ -530,7 +565,7 @@ const en: Dict = {
       },
       {
         q: "Can I choose which tool families are open?",
-        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. Releasing grades is offered only when the grades family is open too.",
+        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. Releasing grades is offered only when the grades family is open too. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools can be used to monitor staff: run a DPIA before use.",
       },
       {
         q: "Can the assistant download a file from a web address?",
@@ -558,7 +593,7 @@ const en: Dict = {
       },
       {
         q: "Which authentication modes are available?",
-        a: "Three. The signed gateway is the default of a new site: a gateway authenticates the person and forwards their signed identity, which the plugin matches to a single active account (by e-mail, username, ID number or Moodle ID). Self-hosted OAuth makes the plugin its own authorization server: the person authorizes their assistant in their browser. Both can also be accepted together. OAuth turns on only when the configuration check is green.",
+        a: "Three. The signed gateway is the setting of a new installation (OAuth is recommended when you have no gateway): a gateway authenticates the person and forwards their signed identity, which the plugin matches to a single active account (by e-mail, username, ID number or Moodle ID). Self-hosted OAuth makes the plugin its own authorization server: the person authorizes their assistant in their browser. Both can also be accepted together. OAuth turns on only when the configuration check is green. Personal API keys are not a mode: they add to the mode you chose, for a script or a command-line tool.",
       },
       {
         q: "My Moodle is hosted by a provider: can I use it?",
@@ -570,7 +605,7 @@ const en: Dict = {
       },
       {
         q: "Does it ask for permission every time?",
-        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when it is not, it is tuned to ask one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, released grades), the server requires a consent ticket: the assistant reviews the preview and only asks you when something differs.",
+        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when it is not, it is tuned to ask one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site: the assistant reviews the preview and only asks you when something differs.",
       },
       {
         q: "Can the consent ticket be configured?",
@@ -578,11 +613,11 @@ const en: Dict = {
       },
       {
         q: "Can I require a click from the person in Moodle?",
-        a: "Yes. With “ticket and click”, a personal message, an announcement, released grades or a cleanup request also wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the same preview. Deletions and mass operations stay on the ticket.",
+        a: "Yes. With “ticket and click”, a message, an announcement, released assignment grades, a badge or certificate awarded by hand, a cleanup or course request also wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the same preview. Deletions stay on the ticket. Whatever the mode, the site theme, account suspensions, hiding and resetting courses in bulk, the roles of a category and the sending of a GDPR export always wait for a person’s click in Moodle.",
       },
       {
         q: "Are grades published automatically?",
-        a: "No. Grades proposed by the assistant are drafts. Releasing them needs the grade release family, opened by the administrator, then goes through a preview and a consent ticket; in “ticket and click” mode, it also waits for your click in Moodle.",
+        a: "No. Grades proposed by the assistant start as drafts. Writing them to the gradebook needs the grade publishing family, opened by the administrator; the write can be undone. Releasing an assignment’s grades to students also goes through a preview and a consent ticket, plus your click in “ticket and click” mode.",
       },
       {
         q: "Can I add instructions specific to my institution?",
@@ -622,7 +657,7 @@ const en: Dict = {
       },
       {
         q: "Is the plugin GDPR-compatible?",
-        a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: the AI policy of the site and your register cover that. This is not legal advice; ask your data protection officer.",
+        a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: the AI policy of the site and your register cover that. The Site administration family reads GDPR requests and can approve the export that a person asked for themselves, only after the data protection officer clicked in Moodle; it never approves a deletion. The CSV file of accounts that the assistant prepares stays in the private files of the person who asked and is deleted after 7 days by default (setting `users_export_retention_days`). This is not legal advice; ask your data protection officer.",
       },
       {
         q: "Which Moodle versions are supported?",
@@ -630,7 +665,7 @@ const en: Dict = {
       },
       {
         q: "Does it work with third-party plugins?",
-        a: "Yes, for some: mod_attendance, mod_customcert, tool_certificate and qtype_multichoiceset. Their tools appear only when the plugin is installed, enabled and recent enough; otherwise they are hidden. The certificates family is closed by default. A plugin can also declare its own tools: a family closed by default holds them, with the list to review on the page of the tools of other plugins. Do you publish a plugin? See the Plugin developers page.",
+        a: "Yes, for some: mod_attendance, mod_customcert, tool_certificate, mod_checklist, mod_scheduler, mod_questionnaire, and the question types qtype_multichoiceset, qtype_gapfill and qtype_formulas. Their tools appear only when the plugin is installed, enabled and recent enough; otherwise they are hidden. The certificates family is closed by default. A plugin can also declare its own tools: a family closed by default holds them, with the list to review on the page of the tools of other plugins. Do you publish a plugin? See the Plugin developers page.",
       },
       {
         q: "Can the plugin be uninstalled cleanly?",

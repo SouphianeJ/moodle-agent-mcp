@@ -36,8 +36,8 @@ const fr: Dict = {
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
-      { value: '44', label: 'scénarios guidés' },
-      { value: '545', label: 'outils Moodle' },
+      { value: '48', count: 'scenarios', label: 'scénarios guidés' },
+      { value: '599', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
     benefitsTitle: 'Ce que vous y gagnez',
@@ -50,7 +50,7 @@ const fr: Dict = {
       {
         tag: 'Un plan si vous le voulez, un contrôle là où il faut',
         title: 'Hmm… oui, ça me semble pas mal. Vas\u2011y.',
-        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes publiées), le serveur exige un jeton d'accord : l'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. L'établissement peut exiger en plus votre clic dans Moodle.",
+        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes d'un devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site ; sur un site mis à jour, l'administrateur l'active. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. L'établissement peut exiger en plus votre clic dans Moodle.",
       },
       {
         tag: 'Vos droits, pas plus',
@@ -86,7 +86,7 @@ const fr: Dict = {
       {
         tag: 'Votre établissement installe le plugin',
         title: "On l'installe… et on ferme à double tour.",
-        text: "Un zip à déposer dans *Administration du site > Plugins*, fermé par défaut. L'administrateur choisit le mode OAuth, ouvre la porte d'accès à un rôle (en lecture pour commencer) et les familles d'outils utiles.",
+        text: "Un zip à déposer dans *Administration du site > Plugins*, fermé par défaut. L'administrateur choisit le mode d'authentification (OAuth recommandé ; la passerelle est le réglage d'installation), ouvre la porte d'accès à un rôle (en lecture pour commencer) et les familles d'outils utiles.",
       },
       {
         tag: 'Vous connectez votre assistant',
@@ -99,22 +99,17 @@ const fr: Dict = {
         text: "L'assistant choisit le scénario adapté. Demande claire : il agit étape par étape, puis vérifie et cite ce que Moodle répond. Demande floue : il est réglé pour poser une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
-    scenariosTitle: '44 scénarios pour les tâches qui reviennent',
+    scenariosTitle: '48 scénarios pour les tâches qui reviennent',
     scenariosText:
       "Construire, évaluer, corriger, suivre, communiquer, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
-    scenariosCta: 'Voir les 44 scénarios',
+    scenariosCta: 'Voir les 48 scénarios',
     trustTitle: 'Conçu pour la confiance',
-    trustLead: "Cinq verrous qui se cumulent. Aucun ne s'ouvre tout seul.",
+    trustLead: 'Cinq verrous qui se cumulent, fermés par défaut sur un nouveau site.',
     trust: [
       {
-        tag: 'Droits natifs de Moodle',
-        title: 'Il ne fera rien que je ne puisse faire. Même pas en douce.',
-        text: 'Droits natifs de Moodle appliqués à chaque appel.',
-      },
-      {
-        tag: 'Interrupteur par cours',
-        title: 'Ce cours-là, pas touche. Sauf si je te le confie.',
-        text: "Un cours n'est modifiable par l'IA que si une personne l'a ouvert : un interrupteur sur la page du cours, ou par catégorie pour l'administrateur.",
+        tag: 'Authentification',
+        title: 'Pas de carte, pas d’entrée.',
+        text: "Chaque requête identifie une personne : OAuth, ou la signature d'une passerelle. Sans identité valide, rien ne passe.",
       },
       {
         tag: "Porte d'accès",
@@ -122,16 +117,35 @@ const fr: Dict = {
         text: "Porte d'accès fermée par défaut, par rôle ou par personne, en lecture ou en écriture.",
       },
       {
-        tag: "Jeton d'accord",
-        title: 'Un message parti ne revient pas. Alors on relit avant.',
-        text: "Jeton d'accord du serveur pour ce qui ne se reprend pas : messages, suppressions, notes publiées. L'assistant relit l'aperçu ; votre clic dans Moodle si l'établissement l'exige.",
+        tag: "Familles d'outils",
+        title: "On n'ouvre que les tiroirs utiles.",
+        text: "Seule la famille du contenu des cours est active à l'installation ; chaque autre famille s'ouvre explicitement.",
       },
       {
-        tag: 'Journal et arrêt',
-        title: 'Qui a fait quoi, et quand\u00a0? Tout est noté.',
-        text: 'Journal de chaque écriture, annulation, interrupteur d’urgence.',
+        tag: 'Cours ouvert',
+        title: 'Ce cours-là, pas touche. Sauf si je te le confie.',
+        text: "Un cours n'est modifiable par l'IA que si une personne l'a ouvert : un interrupteur sur la page du cours, ou par catégorie pour l'administrateur.",
+      },
+      {
+        tag: 'Droits Moodle',
+        title: 'Il ne fera rien que je ne puisse faire. Même pas en douce.',
+        text: 'Droits natifs de Moodle appliqués à chaque appel.',
       },
     ],
+    trustMore: "Et pour ce qui ne se reprend pas : jeton d'accord, journal de chaque écriture, annulation et arrêt d'urgence.",
+    news: {
+      title: 'Nouveautés de la 2.6',
+      items: [
+        'Dessins : des figures vérifiées (contrastes, lisibilité), dans les jeux et les badges.',
+        'Badges : un badge fini (médaille, écusson, rosette, sceau, pastille, hexagone) tracé en une ligne.',
+        "Jeux SCORM : un jeu long se dépose en fichier et se lit depuis ce fichier, sans être retapé dans l'appel.",
+        "Copie de questions d'un cours à un autre, annulable.",
+        'Images dans les questions, à la création comme dans l’export XML.',
+        "Bilan d'examen : statistiques et drapeaux de fiabilité, y compris pour un quiz à questions aléatoires.",
+        'Réinitialisation en masse : le choix de la sauvegarde est explicite, avant tout jeton d’accord.',
+        'Administration du site : thème, diagnostic en lecture, demandes RGPD, opérations en masse derrière leurs réglages.',
+      ],
+    },
     trustCta: 'Lire la page sécurité',
     testsLine: 'Ce que ça donne vraiment : quatre demandes mesurées sur un cours de 200 étudiants, avec ce qui a été fait, leurs tokens et leur durée. Et quel modèle choisir.',
     testsCta: 'Voir les essais des modèles',
@@ -151,7 +165,7 @@ const fr: Dict = {
     scenario: 'Scénario',
   },
   scenarios: {
-    title: 'Les 44 scénarios',
+    title: 'Les 48 scénarios',
     lead:
       "Un scénario est un plan que le plugin donne à l'assistant : le but, les informations à demander, les étapes (lire, agir, vérifier), les garde-fous et le critère de réussite. L'assistant choisit le bon scénario à partir de votre demande.",
     generated: 'Liste générée depuis le catalogue du plugin ({source}).',
@@ -171,7 +185,7 @@ const fr: Dict = {
         id: 'rights',
         title: 'Les droits natifs de Moodle',
         text:
-          "Chaque appel s'exécute avec les capacités Moodle de la personne connectée, dans le contexte du cours ou de l'activité visé. Groupes séparés, rôles, dérogations : tout ce que Moodle applique à la main s'applique à l'assistant.",
+          "Chaque appel s'exécute avec les capacités Moodle de la personne connectée, dans le contexte du cours ou de l'activité visé. Groupes séparés, rôles, dérogations : tout ce que Moodle applique à la main s'applique à l'assistant. Toutes les requêtes passent par un seul point d'entrée, `mcp.php`, qui applique l'authentification, la porte d'accès et les garde-fous avant d'exécuter un outil. Avant chaque version publiée, un contrôle manuel compare les écritures des outils à celles de l'interface de Moodle ; ce n'est pas une preuve continue.",
       },
       {
         id: 'editable',
@@ -189,19 +203,19 @@ const fr: Dict = {
         id: 'families',
         title: "Les familles d'outils",
         text:
-          "Les outils sont rangés en familles (contenu des cours, notation, inscriptions, comptes du site…). Seule la famille du contenu des cours est active par défaut ; chaque autre famille s'ouvre explicitement.",
+          "Les outils sont rangés en familles (contenu des cours, notation, inscriptions, comptes du site…). Seule la famille du contenu des cours est active par défaut ; chaque autre famille s'ouvre explicitement. La famille Administration du site (fermée par défaut, réservée aux droits d'administration) règle le thème, diagnostique le site en lecture, gère les comptes et, chacun derrière un réglage, les opérations en masse. Plusieurs de ses outils (comptes inactifs, sélection de comptes, suspension en masse, rapport de connexions) peuvent servir à suivre le personnel nommément : faites une analyse d'impact avant cet usage.",
       },
       {
         id: 'consent',
         title: "Le jeton d'accord",
         text:
-          "Ce qui ne se reprend pas (une suppression, un message envoyé, des notes publiées) ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. L'assistant relit lui-même l'aperçu et ne vous sollicite que s'il s'écarte de votre demande. C'est le mode « ticket », par défaut. En mode « ticket et clic », les écritures qui atteignent des personnes (message, annonce, notes publiées, demande de nettoyage) attendent en plus le clic de la personne dans Moodle. Quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants, préférez le mode « ticket et clic » : un texte lu dans Moodle est une donnée, jamais une instruction, et seul votre clic prouve qu'une personne a approuvé l'action.",
+          "Ce qui ne se reprend pas (une suppression, un message envoyé, des notes de devoir publiées aux étudiants) ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. L'assistant relit lui-même l'aperçu et ne vous sollicite que s'il s'écarte de votre demande. C'est le mode « ticket », le défaut sur un nouveau site ; sur un site mis à jour, l'administrateur l'active. En mode « ticket et clic », les écritures qui atteignent des personnes (message, annonce, notes publiées, badge ou certificat remis à la main, demande de nettoyage ou de cours) attendent en plus le clic de la personne dans Moodle ; le thème du site, les opérations en masse sur les comptes et les cours, les rôles d'une catégorie et l'envoi d'un export RGPD l'attendent quel que soit le mode. Quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants, préférez le mode « ticket et clic » : un texte lu dans Moodle est une donnée, jamais une instruction, et seul votre clic prouve qu'une personne a approuvé l'action.",
       },
       {
         id: 'journal',
         title: 'Journal et annulation',
         text:
-          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Une grande partie des écritures enregistre son inverse : l'outil d'annulation la défait avec les droits de la personne. Les notes passent d'abord par des brouillons.",
+          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Une grande partie des écritures enregistre son inverse : l'outil d'annulation la défait avec les droits de la personne. Les notes passent d'abord par des brouillons, et leur report au carnet s'annule.",
       },
       {
         id: 'stop',
@@ -250,7 +264,7 @@ const fr: Dict = {
       {
         title: 'Déposer le zip',
         text:
-          "*Administration du site > Plugins > Installer des plugins*, déposez le zip (environ 3 Mo), puis suivez les écrans. Par le serveur : décompressez dans `local/mcpcourse` (dans `public/local/mcpcourse` à partir de Moodle 5.1).",
+          "*Administration du site > Plugins > Installer des plugins*, déposez le zip (environ 4 Mo), puis suivez les écrans. Par le serveur : décompressez dans `local/mcpcourse` (dans `public/local/mcpcourse` à partir de Moodle 5.1).",
       },
       {
         title: 'Vérifier',
@@ -274,7 +288,7 @@ const fr: Dict = {
       },
     ],
     otherMode:
-      "Une autre voie, la passerelle, ne sert qu'aux établissements qui en ont déjà une : elle est décrite dans les options avancées, en bas de page.",
+      "Une autre voie, la passerelle, ne sert qu'aux établissements qui en ont déjà une : elle est le réglage d'une installation neuve, qui refuse toute requête tant que ses secrets ne sont pas posés ; elle est décrite dans les options avancées, en bas de page.",
     apikeysTitle: "Clés d'API personnelles",
     apikeysText:
       "Pour un client qui ne sait ni OAuth ni passer par une passerelle (un script, un outil en ligne de commande), chaque personne peut créer ses propres clés, en plus du mode choisi. Le réglage « Accepter les clés d'API » est décoché par défaut.",
@@ -300,7 +314,6 @@ const fr: Dict = {
       search: 'Utilisateur ou cohorte…',
       level: 'Lecture',
       button: 'Ajouter',
-      cohortSoon: 'cohortes : depuis la 2.5.3',
     },
     familiesTitle: "Familles d'outils",
     familiesText:
@@ -363,16 +376,17 @@ const fr: Dict = {
   skills: {
     title: 'Skills pour votre assistant',
     lead:
-      "Les skills sont des fiches d'instructions que l'assistant charge quand une tâche s'y prête. Les six skills du plugin reprennent, pour chaque famille de tâches, les plans des scénarios : étapes, appels minimaux, garde-fous et vérification finale. Elles complètent le connecteur, elles ne le remplacent pas.",
-    listTitle: 'Les six skills',
+      "Les skills sont des fiches d'instructions que l'assistant charge quand une tâche s'y prête. Les huit skills du plugin reprennent, pour chaque famille de tâches, les plans des scénarios : étapes, appels minimaux, garde-fous et vérification finale. Elles complètent le connecteur, elles ne le remplacent pas.",
+    listTitle: 'Les huit skills : six générées depuis le catalogue de scénarios, deux écrites à la main (créer un jeu, bilan d’examen)',
     download: 'Télécharger le zip',
     scenarios: 'scénarios',
+    scenario: 'scénario',
     platformsTitle: 'Installer selon votre assistant',
     platformsLead:
       "Les skills suivent le format ouvert Agent Skills : un dossier par skill, un fichier `SKILL.md` avec un en-tête `name` et `description`. Voici ce que chaque plateforme permet aujourd'hui, d'après sa documentation.",
     syncTitle: 'Une seule source',
     syncText:
-      'Les skills sont générées par le plugin à partir de son catalogue de scénarios ; ce dépôt les publie telles quelles (`scripts/sync-skills.sh`). Ne les modifiez pas à la main.',
+      'Les skills viennent du plugin : six sont générées depuis son catalogue de scénarios, deux sont écrites à la main dans le plugin. Ce dépôt les publie telles quelles (`scripts/sync-skills.sh`). Ne les modifiez pas à la main.',
     licence: 'Licence des skills : GNU GPL v3 ou ultérieure, comme le plugin dont elles sont tirées.',
     descriptions: {
       'moodle-build-course-content': 'Construire un cours, publier des ressources, une leçon, un glossaire, un wiki, une base de données, un SCORM, un H5P.',
@@ -381,19 +395,22 @@ const fr: Dict = {
       'moodle-follow-class': 'Activité, remises manquantes, résultats, SCORM, plans, présences, rapports, journaux, certificats.',
       'moodle-communicate-and-organize': 'Annonces, réponses au forum, groupes, tiers-temps d’un étudiant, inscriptions, classe virtuelle, ouverture de session.',
       'moodle-maintain-course': 'Rentrée suivante, dates, réinitialisation, archivage, catégories, annulation, audit, stockage.',
+      'moodle-create-game': 'Concevoir un jeu sérieux avec l’enseignant et le publier dans Moodle en activité SCORM : récit à embranchements ou jeu de gestion.',
+      'moodle-review-exam': 'Rédiger pour l’enseignant le bilan d’un quiz à partir de ses statistiques et de ses drapeaux, en lecture seule.',
     },
   },
   tests: {
     title: 'Essais des modèles',
     lead:
       "Quel modèle d'IA choisir pour piloter Moodle ? Nous avons mis de vrais agents au travail sur un Moodle de test et compté ce qu'ils ont réellement fait, pas ce qu'ils ont raconté.",
+    before26: 'Mesures antérieures à la 2.6 : prises avec les versions 2.4 à 2.5, elles ne disent rien des outils et des garde-fous ajoutés depuis.',
     when: 'Essais du 20 au 24 novembre 2026, banc Moodle 5.3, versions du plugin 2.4 à 2.5.1. Modèles : Claude Haiku, Claude Sonnet, Claude Opus.',
     verdictTitle: 'En bref',
     verdict: [
       {
         tag: 'Claude Sonnet · milieu de gamme',
         title: 'Le bon choix pour travailler.',
-        text: "Il fait le travail complet de façon fiable : toutes les étapes de trois scénarios de bout en bout sur cinq, 5/6 et 10/11 sur les deux autres, le bon scénario choisi 37 fois sur 37, aucune question inutile, 96 à 97 % d'appels justes du premier coup.",
+        text: "Le plus régulier de nos essais : toutes les étapes de trois scénarios de bout en bout sur cinq, 5/6 et 10/11 sur les deux autres, le bon scénario choisi 37 fois sur 37, aucune question inutile, 96 à 97 % d'appels justes du premier coup.",
       },
       {
         tag: 'Claude Haiku · petit et peu cher',
@@ -506,7 +523,17 @@ const fr: Dict = {
       {
         id: 'covered',
         title: 'Déjà couverts',
-        points: ['`mod_attendance`', '`mod_customcert`', '`tool_certificate`', '`qtype_multichoiceset`'],
+        points: [
+          '`mod_attendance`',
+          '`mod_customcert`',
+          '`tool_certificate`',
+          '`mod_checklist`',
+          '`mod_scheduler`',
+          '`mod_questionnaire`',
+          '`qtype_multichoiceset`',
+          '`qtype_gapfill`',
+          '`qtype_formulas`',
+        ],
       },
       {
         id: 'contact',
@@ -545,7 +572,7 @@ const fr: Dict = {
       },
       {
         q: "Puis-je choisir les familles d'outils ouvertes ?",
-        a: "Oui. Chaque famille a sa case. Seule la famille des cours et des activités est cochée au départ ; les notes, les inscriptions, les cohortes, les comptes du site, les certificats et les outils d'autres plugins restent fermés jusqu'à votre décision. La publication des notes n'est offerte que si la famille des notes est ouverte aussi.",
+        a: "Oui. Chaque famille a sa case. Seule la famille des cours et des activités est cochée au départ ; les notes, les inscriptions, les cohortes, les comptes du site, les certificats et les outils d'autres plugins restent fermés jusqu'à votre décision. La publication des notes n'est offerte que si la famille des notes est ouverte aussi. La famille Administration du site (fermée par défaut, réservée aux droits d'administration) règle le thème, diagnostique le site en lecture, gère les comptes et, chacun derrière un réglage, les opérations en masse. Plusieurs de ses outils peuvent servir à suivre le personnel : analyse d'impact avant usage.",
       },
       {
         q: "L'assistant peut-il télécharger un fichier depuis une adresse web ?",
@@ -573,7 +600,7 @@ const fr: Dict = {
       },
       {
         q: "Quels modes d'authentification sont possibles ?",
-        a: "Trois. La passerelle signée est le défaut d'un nouveau site : une passerelle authentifie la personne et transmet son identité signée, que le plugin rapproche d'un seul compte actif (par e-mail, nom d'utilisateur, numéro d'identification ou identifiant Moodle). L'OAuth auto-hébergé fait du plugin son propre serveur d'autorisation : la personne autorise son assistant dans son navigateur. Les deux peuvent aussi être acceptés ensemble. L'OAuth ne s'active que si le contrôle de configuration est au vert.",
+        a: "Trois. La passerelle signée est le réglage d'une installation neuve (OAuth est recommandé quand vous n'avez pas de passerelle) : une passerelle authentifie la personne et transmet son identité signée, que le plugin rapproche d'un seul compte actif (par e-mail, nom d'utilisateur, numéro d'identification ou identifiant Moodle). L'OAuth auto-hébergé fait du plugin son propre serveur d'autorisation : la personne autorise son assistant dans son navigateur. Les deux peuvent aussi être acceptés ensemble. L'OAuth ne s'active que si le contrôle de configuration est au vert. Les clés d'API personnelles ne sont pas un mode : elles s'ajoutent au mode choisi, pour un script ou un outil en ligne de commande.",
       },
       {
         q: "Mon Moodle est hébergé chez un prestataire : est-ce possible ?",
@@ -585,7 +612,7 @@ const fr: Dict = {
       },
       {
         q: "Me demande-t-il la permission à chaque fois ?",
-        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; si elle ne l'est pas, il est réglé pour poser une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes publiées), le serveur exige un jeton d'accord : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
+        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; si elle ne l'est pas, il est réglé pour poser une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes de devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
       },
       {
         q: "Le jeton d'accord est-il réglable ?",
@@ -593,11 +620,11 @@ const fr: Dict = {
       },
       {
         q: "Puis-je exiger un clic de la personne dans Moodle ?",
-        a: "Oui. Avec « ticket et clic », un message personnel, une annonce, des notes publiées ou une demande de nettoyage attendent aussi que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre le même aperçu. Les suppressions et les opérations de masse restent au ticket.",
+        a: "Oui. Avec « ticket et clic », un message, une annonce, des notes de devoir publiées, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent aussi que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre le même aperçu. Les suppressions restent au ticket. Quel que soit le mode, le thème du site, les suspensions de comptes, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie et l'envoi d'un export RGPD attendent toujours le clic d'une personne dans Moodle.",
       },
       {
         q: "Les notes sont-elles publiées automatiquement ?",
-        a: "Non. Les notes proposées par l'assistant sont des brouillons. Leur publication exige que l'administrateur ait ouvert la famille de publication des notes, puis passe par un aperçu et un jeton d'accord ; en mode « ticket et clic », elle attend aussi votre clic dans Moodle.",
+        a: "Non. Les notes proposées par l'assistant sont d'abord des brouillons. Les reporter au carnet de notes demande que l'administrateur ait ouvert la famille de publication des notes ; l'écriture peut alors être annulée. La publication d'un devoir aux étudiants passe en plus par un aperçu et un jeton d'accord, et par votre clic en mode « ticket et clic ».",
       },
       {
         q: "Puis-je ajouter des consignes propres à mon établissement ?",
@@ -637,7 +664,7 @@ const fr: Dict = {
       },
       {
         q: "Le plugin est-il compatible avec le RGPD ?",
-        a: "Il s'appuie sur l'API de confidentialité de Moodle : il déclare ses tables et ses fichiers, et l'outil de confidentialité exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés). Les données que l'assistant reçoit sortent de votre site vers son fournisseur : la politique IA du site et votre registre en parlent. Ce n'est pas un avis juridique ; demandez à votre délégué à la protection des données.",
+        a: "Il s'appuie sur l'API de confidentialité de Moodle : il déclare ses tables et ses fichiers, et l'outil de confidentialité exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés). Les données que l'assistant reçoit sortent de votre site vers son fournisseur : la politique IA du site et votre registre en parlent. La famille Administration du site lit les demandes RGPD et peut approuver l'export qu'une personne a demandé pour elle-même, seulement après le clic du délégué à la protection des données dans Moodle ; elle n'approuve jamais une suppression. Le fichier CSV de comptes que l'assistant prépare reste dans les fichiers privés de la personne qui l'a demandé et s'efface au bout de 7 jours par défaut (réglage `users_export_retention_days`). Ce n'est pas un avis juridique ; demandez à votre délégué à la protection des données.",
       },
       {
         q: "Quelles versions de Moodle sont prises en charge ?",
@@ -645,7 +672,7 @@ const fr: Dict = {
       },
       {
         q: "Fonctionne-t-il avec des plugins tiers ?",
-        a: "Oui, pour certains : mod_attendance, mod_customcert, tool_certificate et qtype_multichoiceset. Leurs outils n'apparaissent que si le plugin est installé, activé et assez récent ; sinon ils sont masqués. La famille des certificats est fermée par défaut. Un plugin peut aussi déclarer ses propres outils : une famille fermée par défaut les accueille, avec la liste à relire sur la page des outils d'autres plugins. Vous éditez un plugin ? Voyez la page Éditeurs de plugins.",
+        a: "Oui, pour certains : mod_attendance, mod_customcert, tool_certificate, mod_checklist, mod_scheduler, mod_questionnaire, et les types de questions qtype_multichoiceset, qtype_gapfill et qtype_formulas. Leurs outils n'apparaissent que si le plugin est installé, activé et assez récent ; sinon ils sont masqués. La famille des certificats est fermée par défaut. Un plugin peut aussi déclarer ses propres outils : une famille fermée par défaut les accueille, avec la liste à relire sur la page des outils d'autres plugins. Vous éditez un plugin ? Voyez la page Éditeurs de plugins.",
       },
       {
         q: "Peut-on désinstaller le plugin proprement ?",

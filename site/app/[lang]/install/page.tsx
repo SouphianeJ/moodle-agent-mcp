@@ -40,7 +40,7 @@ function GateFigure({ f }: { f: Dict['install']['gateFigure'] }) {
         </div>
         <div className="gate-panel">
           <div className="gate-add-title">
-            {f.add} <span className="gate-soon">{f.cohortSoon}</span>
+            {f.add}
           </div>
           <div className="gate-add">
             <span className="gate-field">{f.search}</span>

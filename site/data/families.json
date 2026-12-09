@@ -26,8 +26,8 @@
       "en": "Thirty-two papers, one Sunday. Mind taking a first look for me?"
     },
     "note": {
-      "fr": "Les notes partent en brouillon ; c'est vous qui validez.",
-      "en": "Grades start as drafts; you are the one who approves them."
+      "fr": "Les notes partent en brouillon ; leur report au carnet s'annule.",
+      "en": "Grades start as drafts; writing them to the gradebook can be undone."
     }
   },
   "moodle-follow-class": {

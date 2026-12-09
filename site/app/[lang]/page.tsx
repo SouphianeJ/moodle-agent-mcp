@@ -5,7 +5,7 @@ import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
 import { pageMeta } from '@/lib/meta';
-import { scenarioFamilies } from '@/lib/scenarios';
+import { scenarioCount, scenarioFamilies, toolCount } from '@/lib/scenarios';
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -96,7 +96,7 @@ export default async function Home({ params }: Props) {
             <ul className="facts">
               {t.facts.map((f) => (
                 <li key={f.label}>
-                  <strong>{f.value}</strong>
+                  <strong>{f.count === 'scenarios' ? scenarioCount : f.count === 'tools' ? toolCount : f.value}</strong>
                   <span>{f.label}</span>
                 </li>
               ))}
@@ -157,7 +157,7 @@ export default async function Home({ params }: Props) {
       <section className="section" aria-labelledby="scen">
         <div className="container">
           <div className="section-head">
-            <h2 id="scen">{t.scenariosTitle}</h2>
+            <h2 id="scen">{t.scenariosTitle.replace(/\d+/, String(scenarioCount))}</h2>
             <p className="lead">{t.scenariosText}</p>
           </div>
           <div className="grid grid-3">
@@ -182,7 +182,7 @@ export default async function Home({ params }: Props) {
           </div>
           <div className="actions">
             <Link className="btn btn-ghost" href={href(lang, 'scenarios')}>
-              {t.scenariosCta} <Arrow />
+              {t.scenariosCta.replace(/\d+/, String(scenarioCount))} <Arrow />
             </Link>
           </div>
         </div>
@@ -214,11 +214,28 @@ export default async function Home({ params }: Props) {
               </li>
             ))}
           </ol>
+          <p className="card-muted trust-more">{t.trustMore}</p>
           <div className="actions">
             <Link className="btn btn-ghost" href={href(lang, 'security')}>
               {t.trustCta} <Arrow />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="news">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="news">{t.news.title}</h2>
+          </div>
+          <ul className="done news-list">
+            {t.news.items.map((item) => (
+              <li key={item}>
+                <Check />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

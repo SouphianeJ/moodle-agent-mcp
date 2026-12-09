@@ -59,6 +59,10 @@ export default async function ModelTests({ params }: Props) {
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
           <p className="when">{t.when}</p>
+          <p className="notice" role="note">
+            <Info />
+            <span>{t.before26}</span>
+          </p>
         </div>
       </section>
 

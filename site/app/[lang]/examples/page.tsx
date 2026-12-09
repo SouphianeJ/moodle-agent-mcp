@@ -36,6 +36,10 @@ export default async function ExamplesPage({ params }: Props) {
           <div className="section-head">
             <h2 id="mesures">{m.title}</h2>
             <p className="lead">{m.lead}</p>
+            <p className="notice" role="note">
+              <Info />
+              <span>{m.before26}</span>
+            </p>
           </div>
           <div className="grid grid-2 measured">
             {m.runs.map((r) => (

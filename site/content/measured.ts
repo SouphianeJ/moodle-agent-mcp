@@ -29,6 +29,8 @@ export type HaikuRun = { id: string; request: string; verdict: string; ok: boole
 export type Measured = {
   title: string;
   lead: string;
+  /** Notice: the measurements predate 2.6. */
+  before26: string;
   request: string;
   done: string;
   tokens: string;
@@ -59,6 +61,7 @@ export const measured: Record<Locale, Measured> = {
     title: 'Exemples mesurés',
     lead:
       'Un cours de 200 étudiants, 50 copies à corriger, une cohorte de 30 à inscrire. Quatre demandes tapées telles quelles, avec Claude Sonnet, sur un Moodle de test aux élèves fictifs. Pour chacune : ce qui a réellement été fait dans Moodle, et les tokens traités. Version mesurée : plugin 2.5.6.',
+    before26: 'Mesures antérieures à la 2.6 : prises avec le plugin 2.5.6, elles ne disent rien des outils et des garde-fous ajoutés depuis.',
     request: 'Demande',
     done: 'Ce qui a été réellement fait',
     tokens: 'tokens traités en moyenne',
@@ -196,6 +199,7 @@ export const measured: Record<Locale, Measured> = {
     title: 'Measured examples',
     lead:
       'A course of 200 students, 50 submissions to grade, a cohort of 30 to enrol. Four requests typed as is, with Claude Sonnet, on a test Moodle with fictitious students. For each one: what was really done in Moodle, and the tokens processed. Version measured: plugin 2.5.6.',
+    before26: 'Measurements from before 2.6: taken with plugin 2.5.6, they say nothing of the tools and guards added since.',
     request: 'Request',
     done: 'What was really done',
     tokens: 'tokens processed on average',
