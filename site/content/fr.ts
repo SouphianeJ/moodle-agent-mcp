@@ -12,6 +12,7 @@ const fr: Dict = {
     close: 'Fermer le menu',
     home: 'Accueil',
     examples: 'Exemples',
+    demos: 'Démos',
     scenarios: 'Scénarios',
     security: 'Sécurité',
     install: 'Installer',
@@ -151,6 +152,40 @@ const fr: Dict = {
     testsCta: 'Voir les essais des modèles',
     measuredCta: 'Voir des exemples mesurés',
     startCta: "Guide d'installation",
+  },
+  demos: {
+    title: 'Démos : des sessions réelles, rejouées',
+    lead:
+      "Six courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP de Moodle, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
+    note:
+      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Rien n'est filmé sur un vrai site et rien n'est tapé à la main dans les chiffres : modèle, version du plugin et tokens viennent de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français.",
+    homeTitle: 'Voir une vraie session',
+    homeLead:
+      "Une demande, en français, à un cours vide : l'assistant lit le cours et vos droits, puis construit, avec les droits de l'enseignante et jamais plus.",
+    examplesTitle: 'Une correction en brouillon, en vidéo',
+    examplesLead:
+      "Cinquante copies remises, une demande et une limite claire : rien n'est publié. Les brouillons attendent la relecture de l'enseignante.",
+    all: 'Toutes les démos',
+    see: 'Voir la démo : {title}',
+    replayed: 'session réelle rejouée · données fictives',
+    model: 'Modèle',
+    plugin: 'plugin',
+    fallback: 'Télécharger la vidéo (MP4)',
+    captionLabel: { fr: 'Français', en: 'English' },
+    items: {
+      'cours-une-demande':
+        "Un cours vide que l'enseignante a ouvert à l'assistant. Une demande ; il lit le cours et ses droits, puis écrit un titre, un encadré d'objectif et une illustration par semaine.",
+      'jeu-mobile':
+        "Un chapitre sur l'hameçonnage devient un jeu noté. L'assistant pose ses questions avec une proposition chacune, le moteur du serveur contrôle le jeu avant publication, puis le jeu se joue sur un téléphone.",
+      'badge-dessine':
+        "Un cours de formation et son quiz final, sans badge. L'assistant dessine le badge, le crée et pose son critère ; il le laisse inactif, signale que le quiz n'a pas de note de réussite et demande avant d'activer.",
+      'correction-brouillon':
+        "Cinquante copies à corriger. L'assistant lit l'énoncé et la grille, puis les copies par pages de dix, et écrit des brouillons : un niveau par critère, une remarque, un commentaire. Rien n'est publié aux étudiants.",
+      'bilan-examen':
+        "Quarante étudiants ont passé le quiz. L'assistant lit les résultats sans rien écrire et repère trois questions à regarder : un piège, une question modifiée en cours de route, une qui sépare mal les niveaux.",
+      'maquette-rentree':
+        "Une responsable de formation prépare la rentrée. L'assistant crée les catégories et les semestres, copie le cours modèle, inscrit la cohorte de trente et la répartit en trois groupes.",
+    },
   },
   examples: {
     title: 'Exemples de demandes',

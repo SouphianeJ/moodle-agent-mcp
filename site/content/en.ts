@@ -12,6 +12,7 @@ const en: Dict = {
     close: 'Close the menu',
     home: 'Home',
     examples: 'Examples',
+    demos: 'Demos',
     scenarios: 'Scenarios',
     security: 'Security',
     install: 'Install',
@@ -150,6 +151,40 @@ const en: Dict = {
     testsCta: 'See the model tests',
     measuredCta: 'See measured examples',
     startCta: 'Installation guide',
+  },
+  demos: {
+    title: 'Demos: real sessions, replayed',
+    lead:
+      'Six short videos: a request to the assistant, the calls it makes to the MCP server of Moodle, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
+    note:
+      'Courses, people and data are fictitious, on a site made for the occasion. Nothing is filmed on a real site and nothing in the figures is typed by hand: model, plugin version and tokens come from the session. No voice: captions (English and French) explain each step. The Moodle interface is in French.',
+    homeTitle: 'Watch a real session',
+    homeLead:
+      'One request, in French, to an empty course: the assistant reads the course and your rights, then builds with the teacher’s rights and never more.',
+    examplesTitle: 'Grading as drafts, on video',
+    examplesLead:
+      'Fifty submissions handed in, one request and a clear limit: nothing is published. The drafts wait for the teacher’s review.',
+    all: 'All the demos',
+    see: 'Watch the demo: {title}',
+    replayed: 'real session replayed · fictitious data',
+    model: 'Model',
+    plugin: 'plugin',
+    fallback: 'Download the video (MP4)',
+    captionLabel: { fr: 'Français', en: 'English' },
+    items: {
+      'cours-une-demande':
+        'An empty course that the teacher has opened to the assistant. One request; it reads the course and its rights, then writes a title, a goal box and an illustration for each week.',
+      'jeu-mobile':
+        'A chapter on phishing becomes a graded game. The assistant asks its questions, each with a proposal, the engine of the server checks the game before it is published, then the game is played on a phone.',
+      'badge-dessine':
+        'A training course and its final quiz, with no badge. The assistant draws the badge, creates it and sets its criterion; it leaves it inactive, says that the quiz has no pass grade and asks before activating.',
+      'correction-brouillon':
+        'Fifty submissions to grade. The assistant reads the brief and the rubric, then the submissions ten at a time, and writes drafts: a level per criterion, a remark, a comment. Nothing is published to the students.',
+      'bilan-examen':
+        'Forty students sat the quiz. The assistant reads the results without writing anything and picks out three questions to look at: a trap, a question changed along the way, one that separates the levels poorly.',
+      'maquette-rentree':
+        'A programme director prepares the new year. The assistant creates the categories and semesters, copies the model course, enrols the cohort of thirty and splits it into three groups.',
+    },
   },
   examples: {
     title: 'Example requests',

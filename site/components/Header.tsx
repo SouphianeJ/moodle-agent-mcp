@@ -10,6 +10,7 @@ import { ThemeToggle } from './ThemeToggle';
 export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
   const items: NavItem[] = [
     { href: href(lang, 'examples'), label: t.examples },
+    { href: href(lang, 'demos'), label: t.demos },
     { href: href(lang, 'scenarios'), label: t.scenarios },
     { href: href(lang, 'security'), label: t.security },
     { href: href(lang, 'install'), label: t.install },

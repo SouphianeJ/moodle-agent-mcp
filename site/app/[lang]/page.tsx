@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Conversation } from '@/components/Conversation';
+import { DemoLink, DemoVideo } from '@/components/DemoVideo';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
@@ -65,6 +66,7 @@ export default async function Home({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = getDict(lang).home;
   const families = scenarioFamilies(lang);
+  const d = getDict(lang).demos;
   return (
     <>
       <section className="hero">
@@ -110,6 +112,21 @@ export default async function Home({ params }: Props) {
               </svg>
               {t.aside}
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="demo">
+        <div className="container demo-section">
+          <div className="section-head">
+            <h2 id="demo">{d.homeTitle}</h2>
+            <p className="lead">{d.homeLead}</p>
+          </div>
+          <DemoVideo id="cours-une-demande" lang={lang} t={d} />
+          <div className="actions">
+            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
+              {d.all} <Arrow />
+            </Link>
           </div>
         </div>
       </section>
@@ -236,6 +253,9 @@ export default async function Home({ params }: Props) {
               </li>
             ))}
           </ul>
+          <p className="demo-links">
+            <DemoLink id="badge-dessine" lang={lang} t={d} />
+          </p>
         </div>
       </section>
 

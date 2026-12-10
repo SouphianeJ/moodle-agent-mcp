@@ -34,6 +34,11 @@ cd site && npm ci && npm run lint && npm run typecheck && npm run build   # site
 deploy/deploy.sh --target /srv/moodle-agent-mcp    # build and switch the served release; --rollback to go back
 ```
 
+Demo videos (`site/public/demos/`, read by `site/lib/demos.ts`): to add or replace one, run
+`node scripts/sync-demos.mjs <folder of the demo>` (the folder holds the mp4, webm, poster, `.fr.vtt`, `.en.vtt` and its `demos.json`),
+then rebuild; `node scripts/sync-demos.mjs --check` verifies files, sizes and SHA-256. The caption of a video (duration, model, plugin
+version, tokens) is read from the manifest. Run `node scripts/csp-hashes.mjs --write` after the build and commit `deploy/Caddyfile.site`.
+
 The plugin is the single source of the skills and of the scenario list: never edit `skills/` or `site/data/scenarios.json`
 by hand. The French titles of the scenarios live in `site/data/scenarios.fr.json`; the lint fails when one is missing.
 A tag `v*` runs the release workflow, which attaches the skill zips (the skills only) to the GitHub release.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DemoVideo } from '@/components/DemoVideo';
 import { examples } from '@/content/examples';
 import { duration, measured, tokens } from '@/content/measured';
 import { Arrow, Check, Info, Shield } from '@/components/Icons';
@@ -22,6 +23,7 @@ export default async function ExamplesPage({ params }: Props) {
   const [open, close] = lang === 'fr' ? ['«\u00a0', '\u00a0»'] : ['“', '”'];
   const colon = lang === 'fr' ? ' : ' : ': ';
   const m = measured[lang];
+  const d = getDict(lang).demos;
   const titles = new Map(scenarioFamilies(lang).flatMap((f) => f.scenarios.map((s) => [s.slug, s.title] as const)));
   return (
     <>
@@ -136,7 +138,22 @@ export default async function ExamplesPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section alt" aria-labelledby="illustratifs">
+      <section className="section alt" aria-labelledby="video">
+        <div className="container demo-section">
+          <div className="section-head">
+            <h2 id="video">{d.examplesTitle}</h2>
+            <p className="lead">{d.examplesLead}</p>
+          </div>
+          <DemoVideo id="correction-brouillon" lang={lang} t={d} />
+          <div className="actions">
+            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
+              {d.all} <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="illustratifs">
         <div className="container">
           <div className="section-head">
             <h2 id="illustratifs">{m.illustrativeTitle}</h2>

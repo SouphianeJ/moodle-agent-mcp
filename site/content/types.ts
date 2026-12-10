@@ -35,6 +35,7 @@ export type Dict = {
     close: string;
     home: string;
     examples: string;
+    demos: string;
     scenarios: string;
     security: string;
     install: string;
@@ -91,6 +92,26 @@ export type Dict = {
     testsCta: string;
     measuredCta: string;
     startCta: string;
+  };
+  demos: {
+    title: string;
+    lead: string;
+    /** What a video is, said once under the lead. */
+    note: string;
+    homeTitle: string;
+    homeLead: string;
+    examplesTitle: string;
+    examplesLead: string;
+    all: string;
+    /** `{title}` is the title of the demo. */
+    see: string;
+    replayed: string;
+    model: string;
+    plugin: string;
+    fallback: string;
+    captionLabel: Record<'fr' | 'en', string>;
+    /** What each demo shows, by demo id. */
+    items: Record<string, string>;
   };
   examples: { title: string; lead: string; disclaimer: string; request: string; plan: string; result: string; guard: string; scenario: string };
   scenarios: {

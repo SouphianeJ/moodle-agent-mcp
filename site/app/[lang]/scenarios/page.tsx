@@ -1,8 +1,17 @@
 import { ScenarioBrowser } from '@/components/ScenarioBrowser';
 import { getDict } from '@/lib/dict';
-import { asLocale } from '@/lib/i18n';
+import { demoById } from '@/lib/demos';
+import { asLocale, href } from '@/lib/i18n';
 import { pageMeta } from '@/lib/meta';
 import { scenarioCount, scenarioFamilies, scenarioSource } from '@/lib/scenarios';
+
+/** The video that shows a family of scenarios: a link to the /demos page, never a player (one video at most per page). */
+const familyDemos: Record<string, string> = {
+  'moodle-create-game': 'jeu-mobile',
+  'moodle-grade-student-work': 'correction-brouillon',
+  'moodle-review-exam': 'bilan-examen',
+  'moodle-maintain-course': 'maquette-rentree',
+};
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -15,6 +24,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ScenariosPage({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = getDict(lang).scenarios;
+  const d = getDict(lang).demos;
   return (
     <>
       <section className="page-head">
@@ -28,7 +38,12 @@ export default async function ScenariosPage({ params }: Props) {
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <ScenarioBrowser families={scenarioFamilies(lang)} labels={{ filterLabel: t.filterLabel, all: t.all, risk: t.risk, skill: t.skill }} />
+          <ScenarioBrowser
+            families={scenarioFamilies(lang)}
+            demos={Object.fromEntries(
+              Object.entries(familyDemos).map(([family, id]) => [family, { href: href(lang, 'demos', id), label: d.see.replace('{title}', demoById(id).title[lang]) }]),
+            )}
+            labels={{ filterLabel: t.filterLabel, all: t.all, risk: t.risk, skill: t.skill }} />
         </div>
       </section>
     </>

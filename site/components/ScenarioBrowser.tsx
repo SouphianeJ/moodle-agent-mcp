@@ -1,13 +1,23 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import type { Family } from '@/lib/scenarios';
-import { FamilyIcon } from './Icons';
+import { Arrow, FamilyIcon } from './Icons';
 
 type Labels = { filterLabel: string; all: string; risk: Record<string, string>; skill: string };
 
 /** The scenarios grouped by family, with a filter. Without JavaScript every family is shown. */
-export function ScenarioBrowser({ families, labels }: { families: Family[]; labels: Labels }) {
+export function ScenarioBrowser({
+  families,
+  labels,
+  demos = {},
+}: {
+  families: Family[];
+  labels: Labels;
+  /** A link to the demo of a family, by family id. */
+  demos?: Record<string, { href: string; label: string }>;
+}) {
   const [shown, setShown] = useState<string>('all');
   return (
     <>
@@ -40,6 +50,13 @@ export function ScenarioBrowser({ families, labels }: { families: Family[]; labe
                 <span className="count">
                   {labels.skill} <code>{f.id}</code> · {f.scenarios.length}
                 </span>
+                {demos[f.id] ? (
+                  <p className="demo-links">
+                    <Link className="demo-link" href={demos[f.id].href}>
+                      {demos[f.id].label} <Arrow />
+                    </Link>
+                  </p>
+                ) : null}
               </div>
             </div>
             <ul className="scenario-list">

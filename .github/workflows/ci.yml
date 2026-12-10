@@ -61,11 +61,14 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
       - run: npm run typecheck
+      - name: The demo videos match their manifest (files, sizes, SHA-256)
+        working-directory: .
+        run: node scripts/sync-demos.mjs --check
       - run: npm run build
       - name: The export has every page, in both languages
         run: |
           for lang in fr en; do
-            for page in "" examples/ scenarios/ security/ install/ skills/ faq/ legal/ missing/; do
+            for page in "" examples/ demos/ scenarios/ security/ install/ skills/ faq/ legal/ missing/; do
               test -f "out/$lang/${page}index.html" || { echo "missing out/$lang/${page}index.html"; exit 1; }
             done
           done
