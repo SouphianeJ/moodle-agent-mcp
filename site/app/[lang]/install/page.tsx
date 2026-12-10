@@ -1,4 +1,5 @@
 import { Arrow, External, Info } from '@/components/Icons';
+import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import type { Dict } from '@/content/types';
 import { getDict } from '@/lib/dict';
@@ -70,7 +71,7 @@ export default async function InstallPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="installer">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
           <nav aria-label={t.toc}>
@@ -82,7 +83,7 @@ export default async function InstallPage({ params }: Props) {
               ))}
             </ul>
           </nav>
-        </div>
+        </PageHead>
       </section>
       <div className="container" style={{ paddingBottom: 72 }}>
         <section className="block" id="plugin" aria-labelledby="h-plugin">

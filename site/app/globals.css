@@ -2741,23 +2741,24 @@ h3 {
   height: auto;
 }
 
-.footer-logo.on-dark {
+/* An image drawn for one theme only: the logos of the footer, the pictograms of the kit v3. */
+.on-dark {
   display: none;
 }
 
-:root[data-theme='dark'] .footer-logo.on-light {
+:root[data-theme='dark'] .on-light {
   display: none;
 }
 
-:root[data-theme='dark'] .footer-logo.on-dark {
+:root[data-theme='dark'] .on-dark {
   display: block;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .footer-logo.on-light {
+  :root:not([data-theme='light']) .on-light {
     display: none;
   }
-  :root:not([data-theme='light']) .footer-logo.on-dark {
+  :root:not([data-theme='light']) .on-dark {
     display: block;
   }
 }
@@ -3069,4 +3070,62 @@ h3 {
   .btn-primary:hover {
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------------
+   MagicMood kit v3: pictogram tiles, the illustration of a page head, the avatar of the assistant.
+   ------------------------------------------------------------------------------------------------------------------------ */
+
+/* A tile of the kit v3 brings its own background: the tinted square of .ico steps aside. */
+.ico:has(.tile-ico),
+.voice:hover .ico:has(.tile-ico) {
+  background: none;
+}
+
+.tile-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--mm-radius-icon);
+}
+
+/* Page heads with an illustration: the text, then the drawing on the right; above the title, smaller, on a phone. */
+.page-head-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 320px);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+
+.page-head-text {
+  min-width: 0;
+}
+
+.page-art {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .page-head-art {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .page-art {
+    order: -1;
+    width: min(200px, 56vw);
+  }
+}
+
+/* The avatar of the assistant in the conversation of the home page. */
+.msg .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.who-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
 }

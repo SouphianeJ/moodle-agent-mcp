@@ -19,7 +19,6 @@ const kit = { viewBox: '0 0 64 64', fill: 'none', stroke: 'currentColor', stroke
 const families: Record<string, (p: P) => React.JSX.Element> = {
   build: (p) => (<svg {...kit} {...p}><path d="M32 10 59 24 32 39 5 24ZM6 35l26 15 26-15M6 45l26 15 26-15" /></svg>),
   assess: (p) => (<svg {...kit} {...p}><path d="M4 23 32 8l28 15-28 16ZM14 31v14q18 13 36 0V31M60 23v22" /></svg>),
-  grade: (p) => (<svg {...base} {...p}><path d="m4 20 4-1 11-11-3-3L5 16z" /><path d="m14 7 3 3" /></svg>),
   follow: (p) => (<svg {...kit} {...p}><path d="M9 55V35h11v20ZM27 55V23h12v32ZM46 55V11h12v44Z" fill="currentColor" stroke="none" /></svg>),
   talk: (p) => (
     <svg {...kit} {...p}>
@@ -29,21 +28,31 @@ const families: Record<string, (p: P) => React.JSX.Element> = {
       <circle cx="45" cy="29" r="3" fill="currentColor" stroke="none" />
     </svg>
   ),
-  game: (p) => (
-    <svg {...kit} {...p} fill="currentColor" stroke="none">
-      <path d="M30 11.4q2.2 15.4 16.5 17.6Q32.2 31.2 30 47.15 27.8 31.2 13.5 29 27.8 26.8 30 11.4Z" />
-      <path d="M57 44q1 7 7.5 8-6.5 1-7.5 8.25Q56 53 49.5 52 56 51 57 44Z" />
-      <path d="M13 50.6q.8 5.6 6 6.4-5.2.8-6 6.6-.8-5.8-6-6.6 5.2-.8 6-6.4Z" />
-    </svg>
-  ),
-  maintain: (p) => (<svg {...base} {...p}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" /></svg>),
-  plan: (p) => (<svg {...base} {...p}><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="5" cy="6" r="1.2" /><circle cx="5" cy="12" r="1.2" /><circle cx="5" cy="18" r="1.2" /></svg>),
   rights: (p) => (<svg {...kit} {...p}><circle cx="25" cy="22" r="10" /><path d="M7 56v-5q0-13 18-13t18 13v5M46 15q11 0 11 10t-11 10M49 40q12 1 12 13" /></svg>),
-  undo: (p) => (<svg {...base} {...p}><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>),
   time: (p) => (<svg {...kit} {...p}><path d="M36 5 12 37h17l-4 24 29-34H37Z" /></svg>),
 };
 
+// Pictograms of the MagicMood kit v3 (public/brand/magicmood/icons): tiles with their own background, one for the light
+// theme and one for the dark theme, the CSS showing the one of the current theme (.on-light, .on-dark).
+const tiles: Record<string, string> = {
+  grade: 'corriger-noter',
+  maintain: 'maintenir-nettoyer',
+  undo: 'annuler',
+  game: 'jeu',
+  plan: 'accord',
+  admin: 'administration-site',
+};
+
 export function FamilyIcon({ name, ...p }: P & { name: string }) {
-  const Icon = families[name] ?? families.plan;
-  return <Icon {...p} />;
+  const Icon = families[name];
+  if (Icon) return <Icon {...p} />;
+  const tile = tiles[name] ?? tiles.plan;
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="tile-ico on-light" src={`/brand/magicmood/icons/${tile}-light.svg`} alt="" width={44} height={44} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="tile-ico on-dark" src={`/brand/magicmood/icons/${tile}-dark.svg`} alt="" width={44} height={44} />
+    </>
+  );
 }

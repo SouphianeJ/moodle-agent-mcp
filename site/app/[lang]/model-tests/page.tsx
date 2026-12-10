@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageHead } from '@/components/PageHead';
 import { Info } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import type { Table } from '@/content/types';
@@ -58,7 +59,7 @@ export default async function ModelTests({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="essais-modeles">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
           <p className="when">{t.when}</p>
@@ -66,7 +67,7 @@ export default async function ModelTests({ params }: Props) {
             <Info />
             <span>{t.before26}</span>
           </p>
-        </div>
+        </PageHead>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="verdict">

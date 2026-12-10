@@ -28,7 +28,12 @@ export function Conversation({ t }: { t: Dict['home']['demo'] }) {
           {t.request}
         </div>
         <div className="msg bot result">
-          <span className="who">{t.assistant}</span>
+          <span className="who">
+            {/* The avatar of the kit v3 (avatars/avatar-home-conversation-assistant-64.svg), rendered once to PNG: 10 KB. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="who-avatar" src="/brand/magicmood/avatar-assistant-64.png" alt="" width={28} height={28} />
+            {t.assistant}
+          </span>
           <strong className="label">✓ {t.doneTitle}</strong>
           <ul>
             {t.done.map((line) => (
@@ -43,7 +48,12 @@ export function Conversation({ t }: { t: Dict['home']['demo'] }) {
           {t.followUp}
         </div>
         <div className="msg bot">
-          <span className="who">{t.assistant}</span>
+          <span className="who">
+            {/* The avatar of the kit v3 (avatars/avatar-home-conversation-assistant-64.svg), rendered once to PNG: 10 KB. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="who-avatar" src="/brand/magicmood/avatar-assistant-64.png" alt="" width={28} height={28} />
+            {t.assistant}
+          </span>
           {t.question}
         </div>
       </div>

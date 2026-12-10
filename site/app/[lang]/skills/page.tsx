@@ -1,4 +1,5 @@
 import { platforms } from '@/content/platforms';
+import { PageHead } from '@/components/PageHead';
 import { Download, FamilyIcon } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
@@ -22,12 +23,12 @@ export default async function SkillsPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="skills">
           <h1>{t.title}</h1>
           <p className="lead">
             <Rich text={t.lead} />
           </p>
-        </div>
+        </PageHead>
       </section>
       <div className="container" style={{ paddingBottom: 72 }}>
         <section className="block" aria-labelledby="h-list">

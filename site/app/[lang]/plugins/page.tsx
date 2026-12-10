@@ -1,4 +1,5 @@
 import { Rich } from '@/components/Rich';
+import { PageHead } from '@/components/PageHead';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
 import { pageMeta } from '@/lib/meta';
@@ -18,9 +19,9 @@ export default async function PluginsPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="editeurs-plugins">
           <h1>{t.title}</h1>
-        </div>
+        </PageHead>
       </section>
       <div className="container prose" style={{ paddingBottom: 72 }}>
         {t.sections.map((s) => (

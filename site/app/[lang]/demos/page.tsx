@@ -1,4 +1,5 @@
 import { DemoVideo } from '@/components/DemoVideo';
+import { PageHead } from '@/components/PageHead';
 import { Info } from '@/components/Icons';
 import { demos } from '@/lib/demos';
 import { getDict } from '@/lib/dict';
@@ -19,14 +20,14 @@ export default async function DemosPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="demos">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
           <p className="notice" role="note">
             <Info />
             <span>{t.note}</span>
           </p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">

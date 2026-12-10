@@ -1,4 +1,5 @@
 import { FamilyIcon, Info } from '@/components/Icons';
+import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
@@ -39,7 +40,7 @@ function Locks({ lang }: { lang: 'fr' | 'en' }) {
 }
 
 const icons: Record<string, string> = {
-  rights: 'rights', editable: 'build', gate: 'plan', families: 'assess', consent: 'grade', journal: 'undo', stop: 'time', gdpr: 'follow', 'ai-notice': 'talk', hosting: 'maintain',
+  rights: 'rights', editable: 'build', gate: 'plan', families: 'assess', consent: 'grade', journal: 'undo', stop: 'time', gdpr: 'follow', 'ai-notice': 'talk', hosting: 'admin',
 };
 
 export default async function SecurityPage({ params }: Props) {
@@ -48,10 +49,10 @@ export default async function SecurityPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead art="securite">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">

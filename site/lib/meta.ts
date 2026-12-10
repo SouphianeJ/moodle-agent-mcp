@@ -22,7 +22,7 @@ export function pageMeta(lang: Locale, page: PageKey, title?: string, descriptio
       type: 'website',
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
       siteName: 'MagicMood',
-      images: [{ url: `/${lang}/og.png`, width: 1200, height: 630, alt: t.home.title }],
+      images: [{ url: '/og-magicmood.png', width: 1200, height: 630, alt: t.meta.title }],
     },
     twitter: { card: 'summary_large_image' },
     manifest: '/manifest.webmanifest',
