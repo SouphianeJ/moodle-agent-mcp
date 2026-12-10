@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { Info } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import type { Table } from '@/content/types';
 import { getDict } from '@/lib/dict';
-import { asLocale } from '@/lib/i18n';
+import { getPricing, PRICES_URL } from '@/content/pricing';
+import { asLocale, href } from '@/lib/i18n';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -52,6 +54,7 @@ function Results({ table, label }: { table: Table; label: string }) {
 export default async function ModelTests({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = getDict(lang).tests;
+  const p = getPricing(lang);
   return (
     <>
       <section className="page-head">
@@ -152,6 +155,35 @@ export default async function ModelTests({ params }: Props) {
               <span>{t.othersText}</span>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section alt" aria-labelledby="pricing">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="pricing">{p.title}</h2>
+            <p className="lead">{p.lead}</p>
+          </div>
+          <Results table={p.table} label={p.title} />
+          <ul className="notes">
+            {p.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+            <li>
+              <a href={PRICES_URL} rel="noopener noreferrer">
+                {PRICES_URL.replace('https://', '')}
+              </a>
+            </li>
+          </ul>
+          <h3>{p.exampleTitle}</h3>
+          <ul className="prose-list">
+            {p.example.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+          <p className="card-muted">
+            <Link href={href(lang, 'faq')}>{p.linkFaq}</Link>
+          </p>
         </div>
       </section>
     </>

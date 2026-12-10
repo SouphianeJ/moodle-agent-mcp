@@ -191,7 +191,7 @@ export type Dict = {
   };
   missing: { kicker: string; title: string; lead: string; back: string };
   plugins: { title: string; description: string; sections: Section[] };
-  faq: { title: string; lead: string; items: { q: string; a: string }[] };
+  faq: { title: string; lead: string; items: { q: string; a: string; more?: string }[] };
   legal: { title: string; description: string; sections: Section[] };
   footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string };
 };

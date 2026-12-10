@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
-import { asLocale } from '@/lib/i18n';
+import { asLocale, href } from '@/lib/i18n';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -31,6 +32,12 @@ export default async function FaqPage({ params }: Props) {
               </summary>
               <p>
                 <Rich text={item.a} />
+                {item.more ? (
+                  <>
+                    {' '}
+                    <Link href={href(lang, 'model-tests', 'pricing')}>{item.more}</Link>
+                  </>
+                ) : null}
               </p>
             </details>
           ))}

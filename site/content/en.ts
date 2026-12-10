@@ -677,7 +677,8 @@ const en: Dict = {
       },
       {
         q: "How much does it cost? (Good news first.)",
-        a: "The plugin is free software under the GNU GPL v3. The subscription to the AI assistant is up to your institution, with the provider of its choice.",
+        a: "The plugin is free software under the GNU GPL v3. The subscription to the AI assistant is up to your institution, with the provider of its choice. With a Claude subscription, the use falls within the limits of the subscription; through the API, it is paid per token.",
+        more: 'What the tokens come to in dollars',
       },
       {
         q: "Who do I contact?",

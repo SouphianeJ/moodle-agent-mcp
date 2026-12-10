@@ -684,7 +684,8 @@ const fr: Dict = {
       },
       {
         q: "Combien ça coûte ? (La bonne nouvelle d’abord.)",
-        a: "Le plugin est un logiciel libre sous licence GNU GPL v3. L’abonnement à l’assistant d’IA reste à la charge de votre organisme, auprès du fournisseur de son choix.",
+        a: "Le plugin est un logiciel libre sous licence GNU GPL v3. L’abonnement à l’assistant d’IA reste à la charge de votre organisme, auprès du fournisseur de son choix. Avec un abonnement Claude, l’usage entre dans les limites de l’abonnement ; par l’API, il se paie au jeton.",
+        more: 'Ce que représentent les jetons en dollars',
       },
       {
         q: "Qui contacter ?",
