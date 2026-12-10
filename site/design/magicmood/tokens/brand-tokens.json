@@ -1,0 +1,62 @@
+{
+  "name": "MagicMood",
+  "version": "1.0.0",
+  "style": "graduate-magic",
+  "color": {
+    "night": "#210846",
+    "deep": "#32105F",
+    "purple": "#4B1D9F",
+    "violet": "#793AFF",
+    "lilac": "#C49AFF",
+    "pink": "#E648E9",
+    "orange": "#FF8A00",
+    "warm": "#FFC043",
+    "cloud": "#F5EEFF",
+    "white": "#FFFFFF",
+    "ink": "#241247"
+  },
+  "gradients": {
+    "slash": [
+      "#FFB62E",
+      "#FF8A00",
+      "#F34CC8",
+      "#9E4FFF"
+    ],
+    "night": [
+      "#1D063F",
+      "#3D0D85",
+      "#6B29B6"
+    ],
+    "cloud": [
+      "#E9C0FF",
+      "#AF7DFA",
+      "#7950D7"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "display": "Inter Display, Inter, system-ui, sans-serif",
+    "logo": "SVG paths; no external font dependency"
+  },
+  "radius": {
+    "button": 999,
+    "card": 20,
+    "icon": 24
+  },
+  "spacing": {
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "24": 24,
+    "32": 32,
+    "48": 48,
+    "64": 64
+  },
+  "asset": {
+    "logoMaster": "logos/lockup-light.svg",
+    "logoOnLight": "logos/lockup-dark.svg",
+    "mascot": "illustrations/mascot-graduate-wand.svg",
+    "heroArt": "illustrations/laptop-books-cap.svg"
+  }
+}

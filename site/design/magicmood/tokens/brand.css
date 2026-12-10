@@ -1,0 +1,19 @@
+:root{
+  --mm-night:#210846; --mm-deep:#32105F; --mm-purple:#4B1D9F;
+  --mm-violet:#793AFF; --mm-lilac:#C49AFF; --mm-pink:#E648E9;
+  --mm-orange:#FF8A00; --mm-warm:#FFC043; --mm-cloud:#F5EEFF;
+  --mm-white:#fff; --mm-ink:#241247;
+  --mm-gradient-night:linear-gradient(115deg,#1D063F 0%,#3D0D85 48%,#6B29B6 100%);
+  --mm-gradient-slash:linear-gradient(165deg,#FFB62E 0%,#FF8A00 45%,#F34CC8 77%,#9E4FFF 100%);
+  --mm-font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mm-radius-button:999px; --mm-radius-card:20px; --mm-radius-icon:24px;
+}
+.mm-hero{position:relative;overflow:hidden;background:var(--mm-gradient-night);color:white;isolation:isolate;}
+.mm-hero__stars{position:absolute;inset:0;background:url("../decor/starfield.svg") center/cover no-repeat;pointer-events:none;opacity:.85;}
+.mm-hero__clouds{position:absolute;left:0;bottom:-1px;width:100%;height:auto;pointer-events:none;}
+.mm-hero__art{position:absolute;right:4%;bottom:3%;width:min(52%,680px);}
+.mm-hero__mascot{position:absolute;right:40%;bottom:2%;width:min(28%,340px);}
+.mm-button-primary{border:0;border-radius:var(--mm-radius-button);background:var(--mm-orange);color:var(--mm-ink);padding:13px 22px;font:700 1rem var(--mm-font);}
+.mm-button-secondary{border:1.5px solid #D8B9FF;border-radius:var(--mm-radius-button);background:transparent;color:inherit;padding:12px 21px;font:600 1rem var(--mm-font);}
+.mm-card{border:1px solid #E8DEFF;border-radius:var(--mm-radius-card);background:#fff;box-shadow:0 12px 35px rgba(49,16,95,.1);}
+@media(max-width:720px){.mm-hero__art{width:85%;right:-18%;opacity:.48}.mm-hero__mascot{right:1%;width:35%;opacity:.85}}
