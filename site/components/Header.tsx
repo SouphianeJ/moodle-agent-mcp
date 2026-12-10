@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Dict } from '@/content/types';
 import { href, type Locale } from '@/lib/i18n';
-import { Logo } from './Icons';
 import { LangSwitch } from './LangSwitch';
 import { MobileNav } from './MobileNav';
 import { NavLinks, type NavItem } from './NavLinks';
@@ -22,9 +21,10 @@ export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link href={href(lang)} className="brand" aria-label={`Moodle Agent MCP, ${t.home}`}>
-          <Logo />
-          <span>Moodle Agent MCP</span>
+        <Link href={href(lang)} className="brand" aria-label={`MagicMood, ${t.home}`}>
+          {/* The kit lockup for dark backgrounds: the header is always on the night violet. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/lockup-light.svg" alt="MagicMood" width={188} height={28} />
         </Link>
         <nav className="nav" aria-label={t.menu}>
           <NavLinks items={items} />

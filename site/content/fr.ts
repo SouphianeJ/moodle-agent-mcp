@@ -2,9 +2,9 @@ import type { Dict } from './types';
 
 const fr: Dict = {
   meta: {
-    title: 'Agent Moodle, pour vous servir · Moodle Agent MCP',
+    title: 'MagicMood, le serveur MCP de Moodle',
     description:
-      "Un plugin Moodle libre qui laisse votre assistant IA (Claude, ChatGPT, Mistral…) construire, corriger et suivre vos cours, avec les droits de l'enseignant et jamais davantage.",
+      "MagicMood, le serveur MCP de Moodle : un plugin libre qui laisse votre assistant IA (Claude, ChatGPT, Mistral…) construire, corriger et suivre vos cours, avec les droits de l'enseignant et jamais davantage.",
   },
   nav: {
     skip: 'Aller au contenu',
@@ -28,7 +28,10 @@ const fr: Dict = {
     themeDark: 'Thème sombre',
   },
   home: {
-    eyebrow: 'Plugin Moodle libre · GPL v3',
+    eyebrow: 'MagicMood · le serveur MCP de Moodle',
+    brandLine:
+      'MagicMood est le plugin Moodle libre `local_mcpcourse` (GPL v3), anciennement Moodle Agent MCP.',
+    mascotAlt: 'La mascotte MagicMood, en toque de diplômée, baguette levée',
     title: 'Agent Moodle, pour vous servir.',
     titleAccent: 'pour vous servir',
     aside: 'Clair : il agit, puis vérifie. Flou : il est réglé pour demander.',
@@ -775,6 +778,7 @@ const fr: Dict = {
     contact: 'Contact',
     source: 'Code source',
     noCookies: 'Aucun cookie, aucune mesure d’audience.',
+    product: 'Le serveur MCP de Moodle · plugin local_mcpcourse',
   },
 };
 

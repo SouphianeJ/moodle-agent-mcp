@@ -2,9 +2,9 @@ import type { Dict } from './types';
 
 const en: Dict = {
   meta: {
-    title: 'Moodle Agent, at your service · Moodle Agent MCP',
+    title: 'MagicMood, the MCP server for Moodle',
     description:
-      "A free Moodle plugin that lets your AI assistant (Claude, ChatGPT, Mistral…) build, grade and follow your courses, with the teacher's rights and never more.",
+      "MagicMood, the MCP server for Moodle: a free plugin that lets your AI assistant (Claude, ChatGPT, Mistral…) build, grade and follow your courses, with the teacher's rights and never more.",
   },
   nav: {
     skip: 'Skip to content',
@@ -28,7 +28,9 @@ const en: Dict = {
     themeDark: 'Dark theme',
   },
   home: {
-    eyebrow: 'Free Moodle plugin · GPL v3',
+    eyebrow: 'MagicMood · the MCP server for Moodle',
+    brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), formerly Moodle Agent MCP.',
+    mascotAlt: 'The MagicMood mascot, in a graduation cap, wand raised',
     title: 'Moodle Agent, at your service.',
     titleAccent: 'at your service',
     aside: 'Clear: it acts, then checks. Vague: it is tuned to ask.',
@@ -768,6 +770,7 @@ const en: Dict = {
     contact: 'Contact',
     source: 'Source code',
     noCookies: 'No cookies, no audience measurement.',
+    product: 'The MCP server for Moodle · plugin local_mcpcourse',
   },
 };
 

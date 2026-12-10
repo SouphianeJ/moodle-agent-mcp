@@ -52,6 +52,9 @@ export type Dict = {
   };
   home: {
     eyebrow: string;
+    /** What MagicMood is, under the lead: the technical name of the plugin and the former name of the site. */
+    brandLine: string;
+    mascotAlt: string;
     title: string;
     lead: string;
     ctaPrimary: string;
@@ -214,5 +217,7 @@ export type Dict = {
   plugins: { title: string; description: string; sections: Section[] };
   faq: { title: string; lead: string; items: { q: string; a: string; more?: string }[] };
   legal: { title: string; description: string; sections: Section[] };
-  footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string };
+  footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string;
+    /** The line under the logo: what the product is. */
+    product: string };
 };

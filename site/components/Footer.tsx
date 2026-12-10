@@ -9,7 +9,12 @@ export function Footer({ lang, t, nav }: { lang: Locale; t: Dict['footer']; nav:
       <div className="container">
         <div className="footer-grid">
           <div>
-            <strong style={{ color: 'var(--ink)' }}>Moodle Agent MCP</strong>
+            {/* The lockup for light backgrounds, and the one for dark backgrounds under the dark theme (globals.css). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="footer-logo on-light" src="/brand/lockup-dark.svg" alt="MagicMood" width={188} height={28} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="footer-logo on-dark" src="/brand/lockup-light.svg" alt="MagicMood" width={188} height={28} />
+            <p className="footer-product">{t.product}</p>
             <p style={{ margin: '4px 0 0' }}>{t.tagline}</p>
           </div>
           <nav aria-label="Footer">

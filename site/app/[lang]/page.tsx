@@ -70,22 +70,19 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <section className="hero">
-        <div className="hero-bg" aria-hidden="true">
-          <span className="blob blob-a" />
-          <span className="blob blob-b" />
-          <svg className="doodle" viewBox="0 0 400 400" fill="none">
-            <path d="M40 300c40-90 120-140 210-120s120-60 110-140" />
-            <path d="M300 330l14 14M314 330l-14 14" />
-            <circle cx="70" cy="90" r="9" />
-            <path d="M340 230c6-10 16-10 22 0s16 10 22 0" />
-          </svg>
-        </div>
+        {/* The layers of the MagicMood kit: night gradient (CSS), stars, the illustration and the mascot, clouds at the
+            bottom. Every decoration has an empty alt; the text never sits on an image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-stars" src="/brand/starfield.svg" alt="" width={1600} height={800} aria-hidden="true" />
         <div className="container hero-grid">
-          <div>
+          <div className="hero-copy">
             <p className="eyebrow">{t.eyebrow}</p>
             <HeroTitle title={t.title} accent={t.titleAccent} />
             <p className="lead">
               <Rich text={t.lead} />
+            </p>
+            <p className="hero-brand">
+              <Rich text={t.brandLine} />
             </p>
             <div className="actions">
               <Link className="btn btn-primary" href={href(lang, 'install')}>
@@ -104,14 +101,47 @@ export default async function Home({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div className="hero-chat">
-            <Conversation t={t.demo} />
+          <div className="hero-art">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hero-laptop" src="/brand/laptop-books-cap.svg" alt="" width={1200} height={730} aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hero-mascot" src="/brand/mascot-graduate-wand.svg" alt={t.mascotAlt} width={790} height={850} />
+          </div>
+        </div>
+        <svg className="hero-clouds" viewBox="0 140 1600 480" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hero-cloud" x1="0" y1="0" x2=".12" y2="1">
+              <stop stopColor="#e9c0ff" />
+              <stop offset=".45" stopColor="#af7dfa" />
+              <stop offset="1" stopColor="#7950d7" />
+            </linearGradient>
+          </defs>
+          <path
+            className="cloud-back"
+            d="M0 432Q0 365 71 366Q103 278 191 311Q247 217 360 278Q398 186 492 215Q574 144 657 232Q763 183 831 285Q915 257 969 323Q1044 247 1130 315Q1249 245 1339 331Q1436 263 1535 353Q1574 332 1600 343V620H0Z"
+            fill="url(#hero-cloud)"
+          />
+          <path
+            className="cloud-front"
+            d="M0 490Q111 413 225 483Q335 406 445 470Q572 365 676 463Q795 398 906 476Q1002 418 1123 476Q1257 414 1385 485Q1516 432 1600 487V620H0Z"
+          />
+        </svg>
+      </section>
+
+      <section className="section chat-section" aria-labelledby="chat">
+        <div className="container chat-grid">
+          <div className="section-head">
+            <h2 id="chat">{t.demo.title}</h2>
+            <p className="lead">{t.demo.lead}</p>
             <p className="chat-aside">
               <svg viewBox="0 0 60 40" fill="none" aria-hidden="true">
                 <path d="M4 34C14 14 30 6 52 8M44 2l9 6-8 8" />
               </svg>
               {t.aside}
             </p>
+          </div>
+          <div className="hero-chat">
+            <Conversation t={t.demo} />
           </div>
         </div>
       </section>

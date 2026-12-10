@@ -1,6 +1,3 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/fraunces/opsz-italic.css';
 import '../globals.css';
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
@@ -18,8 +15,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
-    { media: '(prefers-color-scheme: dark)', color: '#101214' },
+    { media: '(prefers-color-scheme: light)', color: '#210846' },
+    { media: '(prefers-color-scheme: dark)', color: '#210846' },
   ],
 };
 

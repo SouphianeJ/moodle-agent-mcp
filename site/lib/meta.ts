@@ -6,7 +6,7 @@ import { site } from './site';
 /** Title, description, canonical address and language alternates of a page. */
 export function pageMeta(lang: Locale, page: PageKey, title?: string, description?: string): Metadata {
   const t = getDict(lang);
-  const fullTitle = title ? `${title} · Moodle Agent MCP` : t.meta.title;
+  const fullTitle = title ? `${title} · MagicMood` : t.meta.title;
   const desc = description ?? t.meta.description;
   return {
     title: fullTitle,
@@ -21,10 +21,17 @@ export function pageMeta(lang: Locale, page: PageKey, title?: string, descriptio
       description: desc,
       type: 'website',
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
-      siteName: 'Moodle Agent MCP',
+      siteName: 'MagicMood',
       images: [{ url: `/${lang}/og.png`, width: 1200, height: 630, alt: t.home.title }],
     },
     twitter: { card: 'summary_large_image' },
-    icons: { icon: '/favicon.svg' },
+    manifest: '/manifest.webmanifest',
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      ],
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
   };
 }

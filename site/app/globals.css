@@ -1,15 +1,41 @@
-/* Moodle Agent MCP — design tokens, light and dark. No external resource: fonts are bundled from npm packages. */
+/* MagicMood — design tokens, light and dark. No external resource: every font and image is served by the site itself. */
 
-/* Fonts kept in the repository (app/fonts, each with its SIL Open Font License 1.1), latin subset, variable weight:
-   Bricolage Grotesque for the big numbers, JetBrains Mono for tool names. The teacher's voice is Fraunces italic
-   (optical size axis), from the Fontsource package already used for the titles.
-   Files from the Fontsource packages, version 5.3.0. */
+/* Fonts kept in the repository (app/fonts, each with its SIL Open Font License 1.1), woff2, latin subsets: Poppins
+   (600, 700) for the titles and the figures, Inter (variable weight, latin and latin-ext) for the text, JetBrains Mono for
+   tool names. Files from the Fontsource packages: Poppins 5.2.7, Inter 5.3.0, JetBrains Mono 5.3.0. */
 @font-face {
-  font-family: 'Bricolage Grotesque Variable';
+  font-family: 'Poppins';
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url('./fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 600;
+  src: url('./fonts/poppins/poppins-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./fonts/poppins/poppins-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./fonts/inter/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./fonts/inter/inter-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -22,43 +48,61 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The palette of the MagicMood kit (site/design/magicmood/tokens/brand.css), prefixed --mm- so that it never collides
+   with the tokens of the site below, which are derived from it. */
+:root {
+  --mm-night: #210846;
+  --mm-deep: #32105f;
+  --mm-purple: #4b1d9f;
+  --mm-violet: #793aff;
+  --mm-lilac: #c49aff;
+  --mm-orange: #ff8a00;
+  --mm-warm: #ffc043;
+  --mm-cloud: #f5eeff;
+  --mm-ink: #241247;
+  --mm-gradient-night: linear-gradient(115deg, #1d063f 0%, #3d0d85 48%, #6b29b6 100%);
+  --mm-radius-button: 999px;
+  --mm-radius-card: 20px;
+  --mm-radius-icon: 14px;
+}
+
 :root {
   color-scheme: light;
-  --bg: #fbfaf7;
-  --bg-soft: #f3f1eb;
+  --bg: #fcfaff;
+  --bg-soft: #f5eeff;
   --surface: #ffffff;
-  --surface-2: #f7f5f0;
-  --ink: #17191c;
-  --ink-2: #3e434a;
-  --muted: #5d636b;
-  --line: #e3e0d8;
-  --line-strong: #cfcac0;
-  --accent: #0d6b62;
+  --surface-2: #faf6ff;
+  --ink: #241247;
+  --ink-2: #3f2f63;
+  --muted: #5c4f78;
+  --line: #e8deff;
+  --line-strong: #d4c3f3;
+  --accent: #793aff;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f1ee;
-  --accent-text: #0a5a52;
-  --warm: #b4570f;
-  --warm-soft: #fbeedf;
-  --code-bg: #efece5;
-  --focus: #1d4ed8;
-  --shadow: 0 1px 2px rgb(20 20 20 / 0.04), 0 8px 24px -12px rgb(20 20 20 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(20 20 20 / 0.05), 0 22px 40px -18px rgb(13 107 98 / 0.35);
-  --hl: #ffd49a;
-  --blob-a: #8fd9cc;
-  --blob-b: #ffc58a;
-  --dot: rgb(23 25 28 / 0.09);
-  --band-bg: #0b3d38;
-  --band-bg-2: #0e5a52;
-  --band-ink: #f4f7f6;
-  --band-muted: #c4dcd8;
+  --accent-soft: #efe5ff;
+  --accent-text: #5a22cf;
+  --warm: #a34f00;
+  --warm-soft: #fff1e0;
+  --code-bg: #f1eafd;
+  --focus: #793aff;
+  --shadow: 0 1px 2px rgb(49 16 95 / 0.05), 0 12px 32px -14px rgb(49 16 95 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(49 16 95 / 0.06), 0 24px 44px -18px rgb(121 58 255 / 0.38);
+  --hl: #ff8a00;
+  --blob-a: #c49aff;
+  --blob-b: #ffc27a;
+  --dot: rgb(36 18 71 / 0.08);
+  --band-bg: #210846;
+  --band-bg-2: #4b1d9f;
+  --band-ink: #ffffff;
+  --band-muted: #d9c9fb;
   --band-line: rgb(255 255 255 / 0.16);
-  --band-accent: #ffc58a;
-  --radius: 14px;
-  --radius-sm: 9px;
+  --band-accent: #ffc043;
+  --radius: 20px;
+  --radius-sm: 12px;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-display: 'Poppins', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-  --font-num: 'Bricolage Grotesque Variable', var(--font-sans);
+  --font-num: var(--font-display);
   --max: 1120px;
   --gutter: clamp(16px, 4vw, 32px);
 }
@@ -66,69 +110,69 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #101214;
-    --bg-soft: #15181b;
-    --surface: #181b1f;
-    --surface-2: #1d2125;
-    --ink: #eef0f2;
-    --ink-2: #c9ced4;
-    --muted: #a0a7af;
-    --line: #2a2f35;
-    --line-strong: #3a4047;
-    --accent: #5ccfbf;
-    --accent-ink: #06231f;
-    --accent-soft: #143230;
-    --accent-text: #7fe0d2;
-    --warm: #f0a35c;
-    --warm-soft: #33230f;
-    --code-bg: #22272c;
-    --focus: #93b4ff;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 22px 44px -18px rgb(92 207 191 / 0.28);
-    --hl: #5a3a12;
-    --blob-a: #12544d;
-    --blob-b: #5a3613;
-    --dot: rgb(238 240 242 / 0.07);
-    --band-bg: #0c2624;
-    --band-bg-2: #123d38;
-    --band-ink: #eef3f2;
-    --band-muted: #b5cfcb;
+    --bg: #12051f;
+    --bg-soft: #190a2e;
+    --surface: #1e0f38;
+    --surface-2: #251443;
+    --ink: #f4eeff;
+    --ink-2: #d9cdf3;
+    --muted: #b2a5cf;
+    --line: #34215a;
+    --line-strong: #4b3479;
+    --accent: #a77bff;
+    --accent-ink: #14052a;
+    --accent-soft: #2b1555;
+    --accent-text: #c9a6ff;
+    --warm: #ffae4a;
+    --warm-soft: #33200b;
+    --code-bg: #281745;
+    --focus: #ffc043;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -14px rgb(0 0 0 / 0.65);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 44px -18px rgb(167 123 255 / 0.3);
+    --hl: #ff8a00;
+    --blob-a: #4b1d9f;
+    --blob-b: #6b3a10;
+    --dot: rgb(244 238 255 / 0.07);
+    --band-bg: #1a0638;
+    --band-bg-2: #3a1580;
+    --band-ink: #ffffff;
+    --band-muted: #cdbdf0;
     --band-line: rgb(255 255 255 / 0.12);
-    --band-accent: #f6b673;
+    --band-accent: #ffc043;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #101214;
-  --bg-soft: #15181b;
-  --surface: #181b1f;
-  --surface-2: #1d2125;
-  --ink: #eef0f2;
-  --ink-2: #c9ced4;
-  --muted: #a0a7af;
-  --line: #2a2f35;
-  --line-strong: #3a4047;
-  --accent: #5ccfbf;
-  --accent-ink: #06231f;
-  --accent-soft: #143230;
-  --accent-text: #7fe0d2;
-  --warm: #f0a35c;
-  --warm-soft: #33230f;
-  --code-bg: #22272c;
-  --focus: #93b4ff;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 22px 44px -18px rgb(92 207 191 / 0.28);
-  --hl: #5a3a12;
-  --blob-a: #12544d;
-  --blob-b: #5a3613;
-  --dot: rgb(238 240 242 / 0.07);
-  --band-bg: #0c2624;
-  --band-bg-2: #123d38;
-  --band-ink: #eef3f2;
-  --band-muted: #b5cfcb;
+  --bg: #12051f;
+  --bg-soft: #190a2e;
+  --surface: #1e0f38;
+  --surface-2: #251443;
+  --ink: #f4eeff;
+  --ink-2: #d9cdf3;
+  --muted: #b2a5cf;
+  --line: #34215a;
+  --line-strong: #4b3479;
+  --accent: #a77bff;
+  --accent-ink: #14052a;
+  --accent-soft: #2b1555;
+  --accent-text: #c9a6ff;
+  --warm: #ffae4a;
+  --warm-soft: #33200b;
+  --code-bg: #281745;
+  --focus: #ffc043;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -14px rgb(0 0 0 / 0.65);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 44px -18px rgb(167 123 255 / 0.3);
+  --hl: #ff8a00;
+  --blob-a: #4b1d9f;
+  --blob-b: #6b3a10;
+  --dot: rgb(244 238 255 / 0.07);
+  --band-bg: #1a0638;
+  --band-bg-2: #3a1580;
+  --band-ink: #ffffff;
+  --band-muted: #cdbdf0;
   --band-line: rgb(255 255 255 / 0.12);
-  --band-accent: #f6b673;
+  --band-accent: #ffc043;
 }
 
 *,
@@ -1199,8 +1243,8 @@ a.tag:hover {
 
 .terminal {
   margin: 0;
-  background: #15181b;
-  color: #e7ebee;
+  background: #1a0b33;
+  color: #efe8ff;
   border-radius: 12px;
   padding: 14px 16px;
   font-family: var(--font-mono);
@@ -1392,73 +1436,10 @@ a.tag:hover {
    Every motion below is switched off under prefers-reduced-motion (end of file).
    ------------------------------------------------------------------------------------------------------------------------ */
 
-/* Hero backdrop: a dotted field, two slow blobs and a hand-drawn doodle. */
+/* Hero: the night layers of the MagicMood kit (see the MagicMood block at the end of the file). */
 .hero {
   isolation: isolate;
   padding-top: clamp(40px, 8vw, 104px);
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
-}
-
-.blob-a {
-  width: 520px;
-  height: 520px;
-  right: -120px;
-  top: -160px;
-  background: var(--blob-a);
-  animation: drift-a 22s ease-in-out infinite alternate;
-}
-
-.blob-b {
-  width: 380px;
-  height: 380px;
-  right: 22%;
-  bottom: -160px;
-  background: var(--blob-b);
-  opacity: 0.4;
-  animation: drift-b 26s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate(-60px, 50px) scale(1.08);
-  }
-}
-
-@keyframes drift-b {
-  to {
-    transform: translate(70px, -40px) scale(0.92);
-  }
-}
-
-.doodle {
-  position: absolute;
-  left: -60px;
-  bottom: 40px;
-  width: 360px;
-  height: 360px;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 6 9;
-  opacity: 0.22;
 }
 
 /* The accent words of the title, on a marker stroke drawn once. */
@@ -1864,21 +1845,12 @@ ol.trust .card-muted {
 }
 
 .missing-art {
-  width: 220px;
-  height: 120px;
+  width: 150px;
+  height: auto;
   margin-bottom: 18px;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.missing-art path:last-child {
-  stroke: var(--warm);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob,
   .hl-stroke path {
     animation: none;
   }
@@ -2032,7 +2004,7 @@ ol.trust .card-muted {
 }
 
 /* ------------------------------------------------------------------------------------------------------------------------
-   Typography touches: the teacher's voice in Fraunces italic, expressive numbers, a careful mono.
+   Typography touches: the teacher's voice, expressive numbers, a careful mono (fonts and styles: MagicMood block, end of file).
    ------------------------------------------------------------------------------------------------------------------------ */
 .voice h3,
 .family-quip,
@@ -2547,7 +2519,7 @@ a.voice:focus-visible::before {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #0b0d0e;
+  background: #12051f;
 }
 
 .demo-caption {
@@ -2606,5 +2578,531 @@ a.voice:focus-visible::before {
 @media (max-width: 860px) {
   .demo-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------------
+   MagicMood (site/design/magicmood): the night header, the hero in layers, orange and outline buttons, cards with the
+   rounded corners of the kit, titles in Poppins. Comes last so that it wins over the earlier rules of the same weight.
+   ------------------------------------------------------------------------------------------------------------------------ */
+
+/* Titles: Poppins, upright (the kit has no display italic). */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: normal;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.voice h3,
+.family-quip,
+.flow-step h3,
+.chat-aside,
+.family-voice,
+.missing h1,
+.teaser-line,
+.hl {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-variation-settings: normal;
+}
+
+.voice h3,
+.family-quip {
+  font-weight: 600;
+  font-size: 1.14rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.voice h3::before,
+.family-quip::before {
+  font-weight: 700;
+  font-variation-settings: normal;
+  color: var(--mm-orange);
+}
+
+.flow-step h3 {
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.3;
+}
+
+.family-voice,
+.chat-aside {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.missing h1,
+.teaser-line {
+  font-weight: 600;
+}
+
+.facts strong,
+.flow-n,
+.lock-n,
+.figures dd,
+.steps > li::before {
+  font-family: var(--font-num);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Header: always on the night violet, with the light lockup. */
+.site-header {
+  background: var(--mm-night);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  --focus: var(--mm-warm);
+}
+
+.brand img {
+  display: block;
+  width: 188px;
+  height: auto;
+}
+
+.site-header .nav a {
+  color: #e9defc;
+}
+
+.site-header .nav a:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+
+.site-header .nav a[aria-current='page'] {
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 -2px 0 var(--mm-orange);
+}
+
+.site-header .icon-btn,
+.site-header .lang-link {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.24);
+  color: #ffffff;
+}
+
+.site-header .icon-btn:hover,
+.site-header .lang-link:hover {
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+/* The lockup is wider than the former name: the menu folds a little earlier. */
+@media (max-width: 1100px) {
+  .nav {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .tools {
+    margin-left: auto;
+  }
+}
+
+/* The drop-down menu of small screens stays on the page colours. */
+.site-header .mobile-panel {
+  --focus: var(--mm-violet);
+}
+
+.site-header .nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1320px) and (min-width: 1101px) {
+  .site-header .nav a {
+    padding: 8px 7px;
+    font-size: 0.88rem;
+  }
+  .brand img {
+    width: 180px;
+  }
+}
+
+/* Footer: the lockup for light backgrounds, the light one under the dark theme. */
+.footer-logo {
+  width: 188px;
+  height: auto;
+}
+
+.footer-logo.on-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .footer-logo.on-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .footer-logo.on-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .footer-logo.on-light {
+    display: none;
+  }
+  :root:not([data-theme='light']) .footer-logo.on-dark {
+    display: block;
+  }
+}
+
+.footer-product {
+  margin: 10px 0 0;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Buttons: orange primary, outline secondary, both in pills. */
+.btn {
+  border-radius: var(--mm-radius-button);
+  padding: 12px 22px;
+  font-weight: 700;
+}
+
+.btn-primary,
+.band .btn-primary {
+  background: var(--mm-orange);
+  color: var(--mm-ink);
+  border-color: var(--mm-orange);
+}
+
+.btn-primary:hover {
+  background: #ff9a1f;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-text);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Cards: the rounded corners and the soft violet shadow of the kit, the pictogram in a tinted tile. */
+.card {
+  border-radius: var(--mm-radius-card);
+  box-shadow: 0 1px 2px rgb(49 16 95 / 0.04), 0 12px 32px -18px rgb(49 16 95 / 0.18);
+}
+
+.card .ico,
+.family-head .ico {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--mm-radius-icon);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card .ico svg,
+.family-head .ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+.voice::after {
+  display: none;
+}
+
+.voice::before {
+  background: linear-gradient(90deg, var(--mm-violet), var(--mm-orange));
+}
+
+.eyebrow {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.section-head h2::after {
+  background: linear-gradient(90deg, var(--mm-violet), var(--mm-orange));
+}
+
+.callout {
+  border-radius: var(--mm-radius-card);
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.chat-aside::before {
+  background: color-mix(in srgb, var(--mm-lilac) 70%, transparent);
+}
+
+/* The band of "how it works": the night gradient of the kit. */
+.section.band {
+  background: var(--mm-gradient-night);
+}
+
+.flow-n {
+  -webkit-text-stroke: 1.5px var(--mm-warm);
+}
+
+/* Home hero: night gradient, stars, illustration and mascot on the right, clouds at the bottom. */
+.hero {
+  background: var(--mm-gradient-night);
+  color: #ffffff;
+  padding-bottom: clamp(90px, 12vw, 170px);
+  --focus: var(--mm-warm);
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.7;
+  pointer-events: none;
+  /* The stars stay around the text, never on it: faded out over the reading column. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 62%);
+}
+
+@media (max-width: 920px) {
+  .hero-stars {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 18%, transparent 70%, #000 85%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 18%, transparent 70%, #000 85%);
+  }
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+@media (max-width: 920px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone the accent words wrap like the rest of the title, the full stop with them. */
+@media (max-width: 520px) {
+  .hero .hl {
+    display: inline;
+  }
+  .hero .hl-stroke {
+    display: none;
+  }
+}
+
+.hero .eyebrow {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--mm-warm);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: clamp(2.3rem, 5vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.hero .hl {
+  color: var(--mm-orange);
+  letter-spacing: -0.02em;
+}
+
+.hero .hl-stroke path {
+  stroke: rgb(196 154 255 / 0.4);
+}
+
+.hero .lead {
+  color: #e8ddfb;
+}
+
+.hero .lead strong {
+  color: #ffffff;
+}
+
+.hero-brand {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #d9c9fb;
+}
+
+.hero-brand code {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+}
+
+.hero .btn-ghost {
+  color: #ffffff;
+  border-color: #d8b9ff;
+}
+
+.hero .btn-ghost:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.hero .facts li {
+  border-left-color: rgb(255 255 255 / 0.2);
+}
+
+.hero .facts strong {
+  color: var(--mm-warm);
+}
+
+.hero .facts span {
+  color: #d9c9fb;
+}
+
+.hero-art {
+  position: relative;
+  align-self: end;
+  min-height: 0;
+}
+
+.hero-laptop {
+  width: 100%;
+  height: auto;
+  margin-left: 6%;
+}
+
+.hero-mascot {
+  position: absolute;
+  left: -6%;
+  bottom: -8%;
+  width: 46%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgb(16 3 40 / 0.45));
+}
+
+.hero-clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: -1;
+  width: 100%;
+  height: clamp(70px, 11vw, 150px);
+  max-width: none;
+  pointer-events: none;
+}
+
+.hero-clouds .cloud-back {
+  opacity: 0.5;
+}
+
+.hero-clouds .cloud-front {
+  fill: var(--bg);
+}
+
+@media (max-width: 920px) {
+  .hero-art {
+    max-width: 440px;
+    width: 100%;
+    margin: 8px auto 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-art {
+    max-width: 300px;
+  }
+  .hero-mascot {
+    width: 44%;
+  }
+}
+
+/* The conversation, now in its own section under the hero. */
+.chat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: start;
+}
+
+.chat-section .chat-aside {
+  margin: 18px 0 0;
+}
+
+.chat-section .chat-aside svg {
+  right: -46px;
+  top: auto;
+  bottom: 14px;
+  transform: rotate(-20deg);
+}
+
+@media (max-width: 920px) {
+  .chat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-section .section-head {
+    margin-bottom: 0;
+  }
+}
+
+/* Demo videos: the frame of the kit, a night letterbox, the caption on a soft card. */
+.demo-frame {
+  border-radius: var(--mm-radius-card);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+  background: var(--mm-night);
+  box-shadow: 0 18px 40px -22px rgb(49 16 95 / 0.45);
+}
+
+.demo-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.demo-caption {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.demo-card {
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: var(--mm-radius-card);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(49 16 95 / 0.04), 0 12px 32px -18px rgb(49 16 95 / 0.18);
+}
+
+/* Inner pages: a soft lavender wash instead of the dotted field. */
+.page-head::after {
+  background: var(--mm-lilac);
+  opacity: 0.28;
+}
+
+:root[data-theme='dark'] .page-head::after {
+  background: var(--mm-purple);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .page-head::after {
+    background: var(--mm-purple);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover {
+    transition: none;
   }
 }
