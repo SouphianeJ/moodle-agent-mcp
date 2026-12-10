@@ -5,8 +5,9 @@ import { getDict } from '@/lib/dict';
 import { asLocale, locales } from '@/lib/i18n';
 
 // The sharing image (og:image) of every page, /<lang>/og.png, drawn at build time in the MagicMood colours: Next renders
-// this JSX to PNG with its bundled renderer, no external service. The lockup, the mascot and the stars are the SVG of the
-// kit (public/brand), the title font is the Poppins of the site (woff, which the renderer reads). One image per language.
+// this JSX to PNG with its bundled renderer, no external service. The lockup is the SVG of the kit (public/brand); the sky
+// and the 3D mascot are the AVIF of the kit v2 (site/design/magicmood/v2) converted once to JPEG and PNG in art/, since
+// the renderer does not read AVIF; the title font is the Poppins of the site (woff). One image per language.
 export const dynamic = 'force-static';
 const size = { width: 1200, height: 630 };
 
@@ -16,6 +17,8 @@ export function generateStaticParams() {
 
 const root = process.cwd();
 const svg = (name: string) => `data:image/svg+xml;base64,${readFileSync(join(root, 'public/brand', name)).toString('base64')}`;
+const art = (name: string, type: string) =>
+  `data:${type};base64,${readFileSync(join(root, 'app/[lang]/og.png/art', name)).toString('base64')}`;
 
 export async function GET(_request: Request, { params }: { params: Promise<{ lang: string }> }) {
   const lang = asLocale((await params).lang);
@@ -32,14 +35,24 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
           height: '100%',
           display: 'flex',
           position: 'relative',
-          background: 'linear-gradient(115deg, #1d063f 0%, #3d0d85 48%, #6b29b6 100%)',
+          background: '#210846',
           color: '#ffffff',
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img src={svg('starfield.svg')} width={1200} height={600} style={{ position: 'absolute', left: 0, top: 0, opacity: 0.8 }} />
+        <img src={art('og-sky.jpg', 'image/jpeg')} width={1200} height={630} style={{ position: 'absolute', left: 0, top: 0 }} />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: 1200,
+            height: 630,
+            background: 'linear-gradient(90deg, rgba(33,8,70,0.88) 0%, rgba(33,8,70,0.7) 45%, rgba(33,8,70,0) 68%)',
+          }}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img src={svg('mascot-graduate-wand.svg')} width={372} height={400} style={{ position: 'absolute', right: 56, bottom: 104 }} />
+        <img src={art('og-mascot.png', 'image/png')} width={340} height={425} style={{ position: 'absolute', right: 70, bottom: 110 }} />
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', width: 760, height: '100%' }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           <img src={svg('lockup-light.svg')} width={360} height={54} />

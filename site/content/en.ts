@@ -30,7 +30,6 @@ const en: Dict = {
   home: {
     eyebrow: 'MagicMood · the MCP server for Moodle',
     brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), formerly Moodle Agent MCP.',
-    mascotAlt: 'The MagicMood mascot, in a graduation cap, wand raised',
     title: 'Moodle Agent, at your service.',
     titleAccent: 'at your service',
     aside: 'Clear: it acts, then checks. Vague: it is tuned to ask.',

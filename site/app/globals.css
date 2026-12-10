@@ -2859,44 +2859,66 @@ h3 {
   -webkit-text-stroke: 1.5px var(--mm-warm);
 }
 
-/* Home hero: night gradient, stars, illustration and mascot on the right, clouds at the bottom. */
+/* Home hero: the ready scene of the MagicMood kit v2 as the background of the section (the mascot on the open book, on
+   the right), the title and the buttons in the page on the calm sky at the left. Under 760 px, the vertical scene sits
+   under the text. Without AVIF, the night colour stays. */
 .hero {
-  background: var(--mm-gradient-night);
+  --hero-night: #210846;
+  background: var(--hero-night);
   color: #ffffff;
-  padding-bottom: clamp(90px, 12vw, 170px);
   --focus: var(--mm-warm);
 }
 
-.hero-stars {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0.7;
-  pointer-events: none;
-  /* The stars stay around the text, never on it: faded out over the reading column. */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 62%);
-  mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 62%);
+/* Desktop: the scene spans the width of the section, anchored at its bottom (never enlarged beyond the width of the
+   window); above it, the night colour, which its calm sky continues. A night veil on the left keeps the text on a dark,
+   even ground; the bottom fades into the page. */
+@media (min-width: 761px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: min(56.3vw, 900px);
+    padding: clamp(48px, 6vw, 88px) 0 clamp(72px, 8vw, 120px);
+    background-image:
+      linear-gradient(180deg, transparent 0%, transparent 86%, var(--bg) 97%),
+      linear-gradient(
+        180deg,
+        var(--hero-night) calc(100% - 56.3vw + 24px),
+        rgb(33 8 70 / 0) calc(100% - 56.3vw + 180px)
+      ),
+      linear-gradient(90deg, rgb(33 8 70 / 0.92) 0%, rgb(33 8 70 / 0.8) 36%, rgb(33 8 70 / 0) 58%),
+      url('/brand/magicmood/hero-book-desktop-ready.avif');
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% auto;
+    background-position: center, center, center, right bottom;
+    background-repeat: no-repeat;
+  }
+  .hero-grid {
+    width: 100%;
+  }
+  .hero-copy {
+    max-width: min(580px, 52%);
+  }
 }
 
-@media (max-width: 920px) {
-  .hero-stars {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 18%, transparent 70%, #000 85%);
-    mask-image: linear-gradient(180deg, #000 0%, transparent 18%, transparent 70%, #000 85%);
+/* Mobile: the text on the night colour, then the vertical scene, whose calm top joins the night colour. */
+@media (max-width: 760px) {
+  .hero {
+    padding: 40px 0 calc(100vw * 1.12);
+    background-image:
+      linear-gradient(180deg, transparent 0%, transparent 91%, var(--bg) 97%),
+      linear-gradient(
+        180deg,
+        var(--hero-night) calc(100% - 177.6vw + 16px),
+        rgb(33 8 70 / 0) calc(100% - 177.6vw + 160px)
+      ),
+      url('/brand/magicmood/hero-book-mobile-ready.avif');
+    background-size: 100% 100%, 100% 100%, 100% auto;
+    background-position: center, center, center bottom;
+    background-repeat: no-repeat;
   }
 }
 
 .hero-grid {
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-}
-
-@media (max-width: 920px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* On a phone the accent words wrap like the rest of the title, the full stop with them. */
@@ -2917,7 +2939,7 @@ h3 {
 
 .hero h1 {
   color: #ffffff;
-  font-size: clamp(2.3rem, 5vw, 3.9rem);
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -2969,64 +2991,6 @@ h3 {
 
 .hero .facts span {
   color: #d9c9fb;
-}
-
-.hero-art {
-  position: relative;
-  align-self: end;
-  min-height: 0;
-}
-
-.hero-laptop {
-  width: 100%;
-  height: auto;
-  margin-left: 6%;
-}
-
-.hero-mascot {
-  position: absolute;
-  left: -6%;
-  bottom: -8%;
-  width: 46%;
-  height: auto;
-  filter: drop-shadow(0 18px 28px rgb(16 3 40 / 0.45));
-}
-
-.hero-clouds {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  z-index: -1;
-  width: 100%;
-  height: clamp(70px, 11vw, 150px);
-  max-width: none;
-  pointer-events: none;
-}
-
-.hero-clouds .cloud-back {
-  opacity: 0.5;
-}
-
-.hero-clouds .cloud-front {
-  fill: var(--bg);
-}
-
-@media (max-width: 920px) {
-  .hero-art {
-    max-width: 440px;
-    width: 100%;
-    margin: 8px auto 0;
-  }
-}
-
-@media (max-width: 520px) {
-  .hero-art {
-    max-width: 300px;
-  }
-  .hero-mascot {
-    width: 44%;
-  }
 }
 
 /* The conversation, now in its own section under the hero. */

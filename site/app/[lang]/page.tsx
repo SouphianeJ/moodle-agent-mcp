@@ -70,10 +70,8 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <section className="hero">
-        {/* The layers of the MagicMood kit: night gradient (CSS), stars, the illustration and the mascot, clouds at the
-            bottom. Every decoration has an empty alt; the text never sits on an image. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-stars" src="/brand/starfield.svg" alt="" width={1600} height={800} aria-hidden="true" />
+        {/* The scene of the MagicMood kit v2 (the mascot on the open book, in the clouds) is a background of the section
+            (globals.css): purely decorative, so it has no alternative text; title, text and buttons stay in the page. */}
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t.eyebrow}</p>
@@ -101,31 +99,7 @@ export default async function Home({ params }: Props) {
               ))}
             </ul>
           </div>
-          <div className="hero-art">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero-laptop" src="/brand/laptop-books-cap.svg" alt="" width={1200} height={730} aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero-mascot" src="/brand/mascot-graduate-wand.svg" alt={t.mascotAlt} width={790} height={850} />
-          </div>
         </div>
-        <svg className="hero-clouds" viewBox="0 140 1600 480" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="hero-cloud" x1="0" y1="0" x2=".12" y2="1">
-              <stop stopColor="#e9c0ff" />
-              <stop offset=".45" stopColor="#af7dfa" />
-              <stop offset="1" stopColor="#7950d7" />
-            </linearGradient>
-          </defs>
-          <path
-            className="cloud-back"
-            d="M0 432Q0 365 71 366Q103 278 191 311Q247 217 360 278Q398 186 492 215Q574 144 657 232Q763 183 831 285Q915 257 969 323Q1044 247 1130 315Q1249 245 1339 331Q1436 263 1535 353Q1574 332 1600 343V620H0Z"
-            fill="url(#hero-cloud)"
-          />
-          <path
-            className="cloud-front"
-            d="M0 490Q111 413 225 483Q335 406 445 470Q572 365 676 463Q795 398 906 476Q1002 418 1123 476Q1257 414 1385 485Q1516 432 1600 487V620H0Z"
-          />
-        </svg>
       </section>
 
       <section className="section chat-section" aria-labelledby="chat">

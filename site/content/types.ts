@@ -54,7 +54,6 @@ export type Dict = {
     eyebrow: string;
     /** What MagicMood is, under the lead: the technical name of the plugin and the former name of the site. */
     brandLine: string;
-    mascotAlt: string;
     title: string;
     lead: string;
     ctaPrimary: string;
