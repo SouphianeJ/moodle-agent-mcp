@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:04.000 --> 00:00:13.000
+A course, and a chapter on phishing.
+
+2
+00:00:13.000 --> 00:00:18.000
+One request, in one sentence.
+
+3
+00:00:18.000 --> 00:00:23.000
+It loads the skill of games, finds the course and reads the chapter.
+
+4
+00:00:23.000 --> 00:00:35.000
+Before building, it asks its questions, each with a suggestion.
+
+5
+00:00:35.000 --> 00:00:38.000
+The teacher agrees.
+
+6
+00:00:38.000 --> 00:00:46.000
+The engine of the server checks the game: three reachable endings, no warning. Then it publishes it.
+
+7
+00:00:46.000 --> 00:00:50.000
+The game is a SCORM activity graded out of 100.
+
+8
+00:00:50.000 --> 00:01:06.000
+A fictitious student plays, on a phone: messages to sort, choices, a gauge.
+
+9
+00:01:06.000 --> 00:01:12.000
+The game shows him the ending that follows from his choices, and what he got right or missed.
+
+10
+00:01:12.000 --> 00:01:17.000
+The game sent his grade to Moodle, to the gradebook.
+
+11
+00:01:17.000 --> 00:01:27.000
+It says what it checked, and what it could not check itself.

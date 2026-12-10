@@ -1,0 +1,356 @@
+{
+ "demos": [
+  {
+   "id": "cours-une-demande",
+   "lang": "fr",
+   "title": {
+    "fr": "Un cours en une demande",
+    "en": "A course in one request"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.4",
+   "plugin_commit": "2e690eb6455fdd093f81ae94f7e535d9362dd3ab",
+   "session_plugin_commit": "97ef6f455d15a6053b37304cd58130f86270b20e",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-09T22:32:09Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 124,
+   "measures": {
+    "tokens_processed": 1346541,
+    "tokens_by_turn": [
+     {
+      "cache_read": 437335,
+      "cache_write_5m": 0,
+      "cache_write_1h": 82807,
+      "cache_write": 82807,
+      "input": 22,
+      "output": 17973
+     },
+     {
+      "cache_read": 752253,
+      "cache_write_5m": 0,
+      "cache_write_1h": 42593,
+      "cache_write": 42593,
+      "input": 14,
+      "output": 13544
+     }
+    ],
+    "tool_calls": 38,
+    "duration_s": 194,
+    "runs_ok": 3,
+    "runs": 3
+   },
+   "files": {
+    "mp4": "cours-une-demande-2.6.4.mp4",
+    "webm": "cours-une-demande-2.6.4.webm",
+    "poster": "cours-une-demande-2.6.4.poster.webp",
+    "captions": {
+     "en": "cours-une-demande-2.6.4.en.vtt",
+     "fr": "cours-une-demande-2.6.4.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 3786655,
+    "webm": 4115723,
+    "poster": 53846
+   },
+   "sha256": {
+    "mp4": "0f40c3fb49e49f82905c43f435ccbf779cc338daf97a8c3810d07989d29a171c",
+    "webm": "bc892b5575fb56f07a351cffa9e64fbd99d45dacc9be3d8cfcf632a0eb1e7687",
+    "poster": "5970e4f869c19a45f19675d67b5ba84d592f166ed3690acdc9a14c513d7d343e"
+   }
+  },
+  {
+   "id": "jeu-mobile",
+   "lang": "fr",
+   "title": {
+    "fr": "Un jeu noté, joué sur mobile",
+    "en": "A graded game, played on a phone"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "session_plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T08:00:12Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 94,
+   "measures": {
+    "tokens_processed": 660820,
+    "tokens_by_turn": [
+     {
+      "cache_read": 145217,
+      "cache_write_5m": 0,
+      "cache_write_1h": 26731,
+      "cache_write": 26731,
+      "input": 16,
+      "output": 2190
+     },
+     {
+      "cache_read": 404404,
+      "cache_write_5m": 0,
+      "cache_write_1h": 60257,
+      "cache_write": 60257,
+      "input": 14,
+      "output": 21991
+     }
+    ],
+    "tool_calls": 11,
+    "duration_s": 156,
+    "runs_ok": 2,
+    "runs": 2
+   },
+   "files": {
+    "mp4": "jeu-mobile-2.6.5-dev.mp4",
+    "webm": "jeu-mobile-2.6.5-dev.webm",
+    "poster": "jeu-mobile-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "jeu-mobile-2.6.5-dev.en.vtt",
+     "fr": "jeu-mobile-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2344852,
+    "webm": 2519951,
+    "poster": 54044
+   },
+   "sha256": {
+    "mp4": "a9d6ca82e11a35d14d23bb500ea4143b51557084f76e0fb5eeae8b0d75addcac",
+    "webm": "beda22fc511c41b05dd8ef1329804dc2f5b5a073dfccaca82131ef337723a2e4",
+    "poster": "03ce4b7b755e4036333732475c29ff07dd1236e5401d0b6f0dd9fbf4076ec83f"
+   }
+  },
+  {
+   "id": "badge-dessine",
+   "lang": "fr",
+   "title": {
+    "fr": "Un badge dessiné",
+    "en": "A badge, drawn"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "afe142f7919b58b89daf50aed04083e47a3f9a29",
+   "session_plugin_commit": "afe142f7919b58b89daf50aed04083e47a3f9a29",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T02:00:47Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 70,
+   "measures": {
+    "tokens_processed": 551853,
+    "tokens_by_turn": [
+     {
+      "cache_read": 237508,
+      "cache_write_5m": 0,
+      "cache_write_1h": 36547,
+      "cache_write": 36547,
+      "input": 18,
+      "output": 2529
+     },
+     {
+      "cache_read": 265907,
+      "cache_write_5m": 0,
+      "cache_write_1h": 8182,
+      "cache_write": 8182,
+      "input": 12,
+      "output": 1150
+     }
+    ],
+    "tool_calls": 16,
+    "duration_s": 38,
+    "runs_ok": 1,
+    "runs": 1
+   },
+   "files": {
+    "mp4": "badge-dessine-2.6.5-dev.mp4",
+    "webm": "badge-dessine-2.6.5-dev.webm",
+    "poster": "badge-dessine-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "badge-dessine-2.6.5-dev.en.vtt",
+     "fr": "badge-dessine-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 1654390,
+    "webm": 1825171,
+    "poster": 49622
+   },
+   "sha256": {
+    "mp4": "ec798b73d87a90ab911902545cd4a0d61e9fcdf382d6d2a5d3083f9778318dc4",
+    "webm": "f4413f539920e766f340e76369e72df70be88d8d82c0307d56229219a0176260",
+    "poster": "ea41bb4e966c3a3e05377be3129a940fdb5b63e920e76b73a675f30bdb2695be"
+   }
+  },
+  {
+   "id": "correction-brouillon",
+   "lang": "fr",
+   "title": {
+    "fr": "Correction en brouillon",
+    "en": "Grading as drafts"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "session_plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T03:49:01Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 80,
+   "measures": {
+    "tokens_processed": 639570,
+    "tokens_by_turn": [
+     {
+      "cache_read": 507353,
+      "cache_write_5m": 0,
+      "cache_write_1h": 109205,
+      "cache_write": 109205,
+      "input": 26,
+      "output": 22986
+     }
+    ],
+    "tool_calls": 18,
+    "duration_s": 145,
+    "runs_ok": 1,
+    "runs": 1
+   },
+   "files": {
+    "mp4": "correction-brouillon-2.6.5-dev.mp4",
+    "webm": "correction-brouillon-2.6.5-dev.webm",
+    "poster": "correction-brouillon-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "correction-brouillon-2.6.5-dev.en.vtt",
+     "fr": "correction-brouillon-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 1922464,
+    "webm": 2172169,
+    "poster": 60812
+   },
+   "sha256": {
+    "mp4": "3718a56ae50e562d4c63d7cbb32d371ff0f4de86fe7ca5f94324fec45c8bcb97",
+    "webm": "db330a5446613bf7de5fbd50260bcea836db58845ae3db23f2fdbfbaaa2285ac",
+    "poster": "6d98e3ef9e9c4e1fa7a09f14dd20c9b23080a264300a30ef4c195e51f635576e"
+   }
+  },
+  {
+   "id": "bilan-examen",
+   "lang": "fr",
+   "title": {
+    "fr": "Le bilan d'un examen",
+    "en": "Reviewing an exam"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "session_plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T08:58:34Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 86,
+   "measures": {
+    "tokens_processed": 604987,
+    "tokens_by_turn": [
+     {
+      "cache_read": 125812,
+      "cache_write_5m": 0,
+      "cache_write_1h": 25844,
+      "cache_write": 25844,
+      "input": 14,
+      "output": 3274
+     },
+     {
+      "cache_read": 105372,
+      "cache_write_5m": 0,
+      "cache_write_1h": 16212,
+      "cache_write": 16212,
+      "input": 6,
+      "output": 2131
+     },
+     {
+      "cache_read": 309098,
+      "cache_write_5m": 0,
+      "cache_write_1h": 14280,
+      "cache_write": 14280,
+      "input": 12,
+      "output": 2932
+     }
+    ],
+    "tool_calls": 22,
+    "duration_s": 71,
+    "runs_ok": 2,
+    "runs": 2
+   },
+   "files": {
+    "mp4": "bilan-examen-2.6.5-dev.mp4",
+    "webm": "bilan-examen-2.6.5-dev.webm",
+    "poster": "bilan-examen-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "bilan-examen-2.6.5-dev.en.vtt",
+     "fr": "bilan-examen-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2568055,
+    "webm": 2765660,
+    "poster": 59634
+   },
+   "sha256": {
+    "mp4": "824b3df4d31908b105fd29f55396c56d57ad38ec6d566758fbad0cbf1ffd4ac9",
+    "webm": "775250bcedf87aa8cf158fe4d75075931c12985d4561027d187fcc99e2a94090",
+    "poster": "76805719411b81fb4126d48aab2cd4e1cd0e5b4ff07311f35010f8268b50e75c"
+   }
+  },
+  {
+   "id": "maquette-rentree",
+   "lang": "fr",
+   "title": {
+    "fr": "La maquette de rentrée",
+    "en": "Next year's course structure"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "session_plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T04:07:57Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 74,
+   "measures": {
+    "tokens_processed": 270158,
+    "tokens_by_turn": [
+     {
+      "cache_read": 233491,
+      "cache_write_5m": 0,
+      "cache_write_1h": 32509,
+      "cache_write": 32509,
+      "input": 20,
+      "output": 4138
+     }
+    ],
+    "tool_calls": 23,
+    "duration_s": 32,
+    "runs_ok": 1,
+    "runs": 1
+   },
+   "files": {
+    "mp4": "maquette-rentree-2.6.5-dev.mp4",
+    "webm": "maquette-rentree-2.6.5-dev.webm",
+    "poster": "maquette-rentree-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "maquette-rentree-2.6.5-dev.en.vtt",
+     "fr": "maquette-rentree-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2123626,
+    "webm": 2247842,
+    "poster": 45072
+   },
+   "sha256": {
+    "mp4": "f891e1d49567ae8bc1007ec9a0cc0bd3fc8fedd1eb6108918438187caa680766",
+    "webm": "44d1c05d8a99d112ca1b9a8ab537d09e1ef5daeac22f78dddca9753c08cf27cc",
+    "poster": "90b0f1b3094151cf78584239a0f36ef246a5e53b315e76fefc62895eb97e0fa6"
+   }
+  }
+ ]
+}

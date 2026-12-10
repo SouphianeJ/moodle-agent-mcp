@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:04.000 --> 00:00:08.500
+A training course, its final quiz, and no badge.
+
+2
+00:00:08.500 --> 00:00:14.500
+One request, in French.
+
+3
+00:00:14.500 --> 00:00:20.500
+It reads the course and the quiz, draws the badge, creates it and sets its criterion.
+
+4
+00:00:20.500 --> 00:00:28.000
+The badge and its image, in Moodle, still inactive.
+
+5
+00:00:28.000 --> 00:00:37.000
+The quiz has no pass mark. It says so, and asks before activating.
+
+6
+00:00:37.000 --> 00:00:40.000
+The trainer answers.
+
+7
+00:00:40.000 --> 00:00:45.500
+It sets the pass mark to 7 out of 10, then activates the badge.
+
+8
+00:00:45.500 --> 00:00:50.000
+The quiz now needs 7 out of 10 to be passed.
+
+9
+00:00:50.000 --> 00:00:56.000
+The badge is active, awarded automatically when the quiz is passed.
+
+10
+00:00:56.000 --> 00:01:02.500
+It reports and warns of a grading trap.
