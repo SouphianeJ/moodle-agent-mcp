@@ -50,14 +50,14 @@
     }
    },
    "bytes": {
-    "mp4": 3786655,
-    "webm": 4115723,
-    "poster": 53846
+    "mp4": 4065929,
+    "webm": 4254874,
+    "poster": 54106
    },
    "sha256": {
-    "mp4": "0f40c3fb49e49f82905c43f435ccbf779cc338daf97a8c3810d07989d29a171c",
-    "webm": "bc892b5575fb56f07a351cffa9e64fbd99d45dacc9be3d8cfcf632a0eb1e7687",
-    "poster": "5970e4f869c19a45f19675d67b5ba84d592f166ed3690acdc9a14c513d7d343e"
+    "mp4": "44ddd319422f1cfa020f587c866b8fa333e1eaf87a131327479938a164310209",
+    "webm": "a46f1f1c419c3f38ef9ad6766fd39b24c4517fcdb78fc545be66f4291389a602",
+    "poster": "3564438edabfb09b5bead0ba608f41db75681e1dcb48416e80dbc3723e1a487d"
    }
   },
   {
@@ -110,14 +110,14 @@
     }
    },
    "bytes": {
-    "mp4": 2344852,
-    "webm": 2519951,
-    "poster": 54044
+    "mp4": 2462283,
+    "webm": 2547768,
+    "poster": 51498
    },
    "sha256": {
-    "mp4": "a9d6ca82e11a35d14d23bb500ea4143b51557084f76e0fb5eeae8b0d75addcac",
-    "webm": "beda22fc511c41b05dd8ef1329804dc2f5b5a073dfccaca82131ef337723a2e4",
-    "poster": "03ce4b7b755e4036333732475c29ff07dd1236e5401d0b6f0dd9fbf4076ec83f"
+    "mp4": "2c10e87740a2aaf11fc1eed5bd3a073528288c037477744015d07c420f49daa9",
+    "webm": "f6356b57c5955a7351b824581d51ff1e09bee17d92f4e78ff631a44cad697ddb",
+    "poster": "e899c9335af93f189d6672652827bcd74b011975181275be099bc491ef6b4afc"
    }
   },
   {
@@ -170,14 +170,14 @@
     }
    },
    "bytes": {
-    "mp4": 1654390,
-    "webm": 1825171,
-    "poster": 49622
+    "mp4": 1818986,
+    "webm": 1924199,
+    "poster": 50216
    },
    "sha256": {
-    "mp4": "ec798b73d87a90ab911902545cd4a0d61e9fcdf382d6d2a5d3083f9778318dc4",
-    "webm": "f4413f539920e766f340e76369e72df70be88d8d82c0307d56229219a0176260",
-    "poster": "ea41bb4e966c3a3e05377be3129a940fdb5b63e920e76b73a675f30bdb2695be"
+    "mp4": "2f1bbf6796e85aa8b4201b6becc99e68cdeecfa4667da3fe8bac92b61f39a4f5",
+    "webm": "528187df1a3a0f26c4da1d270fbe29022664394a24c0dca7258e42e11c23fe09",
+    "poster": "044f68c84d879ec548344b9a9fa8cd517db70058785e2d4ccdaa64eaa540aa36"
    }
   },
   {
@@ -222,14 +222,14 @@
     }
    },
    "bytes": {
-    "mp4": 1922464,
-    "webm": 2172169,
-    "poster": 60812
+    "mp4": 2109084,
+    "webm": 2285143,
+    "poster": 59896
    },
    "sha256": {
-    "mp4": "3718a56ae50e562d4c63d7cbb32d371ff0f4de86fe7ca5f94324fec45c8bcb97",
-    "webm": "db330a5446613bf7de5fbd50260bcea836db58845ae3db23f2fdbfbaaa2285ac",
-    "poster": "6d98e3ef9e9c4e1fa7a09f14dd20c9b23080a264300a30ef4c195e51f635576e"
+    "mp4": "0a50193a20c3729db2b3d68faac84710c5a7816de00213d7e7f555e7e96ac368",
+    "webm": "e1732ebcc5225a7b9bb85d8544886c90c01be1f2cc41969e393e75b6ac656daa",
+    "poster": "c1f81876e05233333ceb1b1adc866da982aa998128dfeae1b046e4ce5ad4a0e2"
    }
   },
   {
@@ -290,14 +290,14 @@
     }
    },
    "bytes": {
-    "mp4": 2568055,
-    "webm": 2765660,
-    "poster": 59634
+    "mp4": 2667672,
+    "webm": 2877991,
+    "poster": 60050
    },
    "sha256": {
-    "mp4": "824b3df4d31908b105fd29f55396c56d57ad38ec6d566758fbad0cbf1ffd4ac9",
-    "webm": "775250bcedf87aa8cf158fe4d75075931c12985d4561027d187fcc99e2a94090",
-    "poster": "76805719411b81fb4126d48aab2cd4e1cd0e5b4ff07311f35010f8268b50e75c"
+    "mp4": "4e27cb6e94e7c6b62385fb8a21290348a85ff65333b7df471f65fea7577cc7a7",
+    "webm": "37b886e50c80265eba3b25fbb69c17d3a083bd4deab97610d3942b4e52fd09d2",
+    "poster": "bde97226b33cf0b95b568b0fd988582f831b2aa1969985c2a24671bc87d0111c"
    }
   },
   {
@@ -342,14 +342,14 @@
     }
    },
    "bytes": {
-    "mp4": 2123626,
-    "webm": 2247842,
-    "poster": 45072
+    "mp4": 2320997,
+    "webm": 2360086,
+    "poster": 43628
    },
    "sha256": {
-    "mp4": "f891e1d49567ae8bc1007ec9a0cc0bd3fc8fedd1eb6108918438187caa680766",
-    "webm": "44d1c05d8a99d112ca1b9a8ab537d09e1ef5daeac22f78dddca9753c08cf27cc",
-    "poster": "90b0f1b3094151cf78584239a0f36ef246a5e53b315e76fefc62895eb97e0fa6"
+    "mp4": "acc38704ebad13b536169dbe8191a85771b4455b4e46ab89b2fea9cc784638c9",
+    "webm": "e0e65d9263f15b8437f2ec572455164d6c10058001d557cc0cc483da9052a6ea",
+    "poster": "32ca54a07a6daeeebb27f0953387e5c71cf532fb1f583acbca882f45efb2c778"
    }
   }
  ]
