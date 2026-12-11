@@ -1,35 +1,20 @@
-# MagicMood — identité visuelle (kit source)
+# MagicMood — sources graphiques du site
 
-**Direction retenue :** planche 2, mascotte diplômée munie de la baguette étoilée de la planche 1. Les éléments sont des ressources autonomes et non une capture de planche.
+Ce dossier garde les sources des visuels servis par le site (`site/public/brand/`, `site/public/favicon*`). Les fichiers du
+site sont des versions web dérivées de ces sources (AVIF, tailles réduites).
 
-Le logo principal est **M/**, avec le mot-symbole **Magic** blanc sur fond sombre (violet profond sur fond clair) et **Mood** orange. La barre oblique reçoit un dégradé orange → rose → violet.
+| Dossier | Contenu | Sert à |
+| --- | --- | --- |
+| `logos/` | logo « M/ », lockups clair et sombre, icône d'application | en-tête, pied de page, icônes |
+| `favicon/` | favicon d'onglet 16 et 32 px, version vectorielle, .ico | `site/public/favicon*` |
+| `icons/` | pictogrammes au trait | `site/components/Icons.tsx` |
+| `tokens/` | couleurs, polices, rayons, ombres | `site/app/globals.css` (préfixe `--mm-`) |
+| `docs/CHARTE.md` | charte : palette, typographies, usage du logo | référence |
+| `v6/home/` | scène du livre de l'accueil, 3840 × 2160 et mobile 1440 × 2560 (WebP sans perte, taille d'origine) | hero de l'accueil |
+| `v6/mascot/` | poses 3D de la mascotte sur fond transparent : salue, loupe, bouclier, réfléchit (2560 × 1440) | pages Démos, FAQ, Sécurité, Scénarios, erreur, vidéos |
 
-## Structure
+Les pictogrammes de familles et les illustrations de section servis par le site sont dans
+`site/public/brand/magicmood/icons/` et `sections/`, qui en sont la source.
 
-- `logos/` — logos SVG à contours vectoriels (aucune police nécessaire pour le logo), versions clair/sombre, monochromes, pictogramme, icônes d'application et favicon.
-- `illustrations/` — mascotte diplômée avec baguette, variantes, ordinateur portable, pile de livres, mortier ; chaque illustration est indépendante.
-- `decor/` — nuages, étoiles, trajectoire lumineuse, lueur et ombre d'ambiance sur fonds transparents.
-- `backgrounds/` — fonds de hero sombres et doux, sans contenu de page.
-- `icons/` — pictogrammes individuels SVG pour les fonctionnalités.
-- `tokens/` — palette et variables CSS de référence.
-- `examples/` — maquettes HTML de référence, non branchées à l'application.
-- `docs/` — charte et instructions de reprise.
-
-## Usage prioritaire
-
-| Contexte | Fichier |
-| --- | --- |
-| En-tête sombre | `logos/lockup-light.svg` |
-| En-tête clair | `logos/lockup-dark.svg` |
-| Favicon | `logos/favicon.svg` |
-| Icône produit | `logos/app-icon-purple.svg` |
-| Assistant / aide | `illustrations/mascot-graduate-wand.svg` |
-| Visuel du hero | `illustrations/laptop-books-cap.svg` |
-| Décoration d'arrière-plan | `decor/starfield.svg` + `decor/clouds-bottom.svg` |
-| CSS | `tokens/brand.css` |
-
-Les versions SVG sont **éditables par calques/groupes nommés**, redimensionnables et exploitables sans fichiers externes. Le logo M/ et le mot-symbole ne dépendent d'aucune police installée.
-
-**Périmètre :** kit graphique uniquement. Aucun composant ni fichier applicatif existant n'a été remplacé. Les compositions sont des propositions : l'intégration finale peut déplacer ou masquer chaque élément.
-
-**Marque Moodle :** les illustrations utilisent un espace de cours générique ; si le logo officiel Moodle doit figurer dans l'intégration, ajouter l'actif officiel non modifié selon ses règles de marque. MagicMood est un produit distinct et ne doit pas laisser entendre qu'il est officiel.
+Règles : aucun texte incrusté hors du logo ; jamais le mot ni le logo Moodle dessinés dans une image ; pour une nouvelle version,
+garder la source à sa taille d'origine ici et ne servir au site que des dérivés allégés.
