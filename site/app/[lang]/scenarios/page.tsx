@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/PageHead';
 import { ScenarioBrowser } from '@/components/ScenarioBrowser';
 import { getDict } from '@/lib/dict';
 import { demoById } from '@/lib/demos';
@@ -28,13 +29,13 @@ export default async function ScenariosPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead mascot="reflechit">
           <h1>{t.title.replace(/\d+/, String(scenarioCount))}</h1>
           <p className="lead">{t.lead}</p>
           <p style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>
             {t.generated.replace('{source}', scenarioSource)} {t.riskLegend}
           </p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
