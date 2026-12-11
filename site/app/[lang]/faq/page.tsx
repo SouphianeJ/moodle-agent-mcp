@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
@@ -18,10 +19,10 @@ export default async function FaqPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <div className="container">
+        <PageHead mascot="loupe">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container faq">

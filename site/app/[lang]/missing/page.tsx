@@ -18,7 +18,7 @@ export default async function Missing({ params }: Props) {
       <div className="container">
         {/* The mascot of the kit, as a decoration: the text says everything. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="missing-art" src="/brand/magicmood/mascot-graduate-wand-3d.avif" alt="" width={680} height={850} />
+        <img className="missing-art" src="/brand/magicmood/mascot-reflechit-3d.avif" alt="" width={640} height={640} />
         <p className="eyebrow">{t.kicker}</p>
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>

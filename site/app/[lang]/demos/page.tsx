@@ -20,7 +20,7 @@ export default async function DemosPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <PageHead art="demos">
+        <PageHead mascot="salue">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
           <p className="notice" role="note">

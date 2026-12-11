@@ -49,7 +49,7 @@ export default async function SecurityPage({ params }: Props) {
   return (
     <>
       <section className="page-head">
-        <PageHead art="securite">
+        <PageHead mascot="securite">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
         </PageHead>
