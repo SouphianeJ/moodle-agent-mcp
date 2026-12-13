@@ -32,9 +32,9 @@ const en: Dict = {
     brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), formerly Moodle Agent MCP.',
     title: 'Moodle Agent, at your service.',
     titleAccent: 'at your service',
-    aside: 'Clear: it acts, then checks. Vague: it is tuned to ask.',
+    aside: 'Everything specified: it acts, then checks. Something missing: it asks you.',
     lead:
-      'Ask in plain words for what you would do by hand: build a course, grade submissions, remind a group. When the request is clear, the assistant acts with **your** Moodle rights and nothing more, then checks the result; when it is not, it is tuned to ask you.',
+      'Ask in plain words for what you would do by hand: build a course, grade submissions, remind a group. When the request is clear, the assistant acts with **your** Moodle rights and nothing more, then checks the result; when something is missing, it asks you.',
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
@@ -66,7 +66,7 @@ const en: Dict = {
       },
     ],
     demo: {
-      title: 'A clear request, a vague one',
+      title: 'A complete request, an incomplete one',
       lead: 'This is how a typical conversation goes. The assistant follows the plan of the scenario that the plugin gives it.',
       who: 'Teacher',
       assistant: 'Assistant',
@@ -97,7 +97,7 @@ const en: Dict = {
       {
         tag: 'You ask, it acts, it checks',
         title: 'Do it. Then prove it.',
-        text: 'The assistant picks the right scenario. Clear request: it acts step by step, then checks and quotes what Moodle returns. Vague request: it is tuned to ask one short question. It shows its plan first if you ask for it.',
+        text: 'The assistant picks the right scenario. When everything is specified, it acts step by step, then checks and quotes what Moodle returns. When something is missing (the course, the date, the group…), it asks you one short question. It shows its plan first if you ask for it.',
       },
     ],
     scenariosTitle: '48 scenarios for recurring tasks',
@@ -641,7 +641,7 @@ const en: Dict = {
       },
       {
         q: "Does it ask for permission every time?",
-        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when it is not, it is tuned to ask one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site: the assistant reviews the preview and only asks you when something differs.",
+        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site: the assistant reviews the preview and only asks you when something differs.",
       },
       {
         q: "Can the consent ticket be configured?",

@@ -5,7 +5,7 @@ import type { Dict } from '@/content/types';
 import { Rich } from './Rich';
 
 /**
- * The conversation of the home page: a clear request done and checked, then a vague one answered by a question. Shown
+ * The conversation of the home page: a complete request done and checked, then an incomplete one answered by a question. Shown
  * whole from the first render; the replay button plays it message by message (static under prefers-reduced-motion).
  */
 export function Conversation({ t }: { t: Dict['home']['demo'] }) {

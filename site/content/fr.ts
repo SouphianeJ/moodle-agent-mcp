@@ -33,9 +33,9 @@ const fr: Dict = {
       'MagicMood est le plugin Moodle libre `local_mcpcourse` (GPL v3), anciennement Moodle Agent MCP.',
     title: 'Agent Moodle, pour vous servir.',
     titleAccent: 'pour vous servir',
-    aside: 'Clair : il agit, puis vérifie. Flou : il est réglé pour demander.',
+    aside: 'Tout est précisé : il agit, puis vérifie. Il manque une information : il vous la demande.',
     lead:
-      "Demandez en français ce que vous feriez à la main : construire un cours, corriger des copies, relancer un groupe. Quand c'est clair, l'assistant agit avec **vos** droits Moodle et rien de plus, puis vérifie le résultat ; quand ça ne l'est pas, il est réglé pour vous poser la question.",
+      "Demandez en français ce que vous feriez à la main : construire un cours, corriger des copies, relancer un groupe. Quand c'est clair, l'assistant agit avec **vos** droits Moodle et rien de plus, puis vérifie le résultat ; s'il lui manque une information, il vous la demande.",
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
@@ -67,7 +67,7 @@ const fr: Dict = {
       },
     ],
     demo: {
-      title: 'Une demande claire, une demande floue',
+      title: 'Une demande complète, une demande incomplète',
       lead: "Voici comment se déroule une conversation type. L'assistant suit le plan du scénario que le plugin lui fournit.",
       who: 'Enseignante',
       assistant: 'Assistant',
@@ -99,7 +99,7 @@ const fr: Dict = {
       {
         tag: 'Vous demandez, il agit, il vérifie',
         title: 'Fais-le. Et prouve\u2011le\u2011moi.',
-        text: "L'assistant choisit le scénario adapté. Demande claire : il agit étape par étape, puis vérifie et cite ce que Moodle répond. Demande floue : il est réglé pour poser une question courte. Il montre d'abord son plan si vous le lui demandez.",
+        text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
     scenariosTitle: '48 scénarios pour les tâches qui reviennent',
@@ -649,7 +649,7 @@ const fr: Dict = {
       },
       {
         q: "Me demande-t-il la permission à chaque fois ?",
-        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; si elle ne l'est pas, il est réglé pour poser une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes de devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
+        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes de devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
       },
       {
         q: "Le jeton d'accord est-il réglable ?",
