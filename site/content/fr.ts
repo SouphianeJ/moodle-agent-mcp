@@ -53,7 +53,7 @@ const fr: Dict = {
       {
         tag: 'Un plan si vous le voulez, un contrôle là où il faut',
         title: 'Hmm… oui, ça me semble pas mal. Vas\u2011y.',
-        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord, sur tous les sites. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. Par défaut, votre clic dans Moodle est exigé en plus pour ce qui touche des personnes.",
+        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord, sur tous les sites. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. Par défaut, votre clic dans Moodle est exigé en plus pour un message, une annonce ou une note que les étudiants voient aussitôt.",
       },
       {
         tag: 'Vos droits, pas plus',

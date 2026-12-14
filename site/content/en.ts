@@ -52,7 +52,7 @@ const en: Dict = {
       {
         tag: 'A plan if you want one, a check where it matters',
         title: 'Hmm… yes, that looks about right. Go for it.',
-        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket, on every site. The assistant reviews the preview it returns and only asks you when it differs from your request. By default, your click in Moodle is also required for what reaches people.',
+        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket, on every site. The assistant reviews the preview it returns and only asks you when it differs from your request. By default, your click in Moodle is also required for a message, an announcement or a grade that students see at once.',
       },
       {
         tag: 'Your rights, no more',
