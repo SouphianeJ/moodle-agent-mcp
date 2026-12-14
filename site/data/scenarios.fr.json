@@ -191,5 +191,45 @@
   "category_year_end_closure": [
     "Clôturer l'année d'une catégorie",
     "Lister et auditer les cours d'une catégorie, sauvegarder chacun, les masquer par lots une fois la liste approuvée dans Moodle, puis fixer leur date de fin, les archiver ou désinscrire leurs cohortes sur demande ; enfin, seulement sur demande, les réinitialiser cinq par cinq, chacun sauvegardé d'abord sauf si la personne choisit de ne pas sauvegarder."
+  ],
+  "student_unenrol": [
+    "Retirer un étudiant d'un cours",
+    "Suspendre l'inscription d'un étudiant par défaut, notes et travaux conservés, ou le désinscrire sur demande explicite après un aperçu de ce que cela retire ; annulable."
+  ],
+  "survey_create": [
+    "Créer un sondage ou une enquête",
+    "Créer un sondage d'une question (choix) ou une enquête de plusieurs questions (feedback), anonyme par défaut, avec ses dates, puis lire ses résultats."
+  ],
+  "quiz_edit_existing": [
+    "Modifier un quiz existant",
+    "Modifier les réglages et les questions d'un quiz existant (ajouter, retirer, déplacer, corriger un texte) après un aperçu ; un quiz déjà tenté garde ses questions."
+  ],
+  "workshop_setup": [
+    "Mettre en place un atelier",
+    "Créer un atelier d'évaluation par les pairs avec sa stratégie et ses notes, écrire son formulaire d'évaluation, fixer les dates de ses phases, ouvrir les remises et répartir les relecteurs."
+  ],
+  "badge_manual_award": [
+    "Remettre un badge à la main",
+    "Remettre à la main un badge existant du cours aux étudiants que l'enseignant nomme, après avoir vérifié qui le détient déjà, puis lister ses détenteurs ; ne retirer une remise que sur demande."
+  ],
+  "second_chance_grant": [
+    "Seconde chance",
+    "Donner à un ou quelques étudiants une seconde chance : un autre essai à un devoir, plus de temps, la remise déverrouillée, ou un essai de plus à un quiz, appliqué après un aperçu et annulable."
+  ],
+  "term_grades_closure": [
+    "Clore les notes d'un trimestre",
+    "Repérer ce qui n'est pas encore noté dans un cours, le régler avec l'enseignant, verrouiller les éléments de notes du trimestre, puis exporter le relevé."
+  ],
+  "account_lifecycle": [
+    "Vie d'un compte",
+    "Suivre un compte de l'arrivée au départ : le créer, l'inscrire à ses cours ou cohortes, mettre à jour son profil, le suspendre au départ, le réactiver au retour, et ne le supprimer que sur demande explicite."
+  ],
+  "account_support": [
+    "Assistance sur un compte",
+    "Aider une personne qui ne peut pas se connecter ou dont le compte est menacé : trouver le compte et la raison du refus, le débloquer, exiger un nouveau mot de passe à la prochaine connexion ou fermer ses sessions ouvertes, sans aucun mot de passe dans la conversation."
+  ],
+  "quiz_key_fix_regrade": [
+    "Corriger une clé et recalculer un quiz",
+    "Corriger la clé de réponse d'une question d'un quiz déjà passé, réponses conservées, puis recalculer les tentatives après avoir montré les notes avant et après, et vérifier le carnet de notes."
   ]
 }

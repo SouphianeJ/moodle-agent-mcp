@@ -39,7 +39,7 @@ const fr: Dict = {
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
-      { value: '48', count: 'scenarios', label: 'scénarios guidés' },
+      { value: '58', count: 'scenarios', label: 'scénarios guidés' },
       { value: '599', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
@@ -53,7 +53,7 @@ const fr: Dict = {
       {
         tag: 'Un plan si vous le voulez, un contrôle là où il faut',
         title: 'Hmm… oui, ça me semble pas mal. Vas\u2011y.',
-        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes d'un devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site ; sur un site mis à jour, l'administrateur l'active. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. L'établissement peut exiger en plus votre clic dans Moodle.",
+        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord, sur tous les sites. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. Par défaut, votre clic dans Moodle est exigé en plus pour ce qui touche des personnes.",
       },
       {
         tag: 'Vos droits, pas plus',
@@ -102,10 +102,10 @@ const fr: Dict = {
         text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
-    scenariosTitle: '48 scénarios pour les tâches qui reviennent',
+    scenariosTitle: '58 scénarios pour les tâches qui reviennent',
     scenariosText:
       "Construire, évaluer, corriger, suivre, communiquer, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
-    scenariosCta: 'Voir les 48 scénarios',
+    scenariosCta: 'Voir les 58 scénarios',
     trustTitle: 'Conçu pour la confiance',
     trustLead: 'Cinq verrous qui se cumulent, fermés par défaut sur un nouveau site.',
     trust: [
@@ -137,16 +137,13 @@ const fr: Dict = {
     ],
     trustMore: "Et pour ce qui ne se reprend pas : jeton d'accord, journal de chaque écriture, annulation et arrêt d'urgence.",
     news: {
-      title: 'Nouveautés de la 2.6',
+      title: 'Nouveautés de la 2.7',
       items: [
-        'Dessins : des figures vérifiées (contrastes, lisibilité), dans les jeux et les badges.',
-        'Badges : un badge fini (médaille, écusson, rosette, sceau, pastille, hexagone) tracé en une ligne.',
-        "Jeux SCORM : un jeu long se dépose en fichier et se lit depuis ce fichier, sans être retapé dans l'appel.",
-        "Copie de questions d'un cours à un autre, annulable.",
-        'Images dans les questions, à la création comme dans l’export XML.',
-        "Bilan d'examen : statistiques et drapeaux de fiabilité, y compris pour un quiz à questions aléatoires.",
-        'Réinitialisation en masse : le choix de la sauvegarde est explicite, avant tout jeton d’accord.',
-        'Administration du site : thème, diagnostic en lecture, demandes RGPD, opérations en masse derrière leurs réglages.',
+        'Notes : toute écriture de notes demande un jeton d’accord, avec un aperçu par personne. Un lot prend un seul jeton. Votre clic dans Moodle n’est exigé que si la note est visible des étudiants.',
+        'Réglages par défaut imposés à la mise à jour : « ticket et clic » pour le jeton d’accord, et journal minimal. L’administrateur peut les modifier.',
+        'Catalogue allégé, et recherche d’outils qui comprend le français.',
+        '58 scénarios, dont la modification d’un quiz existant, la correction d’une clé de question avec recalcul des notes, une seconde chance à un devoir, la désinscription d’un étudiant et la clôture des notes d’un trimestre.',
+        'Options expérimentales, décochées par défaut : un profil réduit des outils (`mcp_meta.php`) avec `py_run`, un petit programme qui enchaîne des appels sur le serveur, et une liste d’outils selon les droits de la personne.',
       ],
     },
     trustCta: 'Lire la page sécurité',
@@ -202,7 +199,7 @@ const fr: Dict = {
     scenario: 'Scénario',
   },
   scenarios: {
-    title: 'Les 48 scénarios',
+    title: 'Les 58 scénarios',
     lead:
       "Un scénario est un plan que le plugin donne à l'assistant : le but, les informations à demander, les étapes (lire, agir, vérifier), les garde-fous et le critère de réussite. L'assistant choisit le bon scénario à partir de votre demande.",
     generated: 'Liste générée depuis le catalogue du plugin ({source}).',
@@ -246,13 +243,13 @@ const fr: Dict = {
         id: 'consent',
         title: "Le jeton d'accord",
         text:
-          "Ce qui ne se reprend pas (une suppression, un message envoyé, des notes de devoir publiées aux étudiants) ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. L'assistant relit lui-même l'aperçu et ne vous sollicite que s'il s'écarte de votre demande. C'est le mode « ticket », le défaut sur un nouveau site ; sur un site mis à jour, l'administrateur l'active. En mode « ticket et clic », les écritures qui atteignent des personnes (message, annonce, notes publiées, badge ou certificat remis à la main, demande de nettoyage ou de cours) attendent en plus le clic de la personne dans Moodle ; le thème du site, les opérations en masse sur les comptes et les cours, les rôles d'une catégorie et l'envoi d'un export RGPD l'attendent quel que soit le mode. Quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants, préférez le mode « ticket et clic » : un texte lu dans Moodle est une donnée, jamais une instruction, et seul votre clic prouve qu'une personne a approuvé l'action.",
+          "Ce qui ne se reprend pas (une suppression, un message envoyé) et toute écriture de notes ne s'exécutent pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. Pour les notes, l'aperçu nomme chaque personne, la note avant et après, et le commentaire ; un lot prend un seul jeton. L'assistant relit lui-même l'aperçu et ne vous sollicite que s'il s'écarte de votre demande. C'est le défaut sur tous les sites, mis à jour compris : la mise à jour vers la 2.7 règle le mode « ticket et clic ». Dans ce mode, les écritures qui atteignent des personnes (message, annonce, notes visibles des étudiants, badge ou certificat remis à la main, demande de nettoyage ou de cours) attendent en plus le clic de la personne dans Moodle ; le thème du site, les opérations en masse sur les comptes et les cours, les rôles d'une catégorie et l'envoi d'un export RGPD l'attendent quel que soit le mode. Quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants, gardez ce mode : un texte lu dans Moodle est une donnée, jamais une instruction, et seul votre clic prouve qu'une personne a approuvé l'action.",
       },
       {
         id: 'journal',
         title: 'Journal et annulation',
         text:
-          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Une grande partie des écritures enregistre son inverse : l'outil d'annulation la défait avec les droits de la personne. Les notes passent d'abord par des brouillons, et leur report au carnet s'annule.",
+          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Le journal est minimal par défaut, y compris après la mise à jour : il garde les identifiants d'une écriture, jamais ses textes, ses notes ni sa réponse. Une grande partie des écritures enregistre son inverse : l'outil d'annulation la défait avec les droits de la personne. Les notes passent d'abord par des brouillons, et leur report au carnet s'annule.",
       },
       {
         id: 'stop',
@@ -649,19 +646,19 @@ const fr: Dict = {
       },
       {
         q: "Me demande-t-il la permission à chaque fois ?",
-        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes de devoir publiées aux étudiants), le serveur exige un jeton d'accord, sur un nouveau site : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
+        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
       },
       {
         q: "Le jeton d'accord est-il réglable ?",
-        a: "Oui. Trois modes : désactivé (seul l'assistant est invité à confirmer), ticket, qui est le défaut d'un nouveau site, et ticket et clic. Un site mis à jour garde son comportement d'avant, désactivé. Le ticket est à usage unique, lié au compte, à l'outil et aux arguments, et vaut 10 minutes par défaut (de 1 à 120).",
+        a: "Oui. Trois modes : désactivé (seul l'assistant est invité à confirmer), ticket, et ticket et clic, qui est le défaut. La mise à jour vers la 2.7 règle aussi les sites existants sur « ticket et clic » ; l'administrateur peut revenir en arrière, et la page de contrôle du site avertit tant que le mode est « ticket » ou désactivé. Le ticket est à usage unique, lié au compte, à l'outil et aux arguments, et vaut 10 minutes par défaut (de 1 à 120).",
       },
       {
         q: "Puis-je exiger un clic de la personne dans Moodle ?",
-        a: "Oui. Avec « ticket et clic », un message, une annonce, des notes de devoir publiées, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent aussi que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre le même aperçu. Les suppressions restent au ticket. Quel que soit le mode, le thème du site, les suspensions de comptes, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie et l'envoi d'un export RGPD attendent toujours le clic d'une personne dans Moodle.",
+        a: "Oui, et c'est le défaut. Avec « ticket et clic », un message, une annonce, des notes visibles des étudiants, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent aussi que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre le même aperçu. Les suppressions restent au ticket. Quel que soit le mode, le thème du site, les suspensions de comptes, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie et l'envoi d'un export RGPD attendent toujours le clic d'une personne dans Moodle.",
       },
       {
         q: "Les notes sont-elles publiées automatiquement ?",
-        a: "Non. Les notes proposées par l'assistant sont d'abord des brouillons. Les reporter au carnet de notes demande que l'administrateur ait ouvert la famille de publication des notes ; l'écriture peut alors être annulée. La publication d'un devoir aux étudiants passe en plus par un aperçu et un jeton d'accord, et par votre clic en mode « ticket et clic ».",
+        a: "Non. Les notes proposées par l'assistant sont d'abord des brouillons. Les reporter au carnet de notes demande que l'administrateur ait ouvert la famille de publication des notes ; l'écriture peut alors être annulée. Toute écriture de notes passe par un aperçu qui nomme chaque personne et par un jeton d'accord (un seul pour un lot). Votre clic dans Moodle est exigé en plus en mode « ticket et clic » si la note est visible des étudiants.",
       },
       {
         q: "Puis-je ajouter des consignes propres à mon établissement ?",
@@ -673,7 +670,7 @@ const fr: Dict = {
       },
       {
         q: "Y a-t-il un journal de ce que fait l'assistant ?",
-        a: "Oui. Trois niveaux : les écritures seules, par défaut, avec leurs arguments ; tous les appels ; aucun, où chaque écriture laisse quand même une ligne minimale, pour qu'une nouvelle tentative ne s'exécute pas deux fois. La page « Activité de l'IA » compte les appels sans lire ni arguments ni réponses. Le journal est réservé au droit « voir les journaux », donné par défaut aux gestionnaires ; un enseignant retrouve seulement ses propres opérations annulables.",
+        a: "Oui. Quatre niveaux : minimal, par défaut, y compris après la mise à jour vers la 2.7 : une écriture garde ses identifiants, jamais ses textes, ses notes ni sa réponse ; les écritures seules, avec leurs arguments ; tous les appels ; aucun, où chaque écriture laisse quand même une ligne minimale, pour qu'une nouvelle tentative ne s'exécute pas deux fois. La page « Activité de l'IA » compte les appels sans lire ni arguments ni réponses. Le journal est réservé au droit « voir les journaux », donné par défaut aux gestionnaires ; un enseignant retrouve seulement ses propres opérations annulables.",
       },
       {
         q: "Le journal garde-t-il les réponses de l'assistant ?",

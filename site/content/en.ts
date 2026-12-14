@@ -38,7 +38,7 @@ const en: Dict = {
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
-      { value: '48', count: 'scenarios', label: 'guided scenarios' },
+      { value: '58', count: 'scenarios', label: 'guided scenarios' },
       { value: '599', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
@@ -52,7 +52,7 @@ const en: Dict = {
       {
         tag: 'A plan if you want one, a check where it matters',
         title: 'Hmm… yes, that looks about right. Go for it.',
-        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site; on an upgraded site, the administrator turns it on. The assistant reviews the preview it returns and only asks you when it differs from your request. Your institution can also require your click in Moodle.',
+        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket, on every site. The assistant reviews the preview it returns and only asks you when it differs from your request. By default, your click in Moodle is also required for what reaches people.',
       },
       {
         tag: 'Your rights, no more',
@@ -100,10 +100,10 @@ const en: Dict = {
         text: 'The assistant picks the right scenario. When everything is specified, it acts step by step, then checks and quotes what Moodle returns. When something is missing (the course, the date, the group…), it asks you one short question. It shows its plan first if you ask for it.',
       },
     ],
-    scenariosTitle: '48 scenarios for recurring tasks',
+    scenariosTitle: '58 scenarios for recurring tasks',
     scenariosText:
       'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which guards to respect and how to prove it is done.',
-    scenariosCta: 'See the 48 scenarios',
+    scenariosCta: 'See the 58 scenarios',
     trustTitle: 'Built for trust',
     trustLead: 'Five locks that add up, closed by default on a new site.',
     trust: [
@@ -135,16 +135,13 @@ const en: Dict = {
     ],
     trustMore: 'And for what cannot be taken back: a consent ticket, a log of every write, undo and an emergency stop.',
     news: {
-      title: 'What is new in 2.6',
+      title: 'What is new in 2.7',
       items: [
-        'Drawings: checked figures (contrast, legibility), in games and badges.',
-        'Badges: a finished badge (medal, shield, rosette, seal, pill, hexagon) drawn in one line.',
-        'SCORM games: a long game is staged as a file and read from it, not retyped in the call.',
-        'Copy of questions from one course to another, with undo.',
-        'Images in questions, on creation and in the XML export.',
-        'Exam review: statistics and reliability flags, also for a quiz with random questions.',
-        'Bulk reset: the choice of backup is explicit, before any consent ticket.',
-        'Site administration: theme, read-only diagnosis, GDPR requests, bulk operations behind their own settings.',
+        'Grades: every write of grades asks for a consent ticket, with a preview per person. A batch takes one ticket. Your click in Moodle is required only when students can see the grade.',
+        'Defaults set at the upgrade: “ticket and click” for the consent ticket, and a minimal log. The administrator can change them.',
+        'A lighter catalogue, and a tool search that understands French.',
+        '58 scenarios, among them editing an existing quiz, fixing a question key with a regrade, a second chance at an assignment, unenrolling a student and closing the grades of a term.',
+        'Experimental options, unchecked by default: a reduced tool profile (`mcp_meta.php`) with `py_run`, a small program that chains calls on the server, and a tool list that follows the rights of the person.',
       ],
     },
     trustCta: 'Read the security page',
@@ -200,7 +197,7 @@ const en: Dict = {
     scenario: 'Scenario',
   },
   scenarios: {
-    title: 'The 48 scenarios',
+    title: 'The 58 scenarios',
     lead:
       'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the guards and the success criterion. The assistant picks the right scenario from your request.',
     generated: 'List generated from the catalog of the plugin ({source}).',
@@ -243,13 +240,13 @@ const en: Dict = {
         id: 'consent',
         title: 'The consent ticket',
         text:
-          'What cannot be taken back (a deletion, a sent message, an assignment’s grades released to students) does not run on the first call: the server answers with a preview and a single-use ticket. The assistant reviews the preview itself and only asks you when it differs from your request. This is the “ticket” mode, the default on a new site; on an upgraded site, the administrator turns it on. In “ticket and click” mode, the writes that reach people (a message, an announcement, released grades, a badge or certificate awarded by hand, a cleanup or course request) also wait for the person’s click in Moodle; the site theme, bulk operations on accounts and courses, the roles of a category and the sending of a GDPR export wait for it whatever the mode. When the assistant reads copies, forum posts or messages written by students, prefer the “ticket and click” mode: text read in Moodle is data, never an instruction, and only your click proves that a person approved the action.',
+          'What cannot be taken back (a deletion, a sent message) and every write of grades do not run on the first call: the server answers with a preview and a single-use ticket. For grades, the preview names each person, the grade before and after, and the feedback; a batch takes one ticket. The assistant reviews the preview itself and only asks you when it differs from your request. This is the default on every site, upgraded ones included: the upgrade to 2.7 sets the “ticket and click” mode. In that mode, the writes that reach people (a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request) also wait for the person’s click in Moodle; the site theme, bulk operations on accounts and courses, the roles of a category and the sending of a GDPR export wait for it whatever the mode. When the assistant reads copies, forum posts or messages written by students, keep this mode: text read in Moodle is data, never an instruction, and only your click proves that a person approved the action.',
       },
       {
         id: 'journal',
         title: 'Log and undo',
         text:
-          'Every write is logged (secrets and tokens masked), 90 days by default. Many writes record their inverse: the undo tool reverts them with the rights of the person. Grades go through drafts first, and writing them to the gradebook can be undone.',
+          'Every write is logged (secrets and tokens masked), 90 days by default. The log is minimal by default, upgraded sites included: it keeps the identifiers of a write, never its texts, grades or reply. Many writes record their inverse: the undo tool reverts them with the rights of the person. Grades go through drafts first, and writing them to the gradebook can be undone.',
       },
       {
         id: 'stop',
@@ -641,19 +638,19 @@ const en: Dict = {
       },
       {
         q: "Does it ask for permission every time?",
-        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, an assignment’s grades released to students), the server requires a consent ticket on a new site: the assistant reviews the preview and only asks you when something differs.",
+        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket: the assistant reviews the preview and only asks you when something differs.",
       },
       {
         q: "Can the consent ticket be configured?",
-        a: "Yes. Three modes: off (only the assistant is asked to confirm), ticket, the default of a new site, and ticket and click. An upgraded site keeps its earlier behaviour, off. A ticket is single-use, bound to the account, the tool and the arguments, and lasts 10 minutes by default (1 to 120).",
+        a: "Yes. Three modes: off (only the assistant is asked to confirm), ticket, and ticket and click, which is the default. The upgrade to 2.7 also sets existing sites to “ticket and click”; the administrator can go back, and the status checks page warns while the mode is “ticket” or off. A ticket is single-use, bound to the account, the tool and the arguments, and lasts 10 minutes by default (1 to 120).",
       },
       {
         q: "Can I require a click from the person in Moodle?",
-        a: "Yes. With “ticket and click”, a message, an announcement, released assignment grades, a badge or certificate awarded by hand, a cleanup or course request also wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the same preview. Deletions stay on the ticket. Whatever the mode, the site theme, account suspensions, hiding and resetting courses in bulk, the roles of a category and the sending of a GDPR export always wait for a person’s click in Moodle.",
+        a: "Yes, and it is the default. With “ticket and click”, a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request also wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the same preview. Deletions stay on the ticket. Whatever the mode, the site theme, account suspensions, hiding and resetting courses in bulk, the roles of a category and the sending of a GDPR export always wait for a person’s click in Moodle.",
       },
       {
         q: "Are grades published automatically?",
-        a: "No. Grades proposed by the assistant start as drafts. Writing them to the gradebook needs the grade publishing family, opened by the administrator; the write can be undone. Releasing an assignment’s grades to students also goes through a preview and a consent ticket, plus your click in “ticket and click” mode.",
+        a: "No. Grades proposed by the assistant start as drafts. Writing them to the gradebook needs the grade publishing family, opened by the administrator; the write can be undone. Every write of grades goes through a preview that names each person and a consent ticket (one for a batch). Your click in Moodle is also required in “ticket and click” mode when students can see the grade.",
       },
       {
         q: "Can I add instructions specific to my institution?",
@@ -665,7 +662,7 @@ const en: Dict = {
       },
       {
         q: "Is there a log of what the assistant does?",
-        a: "Yes. Three levels: writes only, the default, with their arguments; all calls; none, where each write still leaves a minimal row, so that a retry does not run twice. The “AI activity” page counts the calls without reading arguments or replies. The log is reserved for the “view logs” right, given by default to managers; a teacher finds only their own operations that can be undone.",
+        a: "Yes. Four levels: minimal, the default, upgraded sites included: a write keeps its identifiers, never its texts, grades or reply; writes only, with their arguments; all calls; none, where each write still leaves a minimal row, so that a retry does not run twice. The “AI activity” page counts the calls without reading arguments or replies. The log is reserved for the “view logs” right, given by default to managers; a teacher finds only their own operations that can be undone.",
       },
       {
         q: "Does the log keep the replies of the assistant?",
