@@ -1,7 +1,7 @@
 {
-    "source": "local_mcpcourse 2.6.4",
-    "count": 48,
-    "tools": 599,
+    "source": "local_mcpcourse 2.7.0",
+    "count": 58,
+    "tools": 595,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -108,6 +108,22 @@
             "risk": "medium"
         },
         {
+            "slug": "student_unenrol",
+            "family": "moodle-communicate-and-organize",
+            "title": "Take a student out of a course",
+            "summary": "Suspend the enrolment of a student by default, the grades and the work kept, or unenrol them on an explicit request after a preview of what it removes; taken back by the undo.",
+            "goal": "Take a student out of a course: suspend the enrolment by default (the grades and the work stay), or unenrol after a preview of what it removes, on an explicit request; taken back by the undo.",
+            "risk": "high"
+        },
+        {
+            "slug": "survey_create",
+            "family": "moodle-communicate-and-organize",
+            "title": "Create a poll or a survey",
+            "summary": "Create a poll of one question (choice) or a survey of several questions (feedback), anonymous by default, with its dates, then read its results.",
+            "goal": "Ask the class: a poll of one question (choice) or a survey of several questions (feedback), created with its questions, anonymous by default, its dates set, then its results read once the answers are in.",
+            "risk": "low"
+        },
+        {
             "slug": "training_session_open",
             "family": "moodle-communicate-and-organize",
             "title": "Open a training session",
@@ -156,6 +172,22 @@
             "risk": "medium"
         },
         {
+            "slug": "quiz_edit_existing",
+            "family": "moodle-create-assessment",
+            "title": "Change an existing quiz",
+            "summary": "Change the settings and the questions of a quiz that exists (add, remove, move, fix a text) after a preview; a quiz already attempted keeps its questions.",
+            "goal": "Change a quiz that already exists: its settings (dates, time limit, attempts, review options), its questions (add one from the bank or a new one, remove, move) and the text of a question, after a preview agreed with the teacher; a quiz already attempted keeps its questions.",
+            "risk": "medium"
+        },
+        {
+            "slug": "workshop_setup",
+            "family": "moodle-create-assessment",
+            "title": "Set up a workshop",
+            "summary": "Create a peer-assessment workshop with its strategy and grades, write its assessment form, set the dates of its phases, open the submissions and allocate the reviewers.",
+            "goal": "Set up a peer-assessment workshop: create it with its strategy and its grades, write its assessment form, set the dates of its submission and assessment phases, open the submissions, and once the works are in, allocate the reviewers.",
+            "risk": "medium"
+        },
+        {
             "slug": "scorm_build",
             "family": "moodle-create-game",
             "title": "Create a SCORM module or a game",
@@ -177,6 +209,14 @@
             "title": "Take the attendance",
             "summary": "Add a session to an attendance activity, take the attendance and read the report.",
             "goal": "Add a session to an attendance activity (mod_attendance), take the attendance of the students and read the attendance report.",
+            "risk": "medium"
+        },
+        {
+            "slug": "badge_manual_award",
+            "family": "moodle-follow-class",
+            "title": "Award a badge by hand",
+            "summary": "Award an existing badge of a course by hand to the students the teacher names, after checking who holds it already, then list its holders; revoke an award only on request.",
+            "goal": "Award by hand an existing badge of a course to the students the teacher names, as the page \"Award badge\" of Moodle, then check who holds it; revoke an award only on request.",
             "risk": "medium"
         },
         {
@@ -260,11 +300,43 @@
             "risk": "medium"
         },
         {
+            "slug": "second_chance_grant",
+            "family": "moodle-grade-student-work",
+            "title": "Second chance",
+            "summary": "Give one or a few students a second chance: another attempt at an assignment, more time, the submission unlocked, or one more attempt at a quiz, applied after a preview and taken back by the undo.",
+            "goal": "Give one or a few students a second chance: another attempt at an assignment (reopened as the grading table of Moodle does), more time, the submission unlocked, or one more attempt at a quiz by an override, shown first and applied after the agreement of the teacher.",
+            "risk": "medium"
+        },
+        {
+            "slug": "term_grades_closure",
+            "family": "moodle-grade-student-work",
+            "title": "Close the grades of a term",
+            "summary": "Find what is not graded yet in a course, settle it with the teacher, lock the grade items of the term, then export the grade sheet.",
+            "goal": "Close the grades of a term in a course: find what is not graded yet, settle it with the teacher, lock the grade items so that nothing changes them any more, then export the grade sheet.",
+            "risk": "medium"
+        },
+        {
             "slug": "workshop_peer_assessment",
             "family": "moodle-grade-student-work",
             "title": "Peer-assessment workshop",
             "summary": "Follow a peer-assessment workshop: who owes work or assessments, reminders, then the grades.",
             "goal": "Follow a peer-assessment workshop: who handed in a work and who still owes assessments, read the assessments, remind the late reviewers, then compute the grading grades once the assessments are in.",
+            "risk": "medium"
+        },
+        {
+            "slug": "account_lifecycle",
+            "family": "moodle-maintain-course",
+            "title": "Life of an account",
+            "summary": "Follow one account from the arrival to the departure: create it, enrol it in its courses or cohorts, update its profile, suspend it at the departure, reactivate it on a return, and delete it only on an explicit request.",
+            "goal": "Follow one account from the arrival to the departure: create it, enrol it in its courses or cohorts, update its profile, suspend it at the departure, reactivate it on a return, and delete it only on an explicit request, each step after the agreement of the administrator.",
+            "risk": "high"
+        },
+        {
+            "slug": "account_support",
+            "family": "moodle-maintain-course",
+            "title": "Support of an account",
+            "summary": "Help a person who cannot log in or whose account is at risk: find the account and why it is refused, unlock it, require a new password at the next login or end its open sessions, without any password in the conversation.",
+            "goal": "Help a person who cannot log in or whose account is at risk: find the account, say why it is refused (locked out, suspended, not enrolled), then unlock it, require a new password at the next login or end its open sessions, each after the agreement of the administrator.",
             "risk": "medium"
         },
         {
@@ -378,6 +450,14 @@
             "summary": "Read and shape the category tree: create, rename, move or merge categories, place courses, open or hide a category, add a module of another course.",
             "goal": "Shape the training offer: read the category tree, create, rename, move or merge categories, place courses in them, open or hide a category, and add a module of another course to a course.",
             "risk": "medium"
+        },
+        {
+            "slug": "quiz_key_fix_regrade",
+            "family": "moodle-review-exam",
+            "title": "Fix a key and regrade a quiz",
+            "summary": "Fix the answer key of a question of a quiz already taken, keeping its answers, then regrade the attempts after showing the grades before and after, and check the gradebook.",
+            "goal": "Fix the answer key of a question of a quiz already taken (a right answer counted wrong, a mark) and regrade the attempts as the Regrade of the results report of Moodle does, after showing the teacher the question and the grades before and after.",
+            "risk": "high"
         },
         {
             "slug": "quiz_results_analysis",

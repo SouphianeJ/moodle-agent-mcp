@@ -25,6 +25,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - a new course already holds empty sections (course_get numsections, 4 by default; course_sections_list): course_starter_bundle_create adds its sections AFTER them and leaves them empty, so fill the empty ones with section_update {name, summary} and activity_create {section: N}, and use the bundle only when the course has no empty section left
 - scope = one section: no bundle, activity_create {courseid, section: N, module} for each element in the section that exists (section_create first when it does not)
 - the final quiz is not an item of the bundle (it would be an empty shell): create it after the bundle with quiz_create_with_questions {courseid, section: the last one, quiz, questions}
+- layout of the pages not specified by the teacher: offer in one sentence of the final answer to lay them out (headings, coloured boxes, tables)
 
 Steps:
 

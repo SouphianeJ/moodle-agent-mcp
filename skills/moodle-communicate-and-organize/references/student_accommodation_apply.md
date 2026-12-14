@@ -17,7 +17,8 @@ Inputs to collect (a required input blocks until the teacher gives it):
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - one student: course_participants_search {courseid, query} gives the userid; several people or a group: group_differentiation
-- the assessments: activity_list {courseid} gives the quizzes, assignments, lessons and the dates of each activity; activity_get {cmid} gives the timelimit, timeopen and timeclose of a quiz and the lesson_settings (timelimit, deadline) of a lesson; assign_get {cmid} the duedate of an assignment
+- the assessments: activity_list {courseid} gives in one call the quizzes, assignments and lessons with their dates: the due date of an assignment and the deadline of a lesson are read there, without a call per activity
+- no tool reads the time limits of every quiz at once: activity_get {cmid} for each quiz and each lesson only (timelimit of a quiz, lesson_settings.timelimit of a lesson), never for an assignment
 - extra time in percent, 33 by default (a third): a quiz or a lesson with a time limit gets timelimit = round(timelimit x (1 + percent/100)) seconds, by quiz_user_override_create {cmid, userid, timelimit} or lesson_user_override_create {cmid, userid, timelimit}
 - an assignment with a due date gets assign_extension_set {cmid, userid, extensionduedate}: the due date plus the days the teacher gives; a lesson with a deadline likewise (deadline)
 - skip and say why: a quiz without a time limit (nothing to increase; a later close only on request), an assignment without a due date, an activity that no override tool covers (workshop, forum, H5P), and an activity where the student already has an override (show it; quiz_user_override_update only on request)
@@ -25,7 +26,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 Steps:
 
-1. Read first (pre): `course_participants_search`, `activity_list`, `activity_get`, `assign_get`, `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`, `course_deadlines_list`
+1. Read first (pre): `course_participants_search`, `activity_list`, `activity_get?quiz_or_lesson`, `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`, `course_deadlines_list`
 2. Write (run): `quiz_user_override_create?quiz_with_time_limit`, `assign_extension_set?assign_with_due_date`, `lesson_user_override_create?lesson_with_limit_or_deadline`
 3. When needed (opt): `quiz_user_override_update?existing_override`, `undo?take_back`
 4. Prove the result (check): `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`

@@ -1,6 +1,6 @@
 ---
 name: moodle-follow-class
-description: "Follow a Moodle class with the local_mcpcourse MCP server: activity, missing work, results, attendance, reports, certificates. Use when a teacher asks who is behind or how a class did."
+description: "Follow a Moodle class with the local_mcpcourse MCP server: activity, missing work, results, attendance, reports, certificates, badges. Use when a teacher asks who is behind or how a class did."
 license: GPL-3.0-or-later
 ---
 
@@ -35,6 +35,7 @@ The rule of every plan, as the server states it:
 - [Run a custom report](references/custom_report_review.md) (`custom_report_review`, risk low): Find a custom report of the report builder that the caller may view, read its columns and filters, and run it.
 - [Compose a custom report](references/custom_report_compose.md) (`custom_report_compose`, risk medium): Compose a custom report of the report builder for a need of the site (e.g. the accounts not logged in for 15 days): pick its source, create it, set its columns, its conditions and its filters, run it.
 - [Certificates of the end of a training](references/training_certificates.md) (`training_certificates`, risk medium): Give the learners of a course a certificate of the end of the training: create a certificate activity from a template (mod_customcert), open it only once its last activity is completed, then list who received it and verify a code; or, with tool_certificate, issue the certificate of a template to named users.
+- [Award a badge by hand](references/badge_manual_award.md) (`badge_manual_award`, risk medium): Award by hand an existing badge of a course to the students the teacher names, as the page "Award badge" of Moodle, then check who holds it; revoke an award only on request.
 - [Check the facts in the logs](references/log_fact_check.md) (`log_fact_check`, risk low): Establish from the log what a person did in a course and when (entered the course or an activity, tried an action), before or after a date, and state the facts without concluding in the place of the teacher. Example: a student says they logged in and could not hand in before the deadline.
 
 ## Finish: verify with session_check

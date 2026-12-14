@@ -10,7 +10,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
 - `groups` (string[], optional) -> `name`: group names to create or reuse
-- `members` (user refs, optional) -> `userid`, `groupid`
+- `members` (user refs, optional) -> `query`, `userid`, `userids`, `groupid`: names of the members of each group, course_participants_search
 - `overrides` (object, optional) -> `timeopen`, `timeclose`, `timelimit`, `extensionduedate`: per-group quiz overrides or assignment extensions
 - `activity` (int, optional) -> `cmid`: the quiz or the assignment of the override or of the extension: its cmid, from activity_list
 - `extra_time` (int, optional) -> `timelimit`: the new time limit of the quiz for the group, in SECONDS (45 minutes = 2700), not a yes or no: activity_get {cmid} gives the limit of the quiz now
@@ -19,21 +19,26 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 - minimal membership changes
 - explicit group names
+- the members: the teacher gives names; course_participants_search {courseid, query} gives the userid of each, and a name that matches nobody or several people is shown, never guessed
+- several empty groups at once: group_auto_create {courseid, count, namepattern} (# for numbers, @ for letters), else group_create {courseid, name} one by one
 - a new grouping is made by grouping_create {courseid, name}; grouping_group_add then needs its groupingid
 - several members of one group: group_members_add_bulk {courseid, groupid, userids}, one call
+- an activity that works by groups: activity_groupmode_update {cmid, groupmode} (1 separate, 2 visible); an activity for one group only: activity_availability_update {cmid, groupid} (or groupingid)
+- extra time for the group: activity_get {cmid} gives the time limit of the quiz now; quiz_group_override_create {cmid, groupid, timelimit} in seconds, assign_group_extension_set {cmid, groupid, extensionduedate}
 
 Steps:
 
-1. Read first (pre): `course_get`, `group_list`, `grouping_list`, `activity_list?quiz_or_assign`
+1. Read first (pre): `course_get`, `group_list`, `grouping_list`, `course_participants_search?members_by_name`, `activity_list?quiz_or_assign`, `activity_get?quiz_time_limit`
 2. Write (run): `group_create`, `group_member_add`, `grouping_create?new_grouping`, `grouping_group_add`
-3. When needed (opt): `group_members_add_bulk?several_members`, `quiz_group_override_create?quiz`, `assign_group_extension_set?assign`
-4. Prove the result (check): `group_members_list`, `quiz_group_override_list?quiz`, `assign_group_extension_list?assign`
+3. When needed (opt): `group_auto_create?several_groups`, `group_members_add_bulk?several_members`, `activity_groupmode_update?activity_by_group`, `activity_availability_update?restrict_to_group`, `quiz_group_override_create?quiz`, `assign_group_extension_set?assign`
+4. Prove the result (check): `group_members_list`, `activity_get?groups_or_restriction`, `quiz_group_override_list?quiz`, `assign_group_extension_list?assign`
 5. Close with `session_check`.
 
 Guards, before any write:
 
 - personal data: confirm membership changes with the teacher
-- journal every write (request_id); undo reverts: group_member_add, group_members_add_bulk, grouping_group_add, quiz_group_override_create (an override that the group already had is given back as it was), assign_group_extension_set; no undo for: group_create, grouping_create
+- a restriction by group hides the activity from the other students: confirm the group and the activity with the teacher
+- journal every write (request_id); undo reverts: group_member_add, group_members_add_bulk, grouping_group_add, quiz_group_override_create (an override that the group already had is given back as it was), assign_group_extension_set, activity_groupmode_update, activity_availability_update; no undo for: group_create, grouping_create, group_auto_create
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
@@ -42,11 +47,13 @@ group_create {"courseid":42,"name":"Group A","description":"Tutorial subgroup","
 group_member_add {"courseid":42,"groupid":5,"userid":7}
 grouping_create {"courseid":42,"name":"Tutorial groups","description":"Grouping for tutorial groups"}
 grouping_group_add {"courseid":42,"groupingid":7,"groupid":15}
+group_auto_create {"courseid":42,"count":1}
 group_members_add_bulk {"courseid":42,"groupid":5,"userids":[7]}
+activity_groupmode_update {"cmid":1234,"groupmode":1}
 quiz_group_override_create {"cmid":88,"timelimit":4800,"groupid":5}
 assign_group_extension_set {"cmid":1234,"groupid":5,"extensionduedate":1767222000}
 ```
 
-Done when: group_members_list matches the agreed membership and the requested quiz overrides or assignment extensions are listed.
+Done when: group_members_list matches the agreed membership, activity_get shows the group mode or the restriction set, and quiz_group_override_list or assign_group_extension_list the overrides or extensions requested; the final answer quotes them.
 
 Finish with `session_check {}` and report what it lists.

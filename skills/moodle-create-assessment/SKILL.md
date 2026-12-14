@@ -1,6 +1,6 @@
 ---
 name: moodle-create-assessment
-description: "Create Moodle assessments with the local_mcpcourse MCP server: secure exams, practice quizzes, assignments, gradebook. Use when a teacher asks to set up a quiz, an exam or homework."
+description: "Create or change Moodle assessments with the local_mcpcourse MCP server: exams, practice quizzes, assignments, workshops, gradebook. Use when a teacher asks to set up or edit a quiz or homework."
 license: GPL-3.0-or-later
 ---
 
@@ -30,6 +30,8 @@ The rule of every plan, as the server states it:
 - [Practice quiz](references/formative_quiz_practice.md) (`formative_quiz_practice`, risk medium): Create a low-stakes practice quiz with immediate explanatory feedback, or an interactive H5P exercise.
 - [Assignment setup](references/assignment_setup.md) (`assignment_setup`, risk medium): Create and configure an assignment: instructions, submission settings and dates.
 - [Gradebook setup](references/gradebook_setup.md) (`gradebook_setup`, risk medium): Structure the course gradebook: categories, weights, manual items and visibility.
+- [Change an existing quiz](references/quiz_edit_existing.md) (`quiz_edit_existing`, risk medium): Change a quiz that already exists: its settings (dates, time limit, attempts, review options), its questions (add one from the bank or a new one, remove, move) and the text of a question, after a preview agreed with the teacher; a quiz already attempted keeps its questions.
+- [Set up a workshop](references/workshop_setup.md) (`workshop_setup`, risk medium): Set up a peer-assessment workshop: create it with its strategy and its grades, write its assessment form, set the dates of its submission and assessment phases, open the submissions, and once the works are in, allocate the reviewers.
 
 ## Finish: verify with session_check
 

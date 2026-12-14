@@ -29,7 +29,7 @@ Steps:
 
 Guards, before any write:
 
-- restoring overwrites current course state: confirm explicitly (confirm:true) before undo or restore
+- restoring overwrites current course state: ask the person first; undo and course_snapshot_restore then take confirm:true, course_restore_mbz takes no confirm (its consent_ticket carries the go-ahead)
 - journal every write (request_id); no undo for: course_snapshot_create, course_snapshot_restore, course_restore_mbz, course_snapshot_delete, course_backup_mbz_delete
 - list the snapshots and backups before taking one: reuse a recent one of the course, and delete at the end those no longer needed
 

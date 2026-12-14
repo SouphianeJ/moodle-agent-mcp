@@ -1,6 +1,6 @@
 ---
 name: moodle-communicate-and-organize
-description: "Organize a Moodle class with the local_mcpcourse MCP server: announcements, forum, groups, extra time, enrolments, live sessions. Use when a teacher asks to inform, answer, accommodate or enrol."
+description: "Organize a Moodle class with the local_mcpcourse MCP server: announcements, forum, polls, groups, extra time, enrolments, live sessions. Use when a teacher asks to inform, ask, accommodate or enrol."
 license: GPL-3.0-or-later
 ---
 
@@ -33,6 +33,8 @@ The rule of every plan, as the server states it:
 - [Open a training session](references/training_session_open.md) (`training_session_open`, risk high): Open a training session from start to end: a course from a template with its dates, the accounts of the trainees (created in a batch after a preview, or existing), their enrolment by a cohort or one by one, a group of the session, and a welcome announcement; each step is one write with its own guard.
 - [Answer and moderate the forum](references/forum_questions_moderation.md) (`forum_questions_moderation`, risk medium): Find the questions of the students that have no answer in the forums of a course, draft the answers and post them after the agreement of the teacher, then moderate: lock, pin, edit, or delete a message only on an explicit request.
 - [Accommodation of a student](references/student_accommodation_apply.md) (`student_accommodation_apply`, risk medium): Apply the accommodation of ONE student (extra time, a third by default; for a whole group, see group_differentiation) to all their assessments of a course: more time on the quizzes and lessons with a time limit, an extension on the assignments and lessons with a deadline, shown first as a preview, applied after the agreement, and taken back by the undo.
+- [Take a student out of a course](references/student_unenrol.md) (`student_unenrol`, risk high): Take a student out of a course: suspend the enrolment by default (the grades and the work stay), or unenrol after a preview of what it removes, on an explicit request; taken back by the undo.
+- [Create a poll or a survey](references/survey_create.md) (`survey_create`, risk low): Ask the class: a poll of one question (choice) or a survey of several questions (feedback), created with its questions, anonymous by default, its dates set, then its results read once the answers are in.
 
 ## Finish: verify with session_check
 

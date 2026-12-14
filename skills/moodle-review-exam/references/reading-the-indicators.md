@@ -74,6 +74,12 @@ the threshold (as the call applied it), n a count. The list is closed:
   figure until graded. Say it before any figure of the quiz.
 - `slot_mixes_questions`: on a random slot, more than one question was drawn in it. Its facility and discrimination are
   those of the slot over different questions: do not comment them; read the rows of its drawn questions instead.
+- `versions_mixed`: a neutral mark, not a signal (it is not counted in the ranking). The question of a fixed slot was edited
+  after the first attempts, so its attempts were made on several versions. The row keeps the figures of the slot over every
+  version; `versions` gives each version with its `questionid` and its attempts, and `choices` lists the answers of each
+  version apart, each with its own `responses_total`. The counts of one version are not the responses of the slot: add them
+  up over the versions before speaking of empty responses, and compare the shares of a version with its own total only.
+  Say that the question changed during the exam when a figure depends on it.
 
 The share flags concern the choice questions: single-answer and multiple-answer multiple choice, true/false. `choices` lists
 their answers (text cut at 120 characters, the answers nobody chose with 0) for the questions flagged by shares or
