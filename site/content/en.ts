@@ -231,6 +231,20 @@ const en: Dict = {
           'Closed at installation, administrators included. The administrator opens it by role or person by person, at the read or the read-and-write level. A removal takes effect at the next request.',
       },
       {
+        id: 'conventions',
+        title: "Your institution's rules",
+        text:
+          "Even with personal accounts, the institution sets the frame. The access gate, the tool families and the Moodle rights say what the assistant may do; the conventions say how to do it. The administrator writes them in a field of the plugin (2,000 characters at most) and the assistant receives them at every connection. Better than a template pasted into the field: name a model course by its number (“every new course follows the structure of course no. 1950”), which the assistant will read. From version 2.7.1, every tool that shapes a course or its teaching requires proof that the assistant read these conventions, and reads them again when they change. Without that proof nothing is written, and the refusal hands the conventions back to apply.",
+        points: [
+          'Creating, changing, copying or restoring courses, sections and activities.',
+          'Teaching settings: quizzes, assignments, dates, completion, access restrictions.',
+          'Badges, certificates and competencies, awarding included; theme and visual identity; structure of the gradebook.',
+          'Messages, announcements and grading feedback that students read.',
+          "An example, well followed in our tests: “Messages to students use the formal form of address, start with ‘Hello,’ and are signed ‘The teaching team’. No group message names a student or gives their e-mail address.”",
+          'A strong instruction, not a guarantee: the plugin proves the assistant read it, not that it follows it. Check, especially with lighter models.',
+        ],
+      },
+      {
         id: 'families',
         title: 'Tool families',
         text:
@@ -654,7 +668,7 @@ const en: Dict = {
       },
       {
         q: "Can I add instructions specific to my institution?",
-        a: "Yes. A plain-text field, empty at the start, of 2,000 characters at most, is added to the instructions the server gives the assistant: naming of courses and activities, tone of messages, house rules. It never widens its rights. A checkbox, checked on a new site, requires proof that the assistant read these instructions before it changes course content; if they change, it must read them again.",
+        a: "Yes. A plain-text field, empty at the start, of 2,000 characters at most, is added to the instructions the server gives the assistant: naming of courses and activities, tone of messages, house rules. It never widens its rights. A checkbox, checked on a new site, requires proof that the assistant read these instructions before it creates or changes a course, its teaching settings, its badges or its messages; if they change, it must read them again. See “Your institution's rules” on the security page.",
       },
       {
         q: "What if the assistant makes a mistake? (It happens.)",

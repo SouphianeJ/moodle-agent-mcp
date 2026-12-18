@@ -234,6 +234,20 @@ const fr: Dict = {
           "Fermée à l'installation, administrateurs compris. L'administrateur l'ouvre par rôle ou personne par personne, au niveau lecture ou lecture et écriture. Le retrait prend effet dès la requête suivante.",
       },
       {
+        id: 'conventions',
+        title: 'Vos règles d\'établissement',
+        text:
+          "Même avec des comptes personnels, l'établissement fixe le cadre. La porte d'accès, les familles d'outils et les droits Moodle disent ce que l'assistant peut faire ; les conventions disent comment le faire. L'administrateur les écrit dans un champ du plugin (2 000 caractères au plus) et l'assistant les reçoit à chaque connexion. Mieux qu'un gabarit collé dans le champ : nommer un cours modèle par son numéro (« tout nouveau cours suit la structure du cours n° 1950 »), que l'assistant ira lire. À partir de la version 2.7.1, tout outil qui façonne un cours ou sa pédagogie exige la preuve que l'assistant a lu ces conventions, et les relit quand elles changent. Sans cette preuve, rien n'est écrit, et le refus lui rend les conventions à appliquer.",
+        points: [
+          'Création, modification, copie ou restauration de cours, de sections et d\'activités.',
+          'Réglages pédagogiques : tests, devoirs, dates, achèvement, restrictions d\'accès.',
+          'Badges, certificats et compétences, attribution comprise ; thème et charte graphique ; structure du carnet de notes.',
+          'Messages, annonces et commentaires de correction lus par les étudiants.',
+          "Exemple, bien suivi lors de nos essais : « Les messages aux étudiants les vouvoient, commencent par « Bonjour, » et sont signés « L'équipe pédagogique ». Aucun message collectif ne cite le nom ou l'adresse e-mail d'un étudiant. »",
+          "C'est une consigne forte, pas une garantie : le plugin prouve que l'assistant l'a lue, pas qu'il la respecte. Vérifiez, surtout avec des modèles légers.",
+        ],
+      },
+      {
         id: 'families',
         title: "Les familles d'outils",
         text:
@@ -662,7 +676,7 @@ const fr: Dict = {
       },
       {
         q: "Puis-je ajouter des consignes propres à mon établissement ?",
-        a: "Oui. Un champ de texte brut, vide au départ, de 2 000 caractères au plus, s'ajoute aux instructions que le serveur donne à l'assistant : noms des cours et des activités, ton des messages, règles de la maison. Il n'élargit jamais ses droits. Une case, cochée sur un nouveau site, exige la preuve que l'assistant a lu ces consignes avant de modifier un contenu de cours ; si elles changent, il doit les relire.",
+        a: "Oui. Un champ de texte brut, vide au départ, de 2 000 caractères au plus, s'ajoute aux instructions que le serveur donne à l'assistant : noms des cours et des activités, ton des messages, règles de la maison. Il n'élargit jamais ses droits. Une case, cochée sur un nouveau site, exige la preuve que l'assistant a lu ces consignes avant de créer ou de modifier un cours, ses réglages pédagogiques, ses badges ou ses messages ; si elles changent, il doit les relire. Voir « Vos règles d'établissement » sur la page sécurité.",
       },
       {
         q: "Et si l'assistant se trompe ? (Ça arrive.)",
