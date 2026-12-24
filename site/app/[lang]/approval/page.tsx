@@ -1,0 +1,74 @@
+import Link from 'next/link';
+import { Info } from '@/components/Icons';
+import { Rich } from '@/components/Rich';
+import { approval } from '@/content/approval';
+import { getDict } from '@/lib/dict';
+import { asLocale, href } from '@/lib/i18n';
+import { pageMeta } from '@/lib/meta';
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const lang = asLocale((await params).lang);
+  const t = approval[lang];
+  return pageMeta(lang, 'approval', t.title, t.lead);
+}
+
+export default async function ApprovalPage({ params }: Props) {
+  const lang = asLocale((await params).lang);
+  const t = approval[lang];
+  const nav = getDict(lang).nav;
+  return (
+    <>
+      <section className="page-head">
+        <div className="container">
+          <h1>{t.title}</h1>
+          <p className="lead">{t.lead}</p>
+        </div>
+      </section>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="grid grid-2">
+            {t.blocks.map((b) => (
+              <article className="card" key={b.id} id={b.id}>
+                <h2 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-sans)', fontWeight: 650 }}>{b.title}</h2>
+                {b.lead && (
+                  <p className="card-muted">
+                    <Rich text={b.lead} />
+                  </p>
+                )}
+                <ul className="card-muted" style={{ paddingLeft: '1.2em', margin: 0 }}>
+                  {b.points.map((p) => (
+                    <li key={p}>
+                      <Rich text={p} />
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section alt" aria-labelledby="pages">
+        <div className="container">
+          <h2 id="pages">{t.figuresTitle}</h2>
+          <div className="grid grid-2">
+            {t.figures.map((f) => (
+              <figure className="card" key={f.src} style={{ margin: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={f.src} alt={f.alt} width={f.width} height={f.height} style={{ width: '100%', height: 'auto' }} loading="lazy" />
+                <figcaption style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: 12 }}>{f.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="notice" role="note" style={{ marginTop: 28 }}>
+            <Info />
+            <span>
+              {t.note} <Link href={href(lang, 'security')}>{nav.security}</Link>
+            </span>
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

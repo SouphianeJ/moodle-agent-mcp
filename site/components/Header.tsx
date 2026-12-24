@@ -12,6 +12,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
     { href: href(lang, 'demos'), label: t.demos },
     { href: href(lang, 'scenarios'), label: t.scenarios },
     { href: href(lang, 'security'), label: t.security },
+    { href: href(lang, 'approval'), label: t.approval },
     { href: href(lang, 'install'), label: t.install },
     { href: href(lang, 'skills'), label: t.skills },
     { href: href(lang, 'model-tests'), label: t.tests },

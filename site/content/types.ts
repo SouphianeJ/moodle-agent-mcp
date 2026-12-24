@@ -38,9 +38,11 @@ export type Dict = {
     demos: string;
     scenarios: string;
     security: string;
+    approval: string;
     install: string;
     skills: string;
     tests: string;
+    study: string;
     faq: string;
     plugins: string;
     legal: string;
