@@ -31,7 +31,7 @@ const en: Dict = {
   },
   home: {
     eyebrow: 'MagicMood · the MCP server for Moodle',
-    brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), formerly Moodle Agent MCP.',
+    brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), shown in Moodle as “Moodle Agent MCP”.',
     title: 'Moodle Agent, at your service.',
     titleAccent: 'at your service',
     aside: 'Everything specified: it acts, then checks. Something missing: it asks you.',
@@ -117,7 +117,7 @@ const en: Dict = {
       {
         tag: 'Access gate',
         title: 'Closed until further notice. Mine.',
-        text: 'Access gate closed by default, by role or by person, read or read and write.',
+        text: 'Access gate closed by default. It opens by role, by person or by cohort, for reading or for reading and writing.',
       },
       {
         tag: 'Tool families',
@@ -137,13 +137,14 @@ const en: Dict = {
     ],
     trustMore: 'And for what cannot be taken back: a consent ticket, a log of every write, undo and an emergency stop.',
     news: {
-      title: 'What is new in 2.7',
+      title: "What is new in 2.9",
       items: [
-        'Grades: every write of grades asks for a consent ticket, with a preview per person. A batch takes one ticket. Your click in Moodle is required only when students can see the grade.',
-        'Defaults set at the upgrade: “ticket and click” for the consent ticket, and a minimal log. The administrator can change them.',
-        'A lighter catalogue, and a tool search that understands French.',
-        '58 scenarios, among them editing an existing quiz, fixing a question key with a regrade, a second chance at an assignment, unenrolling a student and closing the grades of a term.',
-        'Experimental options, unchecked by default: a reduced tool profile (`mcp_meta.php`) with `py_run`, a small program that chains calls on the server, and a tool list that follows the rights of the person.',
+        "Pseudonymisation of students, off by default: the assistant receives labels instead of names, and you read the real names in Moodle.",
+        "An approval page in your language, with names and texts in plain words. A permanent deletion now waits for your click.",
+        "“AI activity”: in each course, the teacher sees how many calls the assistant made, in figures only.",
+        "A daily quota of calls per account, with a cap for each role; off by default.",
+        "`py_run`, an experimental option of the reduced tool profile (`mcp_meta.php`), which is closed by default: a small program chains calls on the server. Its sensitive writes wait for a single approval, and the approval page shows each of them.",
+        "64 scenarios, six of them added since 2.7: class council, course accessibility, re-engaging inactive students, a quiz written from the course, remediation after a quiz, evidence of competencies.",
       ],
     },
     trustCta: 'Read the security page',
@@ -157,7 +158,7 @@ const en: Dict = {
     lead:
       'Six short videos: a request to the assistant, the calls it makes to the MCP server of Moodle, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
-      'Courses, people and data are fictitious, on a site made for the occasion. Nothing is filmed on a real site and nothing in the figures is typed by hand: model, plugin version and tokens come from the session. No voice: captions (English and French) explain each step. The Moodle interface is in French.',
+      'Courses, people and data are fictitious, on a site made for the occasion. Nothing is filmed on a real site and nothing in the figures is typed by hand: model, plugin version and tokens come from the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. These sessions date from 9 and 10 December 2026, before 2.7: they do not show the approval page or pseudonymisation.',
     homeTitle: 'Watch a real session',
     homeLead:
       'One request, in French, to an empty course: the assistant reads the course and your rights, then builds with the teacher’s rights and never more.',
@@ -181,7 +182,7 @@ const en: Dict = {
       'correction-brouillon':
         'Fifty submissions to grade. The assistant reads the brief and the rubric, then the submissions ten at a time, and writes drafts: a level per criterion, a remark, a comment. Nothing is published to the students.',
       'bilan-examen':
-        'Forty students sat the quiz. The assistant reads the results without writing anything and picks out three questions to look at: a trap, a question changed along the way, one that separates the levels poorly.',
+        'Forty students sat the quiz. The assistant reads the results without writing anything and picks out three questions to look at: a trap, a question changed along the way, one that separates the levels poorly. At the teacher’s request, it then sorts five questions by difficulty.',
       'maquette-rentree':
         'A programme director prepares the new year. The assistant creates the categories and semesters, copies the model course, enrols the cohort of thirty and splits it into three groups.',
     },
@@ -224,13 +225,13 @@ const en: Dict = {
         id: 'editable',
         title: 'The course open to the AI',
         text:
-          'A course accepts AI writes only once a person opened it: the teacher, with a switch on the “AI assistant” page of the course, or the administrator, course by course or a whole category. Closed by default; the AI can neither open nor close an existing course, only the courses it creates itself are open to it. On Moodle 5.1 and later, the course setting “Enable AI tools” wins: set to No, the assistant reads and writes nothing in that course, for anybody. Up to version 2.5.4, a course was opened by the `_EDITABLE` marker in its short name.',
+          'A course accepts AI writes only once a person opened it: the teacher, with a switch on the “AI assistant” page of the course, or the administrator, course by course or a whole category. Closed by default; the AI can neither open nor close an existing course, only the courses it creates itself are open to it. On Moodle 5.1 and later, the course setting “Enable AI tools” wins: set to No, the assistant reads and writes nothing in that course, for anybody.',
       },
       {
         id: 'gate',
         title: 'The access gate',
         text:
-          'Closed at installation, administrators included. The administrator opens it by role or person by person, at the read or the read-and-write level. A removal takes effect at the next request.',
+          'Closed at installation, administrators included. The administrator opens it by role, by person or by cohort, at the read or the read-and-write level. A removal takes effect at the next request.',
       },
       {
         id: 'conventions',
@@ -250,7 +251,7 @@ const en: Dict = {
         id: 'families',
         title: 'Tool families',
         text:
-          'Tools are grouped in families (course content, grading, enrolments, site accounts…). Only the course content family is on by default; every other family is opened explicitly. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools (inactive accounts, account selection, bulk suspension, login report) can be used to monitor staff by name: run a data protection impact assessment before that use.',
+          "Tools are grouped in families (course content, grading, enrolments, site accounts…). Only the course content family is on by default; every other family is opened explicitly. This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools (inactive accounts, account selection, bulk suspension, login report) can be used to monitor staff by name: run a data protection impact assessment before that use.",
       },
       {
         id: 'consent',
@@ -268,7 +269,7 @@ const en: Dict = {
         id: 'stop',
         title: 'Emergency stop',
         text:
-          'One checkbox cuts the connector for everyone without touching other settings. More finely: remove a person from the gate, revoke their connections, close a family, limit requests per minute.',
+          'One checkbox cuts the connector for everyone without touching other settings. Finer settings exist too: make the whole site read-only with one checkbox, remove a person from the gate, revoke their connections, close a family, limit requests per minute or calls per day.',
       },
       {
         id: 'gdpr',
@@ -277,8 +278,21 @@ const en: Dict = {
           "The plugin declares its tables and external locations to Moodle's privacy API: Moodle's tool exports and deletes the data of a person. Moodle data stays with your host; what the assistant reads is processed by its provider, under the plan your institution subscribed to.",
         points: [
           'Your institution remains the controller; the AI provider is in principle its processor (DPA).',
-          'Minimisation settings: closed families, read level, replies not kept, adjustable retention.',
-          'Up to you, with your DPO: records of processing, information of the people, impact assessment if the AI helps to assess.',
+          'Minimisation settings: closed families, read level, replies not kept, adjustable retention, pseudonymisation of students (off by default).',
+          'Up to you, with your data protection officer (DPO): records of processing, informing the people concerned, impact assessment if the AI helps to assess.',
+          'Two templates to adapt, in French, come with the plugin: an outline of the impact assessment and an information notice. Opening access to pupils under 15 (in France) requires an impact assessment that covers this case.',
+        ],
+      },
+      {
+        id: 'pseudonymisation',
+        title: 'Pseudonymisation of students (optional)',
+        text:
+          "Off by default. At the “Optimal” level, the assistant receives a random label and number instead of each student's name, e-mail address and username; the course staff stay named. At the “Total” level, staff are pseudonymised too.",
+        points: [
+          'You find the real names on your “Pseudonyms” page. Moodle itself writes them into messages and documents.',
+          'Enrolling or grouping two people or more then waits for your click, on a page that gives the names.',
+          'At the “Optimal” level, you can show names to the assistant for two hours at most, with a click in Moodle.',
+          "Limit: free text written by people and the files they hand in are not masked. This is not anonymisation: the assistant's provider still receives personal data.",
         ],
       },
       {
@@ -306,7 +320,7 @@ const en: Dict = {
     adminSteps: [
       {
         title: 'Requirements',
-        text: 'Moodle 4.1 to 5.3, PHP 8.1 or later, site served over https. Moodle 4.1 no longer gets security fixes since 8 December 2025: prefer 4.5 LTS or 5.x. Take a backup, as before any plugin installation.',
+        text: 'Moodle 4.1 to 5.3, PHP 8.1 or later, site served over https. Moodle 4.1 has received no security fixes since 8 December 2025, nor has 5.0 since 5 October 2026. We recommend 4.5 LTS or 5.3 LTS. Take a backup, as before any plugin installation.',
       },
       {
         title: 'Upload the zip',
@@ -315,7 +329,7 @@ const en: Dict = {
       },
       {
         title: 'Check',
-        text: 'The plugin installs closed: gateway mode without secrets, empty access gate, only the course content family on, every course closed to the AI.',
+        text: 'The plugin installs closed: gateway mode without secrets, empty access gate, only the course content family on, every course closed to the AI. Its settings are in *Site administration > Plugins > Local plugins > Moodle Agent MCP*.',
       },
     ],
     download: 'Get the plugin: coming soon on Moodle Marketplace; until then, on request, with its SHA-256 checksum:',
@@ -346,7 +360,7 @@ const en: Dict = {
     gateText: 'Closed at installation, administrators included. You open it at two levels: read, or read and write.',
     gatePoints: [
       'By role: tick "Teacher" at the read level to start.',
-      'By person or by cohort (since 2.5.3): add them one by one, each with a level.',
+      'By person or by cohort: add them one by one, each with a level.',
       'Moodle permissions always apply on top; a removal counts from the next request.',
     ],
     gateFigure: {
@@ -362,7 +376,7 @@ const en: Dict = {
     },
     familiesTitle: 'Tool families',
     familiesText:
-      'Only `course_activity_work` (course content) is on by default. Then open, one by one, only the families you need: grading, enrolments, communication…',
+      "Only `course_activity_work` (course content) is on by default. Then open, one by one, only the families you need: grading, enrolments, communication… This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions.",
     connectTitle: 'Connect the assistants',
     connectText:
       'The address to give is always `https://<your Moodle>/local/mcpcourse/mcp.php`. In OAuth mode the assistant discovers the rest and opens a Moodle page where the person signs in and clicks **Allow**. Which plans allow a custom MCP connector depends on the provider and the subscription.',
@@ -573,6 +587,7 @@ const en: Dict = {
           '`mod_checklist`',
           '`mod_scheduler`',
           '`mod_questionnaire`',
+          '`mod_reengagement`',
           '`qtype_multichoiceset`',
           '`qtype_gapfill`',
           '`qtype_formulas`',
@@ -611,7 +626,7 @@ const en: Dict = {
       },
       {
         q: "Can I limit the assistant to read-only?",
-        a: "Yes. There are two levels, read, or read and write, by role, by person or by cohort. There is no write-only level. At the read level, the tools that change data are hidden, and a direct call is refused (403). The widest level that applies wins.",
+        a: "Yes. There are two levels, read, or read and write, by role, by person or by cohort. There is no write-only level. At the read level, the tools that change data are hidden, and a direct call is refused (403). The widest level that applies wins. One checkbox also makes the whole site read-only, for a pilot phase for example.",
       },
       {
         q: "Can I choose which tool families are open?",
@@ -675,11 +690,11 @@ const en: Dict = {
       },
       {
         q: "What if the assistant makes a mistake? (It happens.)",
-        a: "Ask it to undo: the undo tool reverts many writes, with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. What cannot be taken back (a sent message, a permanent deletion) first goes through a preview and a consent ticket.",
+        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 331), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. What cannot be taken back (a sent message, a permanent deletion) first goes through a preview and a consent ticket.",
       },
       {
         q: "Is there a log of what the assistant does?",
-        a: "Yes. Four levels: minimal, the default, upgraded sites included: a write keeps its identifiers, never its texts, grades or reply; writes only, with their arguments; all calls; none, where each write still leaves a minimal row, so that a retry does not run twice. The “AI activity” page counts the calls without reading arguments or replies. The log is reserved for the “view logs” right, given by default to managers; a teacher finds only their own operations that can be undone.",
+        a: "Yes. Four levels: minimal, the default, upgraded sites included: a write keeps its identifiers, never its texts, grades or reply; writes only, with their arguments; all calls; none, where each write still leaves a minimal row, so that a retry does not run twice. The “AI activity” page counts the calls, for the whole site for the administrator and course by course for teachers: figures only, and the course page names nobody. The log itself is reserved for the “view logs” right, given by default to managers; teachers can find their own operations that can be undone.",
       },
       {
         q: "Does the log keep the replies of the assistant?",
@@ -687,7 +702,7 @@ const en: Dict = {
       },
       {
         q: "Can I choose how long the log is kept?",
-        a: "Yes. The default is 90 days; 0 keeps it without limit. It also covers the undo journal and the published drafts: after that, a write is no longer recognised and can no longer be undone. Snapshots (30 days), staged files (14 days) and course backups (30 days) have their own duration. The administrator can also clear the log in one click, after a confirmation.",
+        a: "Yes. The default is 90 days; 0 keeps it without limit. It also covers the undo journal and the published drafts: after that, a write is no longer recognised and can no longer be undone. Snapshots (30 days), staged files (14 days), course backups (30 days) and drafts never published (180 days) have their own duration. The administrator can also clear the log in one click, after a confirmation.",
       },
       {
         q: "Can I cut the assistant off at once?",
@@ -695,7 +710,7 @@ const en: Dict = {
       },
       {
         q: "Is there a request limit?",
-        a: "Yes. 120 requests per minute and per account by default; the ones beyond are refused (HTTP 429). 0 removes the limit, and the status checks page flags it. It is a brake for a runaway client, not a quota.",
+        a: "Yes. 120 requests per minute and per account by default; the ones beyond are refused (HTTP 429). 0 removes the limit, and the status checks page flags it. This limit slows down a runaway client. To cap usage, the administrator can turn on a daily quota per account, with a cap for each role; it is off by default.",
       },
       {
         q: "Can I mark that the text comes from the AI?",
@@ -710,16 +725,20 @@ const en: Dict = {
         a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: you need to state this in the AI policy of the site and in your record of processing activities. The Site administration family reads GDPR requests and can approve the export that a person asked for themselves, only after the data protection officer clicked in Moodle; it never approves a deletion. The CSV file of accounts that the assistant prepares stays in the private files of the person who asked and is deleted after 7 days by default (setting `users_export_retention_days`). This is not legal advice; ask your data protection officer.",
       },
       {
+        q: "Does the assistant see the names of the students?",
+        a: "Yes, by default: it sees what your account sees. The administrator can turn on pseudonymisation: the assistant then receives labels instead of names, and you read the real names on the “Pseudonyms” page in Moodle. Free text written by students and the files they hand in are not masked. See “Pseudonymisation of students” on the Security page.",
+      },
+      {
         q: "Which Moodle versions are supported?",
         a: "Moodle 4.1 to 5.3, tested on MariaDB, PostgreSQL and MySQL 8.4 (the latter on Moodle 5.3). SQL Server and Oracle are not tested. 4.1 is the minimum version; Moodle no longer maintains it. Two settings depend on the version: the AI policy (from 4.5) and “Enable AI tools” (from 5.1).",
       },
       {
         q: "Does it work with third-party plugins?",
-        a: "Yes, for some: mod_attendance, mod_customcert, tool_certificate, mod_checklist, mod_scheduler, mod_questionnaire, and the question types qtype_multichoiceset, qtype_gapfill and qtype_formulas. Their tools appear only when the plugin is installed, enabled and recent enough; otherwise they are hidden. The certificates family is closed by default. A plugin can also declare its own tools: a family closed by default holds them, with the list to review on the page of the tools of other plugins. Do you publish a plugin? See the Plugin developers page.",
+        a: "Yes, for some: mod_attendance, mod_customcert, tool_certificate, mod_checklist, mod_scheduler, mod_questionnaire, mod_reengagement, and the question types qtype_multichoiceset, qtype_gapfill and qtype_formulas. Their tools appear only when the plugin is installed, enabled and recent enough; otherwise they are hidden. The certificates family is closed by default. A plugin can also declare its own tools: a family closed by default holds them, with the list to review on the page of the tools of other plugins. Do you publish a plugin? See the Plugin developers page.",
       },
       {
         q: "Can the plugin be uninstalled cleanly?",
-        a: "Yes. Moodle drops the tables and files of the plugin. The plugin first reports what stays, and deletes nothing: the safety backups moved to a person's private backups, and the links to staged files written into other texts, which will break. The content created in your courses stays: it is Moodle content.",
+        a: "Yes. Moodle drops the tables and files of the plugin. The plugin first reports what stays, and deletes nothing: the safety backups moved to a person's private backups, and the links to staged files written into other texts, which will break. It also names the registration of the site at the discovery relay, the competition games that will lose their ranking and the preferences that Moodle keeps. The content created in your courses stays: it is Moodle content.",
       },
       {
         q: "What are skills, and are they required?",

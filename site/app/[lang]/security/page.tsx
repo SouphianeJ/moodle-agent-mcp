@@ -40,7 +40,7 @@ function Locks({ lang }: { lang: 'fr' | 'en' }) {
 }
 
 const icons: Record<string, string> = {
-  rights: 'rights', editable: 'build', gate: 'plan', families: 'assess', consent: 'grade', journal: 'undo', stop: 'time', gdpr: 'follow', 'ai-notice': 'talk', hosting: 'admin',
+  rights: 'rights', editable: 'build', gate: 'plan', families: 'assess', consent: 'grade', journal: 'undo', stop: 'time', gdpr: 'follow', pseudonymisation: 'rights', 'ai-notice': 'talk', hosting: 'admin',
 };
 
 export default async function SecurityPage({ params }: Props) {

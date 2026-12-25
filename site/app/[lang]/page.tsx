@@ -253,7 +253,9 @@ export default async function Home({ params }: Props) {
             {t.news.items.map((item) => (
               <li key={item}>
                 <Check />
-                <span>{item}</span>
+                <span>
+                  <Rich text={item} />
+                </span>
               </li>
             ))}
           </ul>

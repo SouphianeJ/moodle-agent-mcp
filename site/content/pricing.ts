@@ -1,14 +1,16 @@
 import type { Locale } from '@/lib/i18n';
 import type { Table } from './types';
 
-/** Public API prices, in US dollars per million tokens, as published on 10 December 2026. */
-export const PRICES_DATE = '2026-12-10';
+/** Public API prices, in US dollars per million tokens, as published on 25 December 2026. */
+export const PRICES_DATE = '2026-12-25';
 export const PRICES_URL = 'https://platform.claude.com/docs/en/about-claude/pricing';
 
 type Price = { model: string; input: number; write5m: number; write1h: number; read: number; output: number };
 
 export const prices: Price[] = [
   { model: 'Claude Haiku 4.5', input: 1, write5m: 1.25, write1h: 2, read: 0.1, output: 5 },
+  { model: 'Claude Haiku 5.5 (≤ 100K)', input: 0.1, write5m: 0.125, write1h: 0.2, read: 0.01, output: 0.5 },
+  { model: 'Claude Haiku 5.5 (> 100K)', input: 0.5, write5m: 0.625, write1h: 1, read: 0.05, output: 2.5 },
   { model: 'Claude Sonnet 5.5', input: 2, write5m: 2.5, write1h: 4, read: 0.1, output: 10 },
   { model: 'Claude Opus 5.5', input: 4, write5m: 5, write1h: 8, read: 0.2, output: 20 },
 ];
@@ -58,7 +60,7 @@ export function getPricing(lang: Locale): Pricing {
     return fr ? `${s}${nbsp}$` : `$${s}`;
   };
   const c = cost(sonnet, demoSession);
-  const row = (p: Price) => [p.model, ...[p.input, p.write5m, p.write1h, p.read, p.output].map((v) => usd(v))];
+  const row = (p: Price) => [p.model, ...[p.input, p.write5m, p.write1h, p.read, p.output].map((v) => usd(v, Number.isInteger(v * 100) ? 2 : 3))];
   if (fr) {
     return {
       title: 'Ce que représentent ces jetons en dollars',
@@ -69,7 +71,8 @@ export function getPricing(lang: Locale): Pricing {
         rows: prices.map(row),
       },
       notes: [
-        'Prix publics de l’API au 10 décembre 2026, en dollars, hors taxes, susceptibles de changer : seule la page officielle des tarifs de l’API Claude fait foi.',
+        'Prix publics de l’API au 25 décembre 2026, en dollars, hors taxes, susceptibles de changer : seule la page officielle des tarifs de l’API Claude fait foi.',
+        'Le prix de Haiku 5.5 dépend de la longueur de la requête : jusqu’à 100 000 tokens, ou au-delà.',
       ],
       exampleTitle: 'Un exemple : la démonstration « Un cours en une demande »',
       example: [
@@ -89,7 +92,8 @@ export function getPricing(lang: Locale): Pricing {
       rows: prices.map(row),
     },
     notes: [
-      'Public API prices as of 10 December 2026, in US dollars, before tax, and subject to change: only the official pricing page of the Claude API is authoritative.',
+      'Public API prices as of 25 December 2026, in US dollars, before tax, and subject to change: only the official pricing page of the Claude API is authoritative.',
+      'The price of Haiku 5.5 depends on the length of the prompt: up to 100,000 tokens, or more.',
     ],
     exampleTitle: 'An example: the “A course in one request” demo',
     example: [
