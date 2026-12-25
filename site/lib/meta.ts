@@ -3,11 +3,22 @@ import { getDict } from './dict';
 import { href, type Locale, type PageKey } from './i18n';
 import { site } from './site';
 
+/**
+ * A description for the search engines: the markup of the content files removed, and only the first sentences that fit in
+ * 160 characters, when a sentence ends there.
+ */
+function plain(text: string): string {
+  const s = text.replace(/`([^`]+)`/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1');
+  if (s.length <= 160) return s;
+  const end = s.slice(0, 160).search(/[.!?](?!.*[.!?]\s)\s/);
+  return end >= 60 ? s.slice(0, end + 1) : s;
+}
+
 /** Title, description, canonical address and language alternates of a page. */
 export function pageMeta(lang: Locale, page: PageKey, title?: string, description?: string): Metadata {
   const t = getDict(lang);
   const fullTitle = title ? `${title} · MagicMood` : t.meta.title;
-  const desc = description ?? t.meta.description;
+  const desc = plain(description ?? t.meta.description);
   return {
     title: fullTitle,
     description: desc,

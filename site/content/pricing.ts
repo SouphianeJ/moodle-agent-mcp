@@ -10,8 +10,8 @@ type Price = { model: string; input: number; write5m: number; write1h: number; r
 
 export const prices: Price[] = [
   { model: 'Claude Haiku 4.5', input: 1, write5m: 1.25, write1h: 2, read: 0.1, output: 5 },
-  { model: 'Claude Haiku 5.5 (≤ 100K)', input: 0.1, write5m: 0.125, write1h: 0.2, read: 0.01, output: 0.5 },
-  { model: 'Claude Haiku 5.5 (> 100K)', input: 0.5, write5m: 0.625, write1h: 1, read: 0.05, output: 2.5 },
+  { model: 'Claude Haiku 5.5 (≤\u00a0100K)', input: 0.1, write5m: 0.125, write1h: 0.2, read: 0.01, output: 0.5 },
+  { model: 'Claude Haiku 5.5 (>\u00a0100K)', input: 0.5, write5m: 0.625, write1h: 1, read: 0.05, output: 2.5 },
   { model: 'Claude Sonnet 5.5', input: 2, write5m: 2.5, write1h: 4, read: 0.1, output: 10 },
   { model: 'Claude Opus 5.5', input: 4, write5m: 5, write1h: 8, read: 0.2, output: 20 },
 ];

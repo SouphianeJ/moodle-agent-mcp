@@ -18,7 +18,7 @@ This repository publishes what surrounds the free Moodle plugin `local_mcpcourse
 | ChatGPT (Business, Enterprise, Healthcare, Edu) | Sidebar > Plugins > Skills tab > Create > Upload from your computer, with the zip ([help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)) |
 | Codex | Copy a skill folder into `.agents/skills/` or `~/.agents/skills/` ([docs](https://learn.chatgpt.com/docs/build-skills)) |
 | Gemini CLI | `gemini skills install https://github.com/SouphianeJ/moodle-agent-mcp.git --path skills/<name>`, or copy into `.gemini/skills/` or `~/.gemini/skills/` ([docs](https://geminicli.com/docs/cli/skills/)) |
-| Cursor | Copy into `.cursor/skills/` ([docs](https://cursor.com/docs/skills)) |
+| Cursor | Copy into `.cursor/skills/` ([docs](https://docs.grok.com/build/agents-window/help/customization/skills)) |
 | Mistral Vibe Work | Context > Skills > New Skill, paste the `SKILL.md` ([docs](https://docs.mistral.ai/getting-started/quickstarts/vibe-work/create-first-skill)) |
 
 The skills guide the assistant; the connector itself is the plugin, installed in Moodle by its administrator. See the

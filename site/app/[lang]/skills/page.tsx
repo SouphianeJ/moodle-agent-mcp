@@ -95,7 +95,7 @@ export default async function SkillsPage({ params }: Props) {
               </p>
               <p className="card-muted">{t.licence}</p>
             </div>
-            <pre className="terminal">
+            <pre className="terminal" tabIndex={0} role="region" aria-label="Claude Code">
               <code>{`# Claude Code\n/plugin marketplace add SouphianeJ/moodle-agent-mcp\n/plugin install moodle-agent-mcp@moodle-agent-mcp`}</code>
             </pre>
           </div>

@@ -1,4 +1,5 @@
 import type { Table } from '@/content/types';
+import { Rich } from './Rich';
 
 /** A table of results. On a narrow screen each row becomes a small card, every cell labelled by its column. */
 export function Results({ table, label }: { table: Table; label: string }) {
@@ -20,11 +21,13 @@ export function Results({ table, label }: { table: Table; label: string }) {
               {row.map((cell, i) =>
                 i === 0 ? (
                   <th key={i} scope="row">
-                    {cell}
+                    <Rich text={cell} />
                   </th>
                 ) : (
                   <td key={i} data-label={table.head[i]}>
-                    {cell}
+                    <span>
+                      <Rich text={cell} />
+                    </span>
                   </td>
                 ),
               )}

@@ -63,6 +63,7 @@ export default async function InstallPage({ params }: Props) {
     ['mode', t.modesTitle],
     ['apikeys', t.apikeysTitle],
     ['gate', t.gateTitle],
+    ['families', t.familiesTitle],
     ['connect', t.connectTitle],
     ['central', t.centralTitle],
     ['marketplace', t.marketTitle],
@@ -161,7 +162,7 @@ export default async function InstallPage({ params }: Props) {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <div className="card" style={{ marginTop: 18 }}>
+              <div className="card" id="families" style={{ marginTop: 18 }}>
                 <h3>{t.familiesTitle}</h3>
                 <p className="card-muted" style={{ margin: 0 }}>
                   <Rich text={t.familiesText} />

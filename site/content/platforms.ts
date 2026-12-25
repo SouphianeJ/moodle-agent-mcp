@@ -15,7 +15,8 @@ const sources = {
   chatgpt: { label: 'OpenAI Help Center: Skills in ChatGPT', url: 'https://help.openai.com/en/articles/20001066-skills-in-chatgpt' },
   codex: { label: 'OpenAI: build skills (Codex)', url: 'https://learn.chatgpt.com/docs/build-skills' },
   gemini: { label: 'Gemini CLI: Agent Skills', url: 'https://geminicli.com/docs/cli/skills/' },
-  cursor: { label: 'Cursor: Agent Skills', url: 'https://cursor.com/docs/skills' },
+  // The documentation of Cursor moved to this address (cursor.com/docs and cursor.com/help redirect there, 25 December 2026).
+  cursor: { label: 'Grok Build: Skills', url: 'https://docs.grok.com/build/agents-window/help/customization/skills' },
   mistral: { label: 'Mistral: create your first Skill', url: 'https://docs.mistral.ai/getting-started/quickstarts/vibe-work/create-first-skill' },
 };
 
@@ -74,7 +75,7 @@ export const platforms: Record<Locale, SkillPlatform[]> = {
     {
       name: 'Cursor',
       status: 'Dossier de skills',
-      steps: ['Copier le dossier dans `.cursor/skills/` du projet. Cursor lit aussi `.claude/skills/` et `.codex/skills/`.', 'L’invoquer avec `/` dans le chat de l’agent.'],
+      steps: ['Copier le dossier dans `.cursor/skills/` du projet. Cursor lit aussi `.claude/skills/` et `.codex/skills/`.', 'L’invoquer avec `/` dans le chat de l’agent.', 'La documentation de Cursor est désormais publiée sous le nom de Grok Build.'],
       sources: [sources.cursor],
     },
     {
@@ -147,7 +148,7 @@ export const platforms: Record<Locale, SkillPlatform[]> = {
     {
       name: 'Cursor',
       status: 'Skills folder',
-      steps: ['Copy the folder into `.cursor/skills/` of the project. Cursor also reads `.claude/skills/` and `.codex/skills/`.', 'Invoke it with `/` in the agent chat.'],
+      steps: ['Copy the folder into `.cursor/skills/` of the project. Cursor also reads `.claude/skills/` and `.codex/skills/`.', 'Invoke it with `/` in the agent chat.', 'The Cursor documentation is now published under the name Grok Build.'],
       sources: [sources.cursor],
     },
     {

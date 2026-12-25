@@ -14,6 +14,8 @@ export type Approval = {
   blocks: ApprovalBlock[];
   figures: { src: string; alt: string; caption: string; width: number; height: number }[];
   figuresTitle: string;
+  /** The link under a capture to its full size. */
+  enlarge: string;
   note: string;
 };
 
@@ -75,6 +77,7 @@ const fr: Approval = {
     },
   ],
   figuresTitle: 'La page, vue de Moodle',
+  enlarge: 'Agrandir la capture',
   figures: [
     {
       src: '/approval/message-fr.png',
@@ -152,6 +155,7 @@ const en: Approval = {
     },
   ],
   figuresTitle: 'The page, as seen in Moodle',
+  enlarge: 'Enlarge the screenshot',
   figures: [
     {
       src: '/approval/message-en.png',

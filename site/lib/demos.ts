@@ -1,5 +1,6 @@
 import manifest from '@/public/demos/demos.json';
 import type { Locale } from './i18n';
+import { typography } from './typography';
 
 /** An entry of public/demos/demos.json, written by scripts/sync-demos.mjs from the demo tooling. */
 export type Demo = {
@@ -13,7 +14,7 @@ export type Demo = {
 };
 
 /** The demos of the site, in the order of the manifest. */
-export const demos: Demo[] = manifest.demos as Demo[];
+export const demos: Demo[] = (manifest.demos as Demo[]).map((d) => ({ ...d, title: { ...d.title, fr: typography(d.title.fr) } }));
 
 export function demoById(id: string): Demo {
   const demo = demos.find((d) => d.id === id);

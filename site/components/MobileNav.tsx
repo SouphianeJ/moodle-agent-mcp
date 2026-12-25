@@ -1,13 +1,24 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { MenuIcon } from './Icons';
 import { NavLinks, type NavItem } from './NavLinks';
 
-/** The menu of small screens: a disclosure that closes once a link is followed or Escape is pressed. */
+/** The menu of small screens: a disclosure that closes once a link is followed, Escape is pressed, or one touches or tabs out of it. */
 export function MobileNav({ label, items }: { label: string; items: NavItem[] }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => ref.current?.removeAttribute('open');
+  useEffect(() => {
+    const outside = (e: Event) => {
+      if (ref.current?.open && !ref.current.contains(e.target as Node)) close();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, []);
   return (
     <details
       className="mobile-nav"
