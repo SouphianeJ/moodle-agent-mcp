@@ -117,7 +117,9 @@ export default async function ModelTests({ params }: Props) {
             <h2 id="others">{t.othersTitle}</h2>
             <p className="notice" role="note">
               <Info />
-              <span>{t.othersText}</span>
+              <span>
+                {t.othersText} <Link href={href(lang, 'study')}>{t.othersCta}</Link>
+              </span>
             </p>
           </div>
         </div>

@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n';
  * Every statement is read in the plugin (classes/local/consent/, consent.php, lang/en/local_mcpcourse.php, docs/DECISIONS.md).
  * The captures in public/approval/ come from a test lab: fictitious accounts and course.
  */
-export type ApprovalBlock = { id: string; title: string; lead?: string; points: string[] };
+export type ApprovalBlock = { id: string; title: string; lead?: string; points: string[]; after?: string };
 
 export type Approval = {
   title: string;
@@ -19,18 +19,21 @@ export type Approval = {
 const fr: Approval = {
   title: "L'approbation : vous validez dans Moodle",
   lead:
-    "Pour une écriture qui touche des personnes ou qui ne se reprend pas, l'assistant ne peut pas agir seul. Il prépare le changement, Moodle vous le montre en clair, et il n'est fait que si vous l'approuvez, connecté à Moodle.",
+    "Par défaut, un message, une annonce, une note visible ou une suppression sans retour attend votre accord dans Moodle. L'assistant prépare le changement, Moodle vous le montre en clair, et il n'est fait que si vous l'approuvez.",
   blocks: [
     {
       id: 'quand',
       title: 'Quand elle se déclenche',
-      lead: "Dans le mode par défaut, « ticket et clic » (réglé sur une installation neuve et à la mise à jour vers la 2.7), trois familles d'écritures attendent votre clic.",
+      lead: "Dans le mode par défaut, « jeton et clic », les écritures suivantes attendent votre clic.",
       points: [
         "**Ce qui atteint des personnes pour de bon** : un message personnel, une annonce de cours, des notes que les étudiants voient aussitôt, un badge ou un certificat remis à la main, une demande de nettoyage envoyée aux enseignants, l'acceptation ou le refus d'une demande de cours, des documents remis aux personnes.",
-        "**Les suppressions sans retour** : celles que ni l'annulation du plugin, ni la corbeille de Moodle, ni une sauvegarde prise avant ne ramènent (un compte, une tentative, un message de forum, des notes). Une suppression que l'un des trois reprend n'attend que le jeton.",
-        "**Quel que soit le mode** : le thème du site, la suspension de comptes en masse, les rôles d'une catégorie, la visibilité de plusieurs cours à la fois, la réinitialisation de plusieurs cours, l'approbation d'une demande RGPD d'export de données, l'affichage des identités des étudiants pseudonymisés à l'assistant.",
-        "**Les lots** : quand l'assistant enchaîne des appels dans un programme (`py_run`), les écritures qui demandent l'accord ne sont pas faites pendant le programme. Elles sont notées, puis présentées dans un seul aperçu, avec un seul jeton pour tout le lot. Trop d'écritures en attente pour être relues d'un coup arrête le programme.",
+        "**Les suppressions sans retour** : celles que ni l'annulation du plugin, ni la corbeille de Moodle, ni une sauvegarde prise avant ne ramènent (un compte, une tentative, un message de forum, des notes). Une suppression que l'un des trois reprend n'attend que le jeton d'accord.",
+        "**L'administration du site** : débloquer un compte, exiger un nouveau mot de passe, fermer des sessions, modifier des comptes en masse, vider les caches.",
+        "**Quand les étudiants sont pseudonymisés** : inscrire ou grouper deux personnes ou plus, car seule cette page montre leurs vrais noms.",
+        "**Dans tous les modes, même sans jeton** : le thème du site, la suspension de comptes en masse, les rôles d'une catégorie, la visibilité de plusieurs cours à la fois, la réinitialisation de plusieurs cours, l'approbation d'une demande RGPD d'export de données, l'affichage des identités des étudiants pseudonymisés à l'assistant.",
       ],
+      after:
+        "**Les lots.** Quand l'assistant enchaîne des appels dans un programme (`py_run`), les écritures qui demandent l'accord ne sont pas faites pendant le programme. Elles sont notées, puis présentées dans un seul aperçu, avec un seul jeton pour tout le lot. Trop d'écritures en attente pour être relues d'un coup arrête le programme.",
     },
     {
       id: 'pourquoi',
@@ -38,7 +41,7 @@ const fr: Approval = {
       points: [
         "Un message envoyé, une note publiée ou un compte supprimé ne se reprennent pas, et l'assistant lit parfois des textes qu'il ne maîtrise pas : une copie, un message de forum.",
         "Le jeton d'accord seul est la relecture de l'assistant par lui-même : il le renvoie sans vous. Il aide à repérer une erreur, il n'arrête pas une consigne cachée dans un texte lu. Seul votre clic prouve qu'une personne a vu et voulu l'action.",
-        "L'administrateur peut régler le mode : « ticket » seul (l'assistant renvoie lui-même le jeton) ou « sans accord ». Le contrôle de configuration de Moodle le signale. Les écritures de la liste « quel que soit le mode » gardent le clic même dans ce cas.",
+        "L'administrateur peut régler le mode : « ticket » seul (l'assistant renvoie lui-même le jeton) ou « sans accord ». Le contrôle de configuration de Moodle le signale. Les écritures de la liste « dans tous les modes » gardent le clic même dans ce cas.",
       ],
     },
     {
@@ -60,7 +63,7 @@ const fr: Approval = {
       id: 'apres',
       title: 'Ce qui se passe ensuite',
       points: [
-        "**Votre clic ne fait rien d'autre qu'approuver.** La page n'exécute pas le changement : elle affiche « Approuvé. Dites à l'assistant : il peut maintenant faire le changement, une fois. » L'assistant renvoie alors sa demande avec le jeton.",
+        "**Votre clic ne fait rien d'autre qu'approuver.** La page n'exécute pas le changement : elle affiche « Approuvé. Dites-le à l'assistant IA : il peut maintenant faire le changement, une fois. » L'assistant renvoie alors sa demande avec le jeton.",
         "**Un jeton à usage unique.** Il est lié à l'outil, à votre compte et à l'empreinte des arguments : si l'assistant change un argument, un autre outil ou un autre compte, le jeton ne vaut plus. Une fois utilisé, il est épuisé.",
         "**Il expire.** Dix minutes par défaut, réglable par l'administrateur jusqu'à deux heures. Passé ce délai, la page répond que la demande n'est plus ouverte et l'assistant doit recommencer.",
         "**Annuler avant le clic.** Il n'y a pas de bouton « refuser » : fermez la page, ou laissez le délai passer, et rien n'est fait.",
@@ -87,24 +90,27 @@ const fr: Approval = {
       height: 1147,
     },
   ],
-  note: "Les écritures qui ne figurent pas dans ces listes (créer un devoir, ajouter une section) ne demandent pas de clic : elles passent par les droits de Moodle de la personne, le journal et l'annulation décrits dans la page Sécurité.",
+  note: "Les écritures qui ne figurent pas dans ces listes (créer un devoir, inscrire un étudiant, accorder un délai) ne demandent pas de clic : elles passent par les droits de Moodle de la personne, le journal et l'annulation décrits dans la page Sécurité.",
 };
 
 const en: Approval = {
   title: 'Approval: you confirm in Moodle',
   lead:
-    "For a write that reaches people or cannot be taken back, the assistant cannot act alone. It prepares the change, Moodle shows it to you in plain words, and it is made only if you approve it, signed in to Moodle.",
+    "By default, a message, an announcement, a visible grade or a permanent deletion waits for your approval in Moodle. The assistant prepares the change, Moodle shows it to you in plain words, and it is made only if you approve it.",
   blocks: [
     {
       id: 'quand',
       title: 'When it applies',
-      lead: 'In the default mode, "ticket and click" (set on a new install and at the upgrade to 2.7), three kinds of writes wait for your click.',
+      lead: "In the default mode, “ticket and click”, the following writes wait for your click.",
       points: [
         '**What reaches people for good**: a personal message, a course announcement, grades that students see at once, a badge or a certificate issued by hand, a cleanup request sent to teachers, the approval or rejection of a course request, documents delivered to people.',
-        '**Deletions with no way back**: those that neither the plugin undo, nor the Moodle recycle bin, nor a backup taken first brings back (an account, an attempt, a forum post, grades). A deletion that one of the three takes back needs the ticket alone.',
-        '**Whatever the mode**: the site theme, suspending accounts in bulk, the roles of a category, the visibility of several courses at once, the reset of several courses, the approval of a privacy request for a data export, and showing the identities of pseudonymised students to the assistant.',
-        '**Batches**: when the assistant chains calls in a program (`py_run`), the writes that need approval are not made during the program. They are recorded, then shown in one preview, with one ticket for the whole batch. Too many writes waiting to be read in one go stops the program.',
+        '**Deletions with no way back**: those that neither the plugin undo, nor the Moodle recycle bin, nor a backup taken first brings back (an account, an attempt, a forum post, grades). A deletion that one of the three can reverse needs the ticket alone.',
+        '**Site administration**: unlocking an account, forcing a new password, ending sessions, updating accounts in bulk, purging the caches.',
+        '**When students are pseudonymised**: enrolling or grouping two people or more, since only this page shows their real names.',
+        '**In every mode, even without a ticket**: the site theme, suspending accounts in bulk, the roles of a category, the visibility of several courses at once, the reset of several courses, the approval of a privacy request for a data export, and showing the identities of pseudonymised students to the assistant.',
       ],
+      after:
+        '**Batches.** When the assistant chains calls in a program (`py_run`), the writes that need approval are not made during the program. They are recorded, then shown in one preview, with one ticket for the whole batch. Too many writes waiting to be read in one go stops the program.',
     },
     {
       id: 'pourquoi',
@@ -112,7 +118,7 @@ const en: Approval = {
       points: [
         'A message sent, a grade published or an account deleted cannot be taken back, and the assistant sometimes reads texts it does not control: a submission, a forum post.',
         'The consent ticket alone is the assistant reading back its own preview: it sends the ticket again without you. It helps catch a mistake; it does not stop an instruction hidden in a text it read. Only your click proves that a person saw and wanted the action.',
-        'The administrator can set the mode: "ticket" alone (the assistant sends the ticket back itself) or "no consent". The configuration check of Moodle flags it. The writes of the "whatever the mode" list keep the click even then.',
+        'The administrator can set the mode: "ticket" alone (the assistant sends the ticket back itself) or "no consent". The configuration check of Moodle flags it. The writes of the "in every mode" list keep the click even then.',
       ],
     },
     {
@@ -161,7 +167,7 @@ const en: Approval = {
       height: 1147,
     },
   ],
-  note: 'The writes that are not in these lists (creating an assignment, adding a section) need no click: they go through the Moodle permissions of the person, the log and the undo described in the Security page.',
+  note: 'The writes that are not in these lists (creating an assignment, enrolling a student, granting an extension) need no click: they go through the Moodle permissions of the person, the log and the undo described in the Security page.',
 };
 
 export const approval: Record<Locale, Approval> = { fr, en };

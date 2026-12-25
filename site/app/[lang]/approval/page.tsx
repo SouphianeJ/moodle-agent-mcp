@@ -44,6 +44,11 @@ export default async function ApprovalPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+                {b.after && (
+                  <p className="card-muted" style={{ marginTop: 14 }}>
+                    <Rich text={b.after} />
+                  </p>
+                )}
               </article>
             ))}
           </div>

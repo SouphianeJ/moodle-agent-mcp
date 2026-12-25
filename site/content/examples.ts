@@ -51,7 +51,7 @@ export const examples: Record<Locale, Example[]> = {
       result: [
         '« 6 élèves n’ont pas rendu. Relance envoyée aux 6 après votre accord. Prolongation jusqu’au 21 accordée à 2 élèves, visible dans la liste des prolongations du devoir. »',
       ],
-      guard: 'Un message envoyé ne se reprend pas : liste et texte validés par vous, puis jeton d’accord du serveur.',
+      guard: 'Un message envoyé ne se reprend pas : vous relisez la liste et le texte dans Moodle, puis vous approuvez d’un clic.',
     },
     {
       id: 'session',
@@ -61,7 +61,7 @@ export const examples: Record<Locale, Example[]> = {
       plan: [
         'Crée le cours depuis le modèle, sans les participants du modèle, avec les dates de la session.',
         'Prévisualise la création des comptes manquants et vous montre les lignes refusées avant de créer.',
-        'Inscrit les stagiaires par une cohorte, crée le groupe de la session, puis publie l’annonce de bienvenue en dernier, après accord sur son texte.',
+        'Inscrit les stagiaires par une cohorte, crée le groupe de la session, puis publie l’annonce de bienvenue en dernier, après votre approbation dans Moodle.',
       ],
       result: [
         '« La session est ouverte : cours créé avec ses dates, 9 comptes créés et 3 retrouvés, 12 stagiaires inscrits comme étudiants, groupe “Mars” créé. L’annonce de bienvenue est publiée dans le forum des annonces. »',
@@ -81,7 +81,7 @@ export const examples: Record<Locale, Example[]> = {
       result: [
         '« Lot confirmé : 14 anciennes sauvegardes supprimées, 3,2 Go récupérables. L’espace revient sur le disque quand Moodle vide sa corbeille interne (toutes les 6 heures). Restent deux cours lourds dont la décision revient à leurs enseignants. »',
       ],
-      guard: 'Toute suppression est définitive : aperçu d’abord, puis suppression avec le jeton de cet aperçu.',
+      guard: 'Toute suppression est définitive : aperçu d’abord, puis votre approbation dans Moodle pour chaque lot (réglage par défaut).',
     },
     {
       id: 'exam',
@@ -124,7 +124,7 @@ export const examples: Record<Locale, Example[]> = {
         'Applique le décalage avec l’empreinte de l’aperçu ; si une date a changé entre-temps, rien n’est écrit.',
       ],
       result: [
-        '« Toutes les dates ont avancé de 7 jours : début du cours, 9 échéances de devoirs et 4 ouvertures de quiz. Les dates vides restent vides. Le décalage peut être annulé. »',
+        '« Toutes les dates sont repoussées de 7 jours : début du cours, 9 échéances de devoirs et 4 ouvertures de quiz. Les dates vides restent vides. Le décalage peut être annulé. »',
       ],
       guard: 'Toutes les dates bougent, ou aucune.',
     },
@@ -204,7 +204,7 @@ export const examples: Record<Locale, Example[]> = {
       result: [
         '"6 students have not handed in. Reminder sent to the 6 after your agreement. Extension to the 21st granted to 2 students, shown in the extension list of the assignment."',
       ],
-      guard: 'A sent message cannot be recalled: you approve the list and the text, then the server asks for a consent ticket.',
+      guard: 'A sent message cannot be recalled: you read the list and the text in Moodle, then approve with a click.',
     },
     {
       id: 'session',
@@ -214,7 +214,7 @@ export const examples: Record<Locale, Example[]> = {
       plan: [
         'Creates the course from the template, without the people of the template, with the dates of the session.',
         'Previews the creation of the missing accounts and shows you the refused rows before creating them.',
-        'Enrols the trainees through a cohort, creates the group of the session, then posts the welcome announcement last, once you agree on its text.',
+        'Enrols the trainees through a cohort, creates the group of the session, then posts the welcome announcement last, once you approve it in Moodle.',
       ],
       result: [
         '"The session is open: course created with its dates, 9 accounts created and 3 found, 12 trainees enrolled as students, group "March" created. The welcome announcement is in the announcements forum."',
@@ -234,7 +234,7 @@ export const examples: Record<Locale, Example[]> = {
       result: [
         '"Batch confirmed: 14 old backups deleted, 3.2 GB reclaimable. The disk gets the space back when Moodle empties its internal trash (every 6 hours). Two heavy courses remain; their teachers decide."',
       ],
-      guard: 'Every deletion is permanent: a preview first, then the deletion with the token of that preview.',
+      guard: 'Every deletion is permanent: a preview first, then your approval in Moodle for each batch (default setting).',
     },
     {
       id: 'exam',
@@ -277,7 +277,7 @@ export const examples: Record<Locale, Example[]> = {
         'Applies the shift with the fingerprint of the preview; if a date changed in between, nothing is written.',
       ],
       result: [
-        '"Every date moved by 7 days: the course start, 9 assignment due dates and 4 quiz openings. Empty dates stay empty. The shift can be undone."',
+        '"Every date is now 7 days later: the course start, 9 assignment due dates and 4 quiz openings. Empty dates stay empty. The shift can be undone."',
       ],
       guard: 'All the dates move, or none.',
     },

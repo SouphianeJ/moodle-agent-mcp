@@ -26,8 +26,8 @@
       "en": "Thirty-two papers, one Sunday. Mind taking a first look for me?"
     },
     "note": {
-      "fr": "Les notes partent en brouillon ; leur report au carnet s'annule.",
-      "en": "Grades start as drafts; writing them to the gradebook can be undone."
+      "fr": "Pour un devoir, les notes sont d'abord des brouillons, que vous relisez avant publication.",
+      "en": "For an assignment, grades start as drafts, which you review before release."
     }
   },
   "moodle-follow-class": {

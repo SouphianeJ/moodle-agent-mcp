@@ -194,7 +194,7 @@ const fr: Study = {
             ],
             [
               "7",
-              "Créer deux groupes selon la note (Groupe A sous 10, Groupe A à 14 ou plus) et y mettre les bons étudiants",
+              "Dans le Groupe A, créer deux groupes selon la note au Devoir 1, « Renfort » (moins de 10) et « Approfondissement » (14 ou plus), et y mettre les bons étudiants",
               "écriture en lot",
               "non"
             ],
@@ -1038,7 +1038,7 @@ const en: Study = {
             ],
             [
               "7",
-              "Create two groups by grade (Group A below 10, Group A at 14 or more) and put the right students in them",
+              "From Group A, create two groups by Assignment 1 grade, \"Renfort\" (below 10) and \"Approfondissement\" (14 or more), and put the right students in them",
               "bulk write",
               "no"
             ],

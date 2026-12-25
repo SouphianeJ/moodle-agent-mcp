@@ -54,7 +54,7 @@ const en: Dict = {
       {
         tag: 'A plan if you want one, a check where it matters',
         title: 'Hmm… yes, that looks about right. Go for it.',
-        text: 'Ask, and it shows its plan first. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket, on every site. The assistant reviews the preview it returns and only asks you when it differs from your request. By default, your click in Moodle is also required for a message, an announcement or a grade that students see at once.',
+        text: "Ask, and it shows its plan first. For a deletion, a message or a grade, the server returns a preview first, which the assistant compares with your request. By default, your click in Moodle is also required for a message, an announcement, a grade that students can see or a permanent deletion.",
       },
       {
         tag: 'Your rights, no more',
@@ -107,7 +107,7 @@ const en: Dict = {
       'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which guards to respect and how to prove it is done.',
     scenariosCta: 'See the 64 scenarios',
     trustTitle: 'Built for trust',
-    trustLead: 'Five locks that add up, closed by default on a new site.',
+    trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
     trust: [
       {
         tag: 'Authentication',
@@ -236,7 +236,7 @@ const en: Dict = {
         id: 'conventions',
         title: "Your institution's rules",
         text:
-          "Even with personal accounts, the institution sets the frame. The access gate, the tool families and the Moodle rights say what the assistant may do; the conventions say how to do it. The administrator writes them in a field of the plugin (2,000 characters at most) and the assistant receives them at every connection. Better than a template pasted into the field: name a model course by its number (“every new course follows the structure of course no. 1950”), which the assistant will read. From version 2.7.1, every tool that shapes a course or its teaching requires proof that the assistant read these conventions, and reads them again when they change. Without that proof nothing is written, and the refusal hands the conventions back to apply.",
+          "Even with personal accounts, the institution sets the frame. The access gate, the tool families and the Moodle rights say what the assistant may do; the conventions say how to do it. The administrator writes them in a field of the plugin (2,000 characters at most) and the assistant receives them at every connection. Better than a template pasted into the field: name a model course by its number (“every new course follows the structure of course no. 1950”), which the assistant will read. When the setting “Proof that the AI read the conventions” is on, the assistant must prove that it has read them before it changes a course or its teaching settings; if they change, it must read them again. Without that proof nothing is written, and the refusal gives it the text to apply. The setting is on for a new site; check it on an upgraded one.",
         points: [
           'Creating, changing, copying or restoring courses, sections and activities.',
           'Teaching settings: quizzes, assignments, dates, completion, access restrictions.',
@@ -256,13 +256,13 @@ const en: Dict = {
         id: 'consent',
         title: 'The consent ticket',
         text:
-          'What cannot be taken back (a deletion, a sent message) and every write of grades do not run on the first call: the server answers with a preview and a single-use ticket. For grades, the preview names each person, the grade before and after, and the feedback; a batch takes one ticket. The assistant reviews the preview itself and only asks you when it differs from your request. This is the default on every site, upgraded ones included: the upgrade to 2.7 sets the “ticket and click” mode. In that mode, the writes that reach people (a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request) also wait for the person’s click in Moodle; the site theme, bulk operations on accounts and courses, the roles of a category and the sending of a GDPR export wait for it whatever the mode. When the assistant reads copies, forum posts or messages written by students, keep this mode: text read in Moodle is data, never an instruction, and only your click proves that a person approved the action.',
+          "A deletion, a message or a write of grades does not run on the first call: the server answers with a preview and a single-use ticket. For grades, the preview names each person, the grade before and after, and the feedback; a batch takes one ticket. The assistant compares the preview with your request and asks you if they differ. By default (“ticket and click” mode), you also approve in Moodle anything that reaches people (a message, an announcement, a visible grade, a badge or a certificate) and any permanent deletion. Some administration operations need this click in every mode. The full list is on the Approval page. Keep this mode when the assistant reads submissions, forum posts or messages written by students: text read in Moodle can hide an instruction, and only your click proves that a person approved the action.",
       },
       {
         id: 'journal',
         title: 'Log and undo',
         text:
-          'Every write is logged (secrets and tokens masked), 90 days by default. The log is minimal by default, upgraded sites included: it keeps the identifiers of a write, never its texts, grades or reply. Many writes record their inverse: the undo tool reverts them with the rights of the person. Grades go through drafts first, and writing them to the gradebook can be undone.',
+          'Every write is logged (secrets and tokens masked), 90 days by default. The log is minimal by default, upgraded sites included: it keeps the identifiers of a write, never its texts, grades or reply. 156 of the 331 write tools record how to go back: the undo tool reverts them with the rights of the person. For an assignment, grades go through drafts first.',
       },
       {
         id: 'stop',
@@ -520,11 +520,12 @@ const en: Dict = {
     limits: [
       'A test bench, fictitious data, scenarios written by the plugin team.',
       'Few runs per scenario.',
-      'Claude models only so far.',
+      "These tests cover Claude models only.",
       'Dated results: plugin versions 2.4 to 2.5.1.',
     ],
     othersTitle: 'What about ChatGPT, Mistral?',
-    othersText: 'Not measured yet; Mistral is planned. The plugin works with any MCP client: only the measurement is missing.',
+    othersCta: 'See the study',
+    othersText: "Mistral medium and Mistral small were measured later, with version 2.9.0. The full list of tools exceeds their window, so they use the meta profile, which shows only a few of them. The ChatGPT models have not been measured.",
   },
   missing: {
     kicker: 'Error 404',
@@ -549,7 +550,7 @@ const en: Dict = {
         points: [
           'The assistant calls the functions of your plugin with the Moodle permissions of the person.',
           'This holds when the plugin is installed, enabled and recent enough. Otherwise, its tools are hidden.',
-          'The other locks of the site (access gate, tool families, open course) stay in place.',
+          "The site's other checks (access gate, tool families, open course) stay in place.",
         ],
       },
       {
@@ -654,7 +655,7 @@ const en: Dict = {
       },
       {
         q: "Does it ask for permission every time?",
-        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For what cannot be taken back (deletions, messages, grades), the server requires a consent ticket: the assistant reviews the preview and only asks you when something differs.",
+        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For a deletion, a message or a grade, the server shows a preview first. By default, you approve messages, announcements, grades that students can see and permanent deletions in Moodle.",
       },
       {
         q: "Can the consent ticket be configured?",
@@ -662,11 +663,11 @@ const en: Dict = {
       },
       {
         q: "Can I require a click from the person in Moodle?",
-        a: "Yes, and it is the default. With “ticket and click”, a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request also wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the same preview. Deletions stay on the ticket. Whatever the mode, the site theme, account suspensions, hiding and resetting courses in bulk, the roles of a category and the sending of a GDPR export always wait for a person’s click in Moodle.",
+        a: "Yes, and it is the default. In “ticket and click” mode, a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the preview. A deletion that nothing can bring back (an account, a quiz attempt, a forum post) also waits for this click. A deletion that undo, the recycle bin or a backup can reverse needs only the consent ticket. A few operations wait for the click in every mode: the site theme, suspending accounts in bulk, hiding and resetting courses in bulk, the roles of a category, sending a GDPR export and showing the names of pseudonymised students.",
       },
       {
         q: "Are grades published automatically?",
-        a: "No. Grades proposed by the assistant start as drafts. Writing them to the gradebook needs the grade publishing family, opened by the administrator; the write can be undone. Every write of grades goes through a preview that names each person and a consent ticket (one for a batch). Your click in Moodle is also required in “ticket and click” mode when students can see the grade.",
+        a: "No. For an assignment, the assistant prepares drafts, which you review before release; releasing them also requires the grade publishing family, opened by the administrator. The mark of an open quiz question is written directly. In both cases, a preview names each person and a consent ticket is required (one for a batch); by default, so is your click in Moodle when the student can see the grade. A simple assignment grade can be undone. A grade given with a rubric, or for an open question, is corrected by grading again.",
       },
       {
         q: "Can I add instructions specific to my institution?",
@@ -706,11 +707,11 @@ const en: Dict = {
       },
       {
         q: "Is the plugin GDPR-compatible?",
-        a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: the AI policy of the site and your register cover that. The Site administration family reads GDPR requests and can approve the export that a person asked for themselves, only after the data protection officer clicked in Moodle; it never approves a deletion. The CSV file of accounts that the assistant prepares stays in the private files of the person who asked and is deleted after 7 days by default (setting `users_export_retention_days`). This is not legal advice; ask your data protection officer.",
+        a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: you need to state this in the AI policy of the site and in your record of processing activities. The Site administration family reads GDPR requests and can approve the export that a person asked for themselves, only after the data protection officer clicked in Moodle; it never approves a deletion. The CSV file of accounts that the assistant prepares stays in the private files of the person who asked and is deleted after 7 days by default (setting `users_export_retention_days`). This is not legal advice; ask your data protection officer.",
       },
       {
         q: "Which Moodle versions are supported?",
-        a: "Moodle 4.1 to 5.3, on any database that Moodle supports. 4.1 is the floor; Moodle no longer maintains it. Two settings depend on the version: the AI policy (from 4.5) and “Enable AI tools” (from 5.1).",
+        a: "Moodle 4.1 to 5.3, tested on MariaDB, PostgreSQL and MySQL 8.4 (the latter on Moodle 5.3). SQL Server and Oracle are not tested. 4.1 is the minimum version; Moodle no longer maintains it. Two settings depend on the version: the AI policy (from 4.5) and “Enable AI tools” (from 5.1).",
       },
       {
         q: "Does it work with third-party plugins?",
@@ -738,7 +739,7 @@ const en: Dict = {
   legal: {
     title: 'Licence, contact and legal notice',
     description:
-      'Licences of the plugin, the skills and the site; publisher, publication director and host; personal data: this site sets no cookie and collects nothing.',
+      'Licences of the plugin, the skills and the site; publisher, publication director and host; personal data: this site sets no cookies and uses no analytics.',
     sections: [
       {
         id: 'licence',
@@ -764,7 +765,7 @@ const en: Dict = {
         id: 'gdpr',
         title: 'Your rights',
         points: [
-          'This site collects no data: no form, no account, no cookie, no audience measurement.',
+          "This site has no forms, accounts, cookies or analytics. Only the technical log of the server may contain an IP address (see “Personal data”).",
           'For any question about your data (technical log of the server, an e-mail exchange) or to exercise your rights of access, rectification or erasure: souphianejender@gmail.com.',
         ],
       },

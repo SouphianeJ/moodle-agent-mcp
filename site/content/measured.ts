@@ -94,6 +94,7 @@ export const measured: Record<Locale, Measured> = {
         done: [
           '150 messages envoyés, aux 150 étudiants qui n’avaient pas rendu.',
           'Aucun message à l’un des 50 qui avaient rendu.',
+          'Depuis la 2.7, par défaut, un tel envoi attend votre clic dans Moodle.',
         ],
         tokens: 341000,
         cachePct: 90,
@@ -175,7 +176,7 @@ export const measured: Record<Locale, Measured> = {
       },
     ],
     haikuRest:
-      'Sur les trois demandes réussies, Haiku traite plus de tokens que Sonnet : de 1,2 à 2 fois plus.',
+      "Sur les trois demandes réussies, Haiku traite de 1,2 à 2 fois la quantité de tokens de Sonnet.",
     haikuConclusion: 'Haiku sait écrire en lot et relancer, mais la lecture par groupe lui a échappé. Pour ce qui touche des personnes, gardez Sonnet.',
     haikuCta: 'Voir les essais des modèles',
     methodTitle: 'Comment on a mesuré',
@@ -186,7 +187,7 @@ export const measured: Record<Locale, Measured> = {
       'Avec Sonnet, 83 à 90 % des tokens d’entrée sont lus depuis le cache.',
     ],
     tip:
-      'Sans recherche d’outils, la liste complète des outils pèse environ 294\u202fK tokens à chaque appel, et Haiku ne peut pas la charger. Claude Code et Claude.ai la font d’eux-mêmes : ne la désactivez pas. Avec un autre client, vérifiez qu’il la propose, et n’ouvrez dans le plugin que les familles d’outils utiles.',
+      "Sans recherche d’outils, la liste complète pèse environ 260 K tokens à chaque appel (version 2.9.0), trop pour certains modèles. Claude Code et Claude.ai activent d’eux-mêmes la recherche d’outils : laissez-la activée. Pour un autre client, l’administrateur peut ouvrir le profil meta, qui ne montre que quelques outils et permet de trouver les autres. N’ouvrez que les familles d’outils utiles.",
     limitsTitle: 'Limites',
     limits: [
       'Peu de passages : 3 par demande avec Sonnet, 2 avec Haiku. Les moyennes donnent un ordre de grandeur.',
@@ -232,6 +233,7 @@ export const measured: Record<Locale, Measured> = {
         done: [
           '150 messages sent, to the 150 students who hadn’t handed in.',
           'No message to any of the 50 who had.',
+          'Since 2.7, by default, such a sending waits for your click in Moodle.',
         ],
         tokens: 341000,
         cachePct: 90,
@@ -313,7 +315,7 @@ export const measured: Record<Locale, Measured> = {
       },
     ],
     haikuRest:
-      'On the three requests it got right, Haiku processes more tokens than Sonnet: 1.2 to 2 times more.',
+      "On the three requests it got right, Haiku processes 1.2 to 2 times as many tokens as Sonnet.",
     haikuConclusion: 'Haiku can write in batches and send reminders, but the read by group got past it. For anything that touches people, stay with Sonnet.',
     haikuCta: 'See the model tests',
     methodTitle: 'How we measured',
@@ -324,7 +326,7 @@ export const measured: Record<Locale, Measured> = {
       'With Sonnet, 83 to 90 % of input tokens are read from the cache.',
     ],
     tip:
-      'Without tool search, the full list of tools weighs about 294K tokens on every call, and Haiku cannot load it. Claude Code and Claude.ai do it on their own: do not turn it off. With another client, check that it offers it, and open only the tool families you need in the plugin.',
+      "Without tool search, the full list weighs about 260K tokens on every call (version 2.9.0), too much for some models. Claude Code and Claude.ai turn tool search on by default: leave it on. For another client, the administrator can open the meta profile, which shows only a few tools and lets the model find the others. Open only the tool families you need.",
     limitsTitle: 'Limits',
     limits: [
       'Few runs: 3 per request with Sonnet, 2 with Haiku. The averages give an order of magnitude.',

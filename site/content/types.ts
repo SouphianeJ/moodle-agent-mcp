@@ -213,6 +213,7 @@ export type Dict = {
     limits: string[];
     othersTitle: string;
     othersText: string;
+    othersCta: string;
   };
   missing: { kicker: string; title: string; lead: string; back: string };
   plugins: { title: string; description: string; sections: Section[] };

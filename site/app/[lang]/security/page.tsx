@@ -19,7 +19,7 @@ function Locks({ lang }: { lang: 'fr' | 'en' }) {
     lang === 'fr'
       ? ['Authentification', "Porte d'accès", "Familles d'outils", 'Cours ouvert', 'Droits Moodle']
       : ['Authentication', 'Access gate', 'Tool families', 'Open course', 'Moodle permissions'];
-  const title = lang === 'fr' ? 'Cinq verrous qui se cumulent' : 'Five locks that add up';
+  const title = lang === 'fr' ? 'Cinq contrôles pour chaque écriture' : 'Five checks on every write';
   return (
     <figure className="card" style={{ margin: '0 0 8px' }}>
       <ol className="locks" aria-label={title}>

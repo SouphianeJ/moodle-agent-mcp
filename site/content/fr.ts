@@ -55,7 +55,7 @@ const fr: Dict = {
       {
         tag: 'Un plan si vous le voulez, un contrôle là où il faut',
         title: 'Hmm… oui, ça me semble pas mal. Vas\u2011y.',
-        text: "Si vous le demandez, il montre d'abord son plan. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord, sur tous les sites. L'assistant relit l'aperçu rendu et ne vous sollicite qu'en cas d'écart avec votre demande. Par défaut, votre clic dans Moodle est exigé en plus pour un message, une annonce ou une note que les étudiants voient aussitôt.",
+        text: "Si vous le demandez, il montre d'abord son plan. Pour une suppression, un message ou une note, le serveur renvoie d'abord un aperçu, que l'assistant compare à votre demande. Par défaut, il faut aussi votre clic dans Moodle pour un message, une annonce, une note visible des étudiants ou une suppression sans retour.",
       },
       {
         tag: 'Vos droits, pas plus',
@@ -109,7 +109,7 @@ const fr: Dict = {
       "Construire, évaluer, corriger, suivre, communiquer, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
     scenariosCta: 'Voir les 64 scénarios',
     trustTitle: 'Conçu pour la confiance',
-    trustLead: 'Cinq verrous qui se cumulent, fermés par défaut sur un nouveau site.',
+    trustLead: "Cinq contrôles s'appliquent à chaque écriture. Sur un nouveau site, la porte d'accès et tous les cours sont fermés.",
     trust: [
       {
         tag: 'Authentification',
@@ -239,7 +239,7 @@ const fr: Dict = {
         id: 'conventions',
         title: 'Vos règles d\'établissement',
         text:
-          "Même avec des comptes personnels, l'établissement fixe le cadre. La porte d'accès, les familles d'outils et les droits Moodle disent ce que l'assistant peut faire ; les conventions disent comment le faire. L'administrateur les écrit dans un champ du plugin (2 000 caractères au plus) et l'assistant les reçoit à chaque connexion. Mieux qu'un gabarit collé dans le champ : nommer un cours modèle par son numéro (« tout nouveau cours suit la structure du cours n° 1950 »), que l'assistant ira lire. À partir de la version 2.7.1, tout outil qui façonne un cours ou sa pédagogie exige la preuve que l'assistant a lu ces conventions, et les relit quand elles changent. Sans cette preuve, rien n'est écrit, et le refus lui rend les conventions à appliquer.",
+          "Même avec des comptes personnels, l'établissement fixe le cadre. La porte d'accès, les familles d'outils et les droits Moodle disent ce que l'assistant peut faire ; les conventions disent comment le faire. L'administrateur les écrit dans un champ du plugin (2 000 caractères au plus) et l'assistant les reçoit à chaque connexion. Mieux qu'un gabarit collé dans le champ : nommer un cours modèle par son numéro (« tout nouveau cours suit la structure du cours n° 1950 »), que l'assistant ira lire. Quand la case « Preuve que l'IA a lu les conventions » est cochée, l'assistant doit prouver qu'il les a lues avant de modifier un cours ou ses réglages pédagogiques ; si elles changent, il doit les relire. Sans cette preuve, rien n'est écrit, et le refus lui redonne le texte à appliquer. La case est cochée sur un nouveau site ; sur un site mis à jour, vérifiez-la.",
         points: [
           'Création, modification, copie ou restauration de cours, de sections et d\'activités.',
           'Réglages pédagogiques : tests, devoirs, dates, achèvement, restrictions d\'accès.',
@@ -259,13 +259,13 @@ const fr: Dict = {
         id: 'consent',
         title: "Le jeton d'accord",
         text:
-          "Ce qui ne se reprend pas (une suppression, un message envoyé) et toute écriture de notes ne s'exécutent pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. Pour les notes, l'aperçu nomme chaque personne, la note avant et après, et le commentaire ; un lot prend un seul jeton. L'assistant relit lui-même l'aperçu et ne vous sollicite que s'il s'écarte de votre demande. C'est le défaut sur tous les sites, mis à jour compris : la mise à jour vers la 2.7 règle le mode « ticket et clic ». Dans ce mode, les écritures qui atteignent des personnes (message, annonce, notes visibles des étudiants, badge ou certificat remis à la main, demande de nettoyage ou de cours) attendent en plus le clic de la personne dans Moodle ; le thème du site, les opérations en masse sur les comptes et les cours, les rôles d'une catégorie et l'envoi d'un export RGPD l'attendent quel que soit le mode. Quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants, gardez ce mode : un texte lu dans Moodle est une donnée, jamais une instruction, et seul votre clic prouve qu'une personne a approuvé l'action.",
+          "Une suppression, un message ou une écriture de notes ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. Pour les notes, l'aperçu nomme chaque personne, la note avant et après, et le commentaire ; un lot prend un seul jeton. L'assistant compare l'aperçu à votre demande et vous interroge en cas d'écart. Par défaut (mode « jeton et clic »), vous approuvez aussi dans Moodle ce qui atteint des personnes (message, annonce, note visible, badge ou certificat) et toute suppression sans retour. Certaines opérations d'administration demandent ce clic dans tous les modes. La liste complète est sur la page Approbation. Gardez ce mode quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants : un texte lu dans Moodle peut contenir une consigne cachée, et seul votre clic prouve qu'une personne a approuvé l'action.",
       },
       {
         id: 'journal',
         title: 'Journal et annulation',
         text:
-          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Le journal est minimal par défaut, y compris après la mise à jour : il garde les identifiants d'une écriture, jamais ses textes, ses notes ni sa réponse. Une grande partie des écritures enregistre son inverse : l'outil d'annulation la défait avec les droits de la personne. Les notes passent d'abord par des brouillons, et leur report au carnet s'annule.",
+          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Le journal est minimal par défaut, y compris après la mise à jour : il garde les identifiants d'une écriture, jamais ses textes, ses notes ni sa réponse. 156 des 331 outils d'écriture enregistrent de quoi revenir en arrière : l'outil d'annulation les défait avec les droits de la personne. Pour un devoir, les notes passent d'abord par des brouillons.",
       },
       {
         id: 'stop',
@@ -528,11 +528,12 @@ const fr: Dict = {
     limits: [
       "Un banc de test, des données fictives, des scénarios écrits par l'équipe du plugin.",
       'Peu de passes par scénario.',
-      'Modèles Claude seulement à ce jour.',
+      "Ces essais ne portent que sur des modèles Claude.",
       'Résultats datés : versions du plugin 2.4 à 2.5.1.',
     ],
     othersTitle: 'Et ChatGPT, Mistral ?',
-    othersText: 'Pas encore mesurés ; Mistral est prévu. Le plugin fonctionne avec tout client MCP : seule la mesure manque.',
+    othersCta: 'Voir l’étude',
+    othersText: "Mistral medium et Mistral small ont été mesurés ensuite, avec la version 2.9.0. La liste complète des outils dépasse leur fenêtre : ils passent par le profil meta, qui n’en montre que quelques-uns. Les modèles de ChatGPT ne sont pas mesurés.",
   },
   missing: {
     kicker: 'Erreur 404',
@@ -557,7 +558,7 @@ const fr: Dict = {
         points: [
           "L'assistant appelle les fonctions de votre plugin avec les droits Moodle de la personne.",
           "Cela vaut quand le plugin est installé, activé et assez récent. Sinon, ses outils sont masqués.",
-          'Les autres verrous du site (porte d’accès, familles d’outils, cours ouvert) restent en place.',
+          "Les autres contrôles du site (porte d’accès, familles d’outils, cours ouvert) restent en place.",
         ],
       },
       {
@@ -662,7 +663,7 @@ const fr: Dict = {
       },
       {
         q: "Me demande-t-il la permission à chaque fois ?",
-        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour ce qui ne se reprend pas (suppressions, messages, notes), le serveur exige un jeton d'accord : l'assistant relit l'aperçu et ne vous sollicite qu'en cas d'écart.",
+        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour une suppression, un message ou une note, le serveur montre d'abord un aperçu. Par défaut, vous approuvez dans Moodle les messages, les annonces, les notes visibles des étudiants et les suppressions sans retour.",
       },
       {
         q: "Le jeton d'accord est-il réglable ?",
@@ -670,11 +671,11 @@ const fr: Dict = {
       },
       {
         q: "Puis-je exiger un clic de la personne dans Moodle ?",
-        a: "Oui, et c'est le défaut. Avec « ticket et clic », un message, une annonce, des notes visibles des étudiants, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent aussi que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre le même aperçu. Les suppressions restent au ticket. Quel que soit le mode, le thème du site, les suspensions de comptes, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie et l'envoi d'un export RGPD attendent toujours le clic d'une personne dans Moodle.",
+        a: "Oui, et c'est le réglage par défaut. En mode « jeton et clic », un message, une annonce, des notes visibles des étudiants, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre l'aperçu. Une suppression que rien ne peut ramener (un compte, une tentative de quiz, un message de forum) attend aussi ce clic. Une suppression que l'annulation, la corbeille ou une sauvegarde peut reprendre ne demande que le jeton d'accord. Quelques opérations attendent le clic dans tous les modes : le thème du site, la suspension de comptes en masse, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie, l'envoi d'un export RGPD et l'affichage des noms d'étudiants pseudonymisés.",
       },
       {
         q: "Les notes sont-elles publiées automatiquement ?",
-        a: "Non. Les notes proposées par l'assistant sont d'abord des brouillons. Les reporter au carnet de notes demande que l'administrateur ait ouvert la famille de publication des notes ; l'écriture peut alors être annulée. Toute écriture de notes passe par un aperçu qui nomme chaque personne et par un jeton d'accord (un seul pour un lot). Votre clic dans Moodle est exigé en plus en mode « ticket et clic » si la note est visible des étudiants.",
+        a: "Non. Pour un devoir, l'assistant prépare des brouillons, que vous relisez avant publication ; publier demande aussi que l'administrateur ait ouvert la famille de publication des notes. La note d'une question ouverte de quiz s'écrit directement. Dans les deux cas, un aperçu nomme chaque personne et un jeton d'accord est exigé (un seul pour un lot) ; par défaut, votre clic dans Moodle l'est aussi si l'étudiant voit la note. Une note simple de devoir peut être annulée. Une note donnée avec une grille ou à une question ouverte se corrige en notant de nouveau.",
       },
       {
         q: "Puis-je ajouter des consignes propres à mon établissement ?",
@@ -714,11 +715,11 @@ const fr: Dict = {
       },
       {
         q: "Le plugin est-il compatible avec le RGPD ?",
-        a: "Il s'appuie sur l'API de confidentialité de Moodle : il déclare ses tables et ses fichiers, et l'outil de confidentialité exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés). Les données que l'assistant reçoit sortent de votre site vers son fournisseur : la politique IA du site et votre registre en parlent. La famille Administration du site lit les demandes RGPD et peut approuver l'export qu'une personne a demandé pour elle-même, seulement après le clic du délégué à la protection des données dans Moodle ; elle n'approuve jamais une suppression. Le fichier CSV de comptes que l'assistant prépare reste dans les fichiers privés de la personne qui l'a demandé et s'efface au bout de 7 jours par défaut (réglage `users_export_retention_days`). Ce n'est pas un avis juridique ; demandez à votre délégué à la protection des données.",
+        a: "Il s'appuie sur l'API de confidentialité de Moodle : il déclare ses tables et ses fichiers, et l'outil de confidentialité exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés). Les données que l'assistant reçoit sortent de votre site vers son fournisseur : à vous de l'indiquer dans la politique IA du site et dans votre registre. La famille Administration du site lit les demandes RGPD et peut approuver l'export qu'une personne a demandé pour elle-même, seulement après le clic du délégué à la protection des données dans Moodle ; elle n'approuve jamais une suppression. Le fichier CSV de comptes que l'assistant prépare reste dans les fichiers privés de la personne qui l'a demandé et s'efface au bout de 7 jours par défaut (réglage `users_export_retention_days`). Ce n'est pas un avis juridique ; demandez à votre délégué à la protection des données.",
       },
       {
         q: "Quelles versions de Moodle sont prises en charge ?",
-        a: "De Moodle 4.1 à 5.3, sur toute base de données que Moodle prend en charge. 4.1 est le plancher ; Moodle ne la maintient plus. Deux réglages dépendent de la version : la politique IA (dès 4.5) et « Activer les outils IA » (dès 5.1).",
+        a: "De Moodle 4.1 à 5.3, testé sur MariaDB, PostgreSQL et MySQL 8.4 (ce dernier sur Moodle 5.3). SQL Server et Oracle ne sont pas testés. La 4.1 est la version minimale ; Moodle ne la maintient plus. Deux réglages dépendent de la version : la politique IA (dès 4.5) et « Activer les outils IA » (dès 5.1).",
       },
       {
         q: "Fonctionne-t-il avec des plugins tiers ?",
@@ -746,7 +747,7 @@ const fr: Dict = {
   legal: {
     title: 'Licence, contact et mentions légales',
     description:
-      "Licences du plugin, des skills et du site ; éditeur, directeur de la publication et hébergeur ; données personnelles : ce site ne dépose aucun cookie et ne collecte rien.",
+      "Licences du plugin, des skills et du site ; éditeur, directeur de la publication et hébergeur ; données personnelles : ce site ne dépose aucun cookie et ne mesure pas son audience.",
     sections: [
       {
         id: 'licence',
@@ -772,7 +773,7 @@ const fr: Dict = {
         id: 'gdpr',
         title: 'Vos droits',
         points: [
-          "Ce site ne collecte aucune donnée : pas de formulaire, pas de compte, pas de cookie, pas de mesure d'audience.",
+          "Ce site n'a ni formulaire, ni compte, ni cookie, ni mesure d'audience. Seul le journal technique du serveur peut contenir une adresse IP (voir « Données personnelles »).",
           "Pour toute question sur vos données (journal technique du serveur, échange par e-mail) ou pour exercer vos droits d'accès, de rectification ou d'effacement : souphianejender@gmail.com.",
         ],
       },
