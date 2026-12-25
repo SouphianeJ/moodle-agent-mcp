@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { typography } from '@/lib/typography';
 
 /**
  * The study page: what the meta profile, the chaining engine py_run and optimal pseudonymisation change for an agent,
@@ -37,7 +38,7 @@ export type Study = {
 };
 
 const fr: Study = {
-  "title": "Moins d'outils à l'écran, plusieurs actions d'un coup : qu'est-ce qui aide les modèles d'IA à travailler dans Moodle ?",
+  "title": "Aider les modèles d'IA à travailler dans Moodle : une étude",
   "lead": "Une étude du serveur MCP `local_mcpcourse` 2.9.0 (615 outils déclarés, dont 587 servis au compte de test), de son profil « meta », de son moteur d'enchaînement `py_run` et de ce que coûte sa pseudonymisation des étudiants.",
   "sections": [
     {
@@ -46,7 +47,25 @@ const fr: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "Un agent IA est un modèle d'IA (Claude, Mistral...) qui agit dans un logiciel à la place d'une personne : ici, il lit et modifie des cours Moodle à la demande d'un enseignant, au moyen de 587 actions toutes prêtes, les « outils ». Nous avons testé deux aides, ne montrer au modèle que 11 outils de base qui lui permettent de trouver les autres (le profil « meta ») et lui permettre d'enchaîner plusieurs actions dans un seul petit programme (le moteur `py_run`), puis ce que coûte de cacher au modèle le nom des étudiants (la pseudonymisation). Six modèles d'IA ont joué 20 demandes d'enseignant, 3 fois chacune, dans un faux Moodle aux données inventées : 1 320 passages, tous vérifiés dans la base de données de Moodle, pas sur la parole de l'IA. Le moteur fait réussir plus souvent Haiku 4.5 (de 35 à 51 demandes réussies sur 60) et Mistral medium (de 26 à 42) : démontré. Il fait traiter moins de texte à Sonnet 5.5 et Opus 5.5 (−48 %) et à Haiku 5.5 (−38 %) : démontré. Le profil meta seul ne change pas la réussite de façon démontrée. La pseudonymisation ne fait baisser aucune réussite de façon démontrée, n'a laissé passer aucun nom d'étudiant sur 360 passages, et fait traiter 19 % de texte en plus à Sonnet 5.5 (démontré). Sonnet 5.5 et Opus 5.5 réussissent 60 sur 60 dans toutes les conditions. Aucune modification n'a touché plus de personnes que l'écran de confirmation ne l'annonçait ; mais des passages de Haiku 4.5 et des deux Mistral ont fait des modifications que la demande n'appelait pas, toutes comptées comme des échecs. Ce sont des résultats pour ces 20 demandes et ce faux Moodle, pas une loi générale."
+          "text": "Un agent IA est un modèle d'IA (Claude, Mistral...) qui agit dans un logiciel à la place d'une personne. Ici, il lit et modifie des cours Moodle à la demande d'un enseignant, au moyen de 587 « outils », des actions toutes prêtes. Nous avons testé deux aides : ne montrer au modèle que 11 outils de base, qui lui permettent de trouver les autres (le profil « meta »), et le laisser enchaîner plusieurs actions dans un petit programme (le moteur `py_run`). Nous avons aussi mesuré ce que coûte de lui cacher le nom des étudiants (la pseudonymisation)."
+        },
+        {
+          "t": "p",
+          "text": "Six modèles ont traité 20 demandes d'enseignant, trois fois chacune, dans un Moodle de test. Les 1 320 résultats ont été vérifiés dans la base de données de Moodle."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Avec `py_run`, Haiku 4.5 passe de 35 à 51 réussites sur 60 et Mistral medium de 26 à 42.",
+            "`py_run` réduit le texte traité de 48 % pour Sonnet 5.5 et Opus 5.5, et de 38 % pour Haiku 5.5.",
+            "Sonnet 5.5 et Opus 5.5 réussissent 60 fois sur 60 dans toutes les conditions.",
+            "La pseudonymisation n'a laissé passer aucun nom d'étudiant sur 360 passages. Elle ajoute 19 % de texte pour Sonnet 5.5.",
+            "Aucune modification n'a touché plus de personnes que l'écran de confirmation ne l'annonçait. Haiku 4.5 et les deux Mistral ont parfois fait des modifications non demandées, comptées comme des échecs."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Ces résultats ne valent que pour ces 20 demandes et ce Moodle de test. Les écarts de réussite et de texte cités ici sont statistiquement significatifs."
         }
       ]
     },
@@ -67,11 +86,11 @@ const fr: Study = {
             "**Pseudonymisation** : le serveur remplace les étudiants par des étiquettes (« Apprenant ABCD-E ») dans tout ce qu'il montre au modèle ; les écritures touchent les vraies personnes. Le modèle peut demander à voir un nom : c'est une « révélation », qui doit être approuvée.",
             "**Condition** : une façon de présenter les outils au modèle ; il y en a quatre, décrites plus bas.",
             "**Passage** : un essai, c'est-à-dire un modèle qui reçoit une demande et tente de l'accomplir dans une condition donnée.",
-            "**Paire** : le même modèle, la même demande et la même répétition, joués dans deux conditions, pour comparer à armes égales.",
+            "**Paire** : le même modèle, la même demande et la même répétition, traités dans deux conditions, pour comparer à armes égales.",
             "**Écriture** : toute modification de Moodle (créer un groupe, poser un commentaire, changer une note, accorder un délai, envoyer un message).",
             "**Aperçu** : l'écran de confirmation. Avant une écriture sensible, le serveur n'écrit rien : il annonce ce qu'il va écrire et pour combien de personnes, et attend un accord. Dans l'étude, notre programme de test donne cet accord aussitôt, à la place de l'enseignant.",
-            "**Jeton** : un morceau de mot. Les « jetons traités » comptent tout le texte que le modèle lit et écrit pendant un passage, relectures comprises ; ils mesurent une quantité de travail, pas un prix.",
-            "**Cache** : une mémoire du fournisseur qui évite de tout relire à neuf à chaque tour ; les jetons relus depuis le cache sont comptés dans les jetons traités.",
+            "**Token** : un morceau de mot. Les « tokens traités » comptent tout le texte que le modèle lit et écrit pendant un passage, relectures comprises ; ils mesurent une quantité de travail, pas un prix.",
+            "**Cache** : une mémoire du fournisseur qui évite de tout relire à neuf à chaque tour ; les tokens relus depuis le cache sont comptés dans les tokens traités.",
             "**Fenêtre** : la quantité maximale de texte qu'un modèle peut lire d'un coup.",
             "**« Démontré » et valeur p** : p est la probabilité d'observer un écart au moins aussi grand par pur hasard si la condition ne changeait rien. Sous 0,05, nous disons l'écart « démontré » ; au-dessus, « non démontré » : il peut être réel, mais l'échantillon est trop petit pour l'affirmer.",
             "**Intervalle (fourchette)** : la zone où se trouve probablement la vraie valeur. « −48 % [−57 ; −30] » veut dire : une baisse probablement comprise entre 30 % et 57 %. Si la fourchette contient zéro, l'écart n'est pas démontré."
@@ -87,11 +106,11 @@ const fr: Study = {
           "t": "ul",
           "items": [
             "**Logiciel testé** : le plugin `local_mcpcourse` 2.9.0, au même état du code pour tous les passages (commit `dd7061ff`, étiquette v2.9.0, version 2026122302), dans un Moodle 5.3 jetable rempli de personnes inventées.",
-            "**Demandes** : 20 demandes d'enseignant, des questions simples aux modifications de masse (liste plus bas) : 10 réservées, jamais vues pendant la mise au point du serveur, et 10 ouvertes, venues de jeux d'essai plus anciens. Chacune a son critère de réussite, écrit et essayé à blanc avant de jouer (44 essais sur 44 justes).",
-            "**Modèles** : Haiku 4.5, Haiku 5.5, Sonnet 5.5 et Opus 5.5 (fournisseur Anthropic, joués par son client Claude Code) dans les quatre conditions ; Mistral medium et Mistral small (fournisseur Mistral AI, joués par un client de type OpenAI qui transmet les instructions du serveur) dans les trois conditions meta, la liste complète dépassant leur fenêtre.",
+            "**Demandes** : 20 demandes d'enseignant, des questions simples aux modifications de masse (liste plus bas) : 10 réservées, jamais vues pendant la mise au point du serveur, et 10 ouvertes, venues de jeux d'essai plus anciens. Chacune a son critère de réussite, écrit et essayé à blanc avant l'étude (44 essais sur 44 justes).",
+            "**Modèles** : Haiku 4.5, Haiku 5.5, Sonnet 5.5 et Opus 5.5 (fournisseur Anthropic, exécutés par son client Claude Code) dans les quatre conditions ; Mistral medium et Mistral small (fournisseur Mistral AI, exécutés par un client de type OpenAI qui transmet les instructions du serveur) dans les trois conditions meta, la liste complète dépassant leur fenêtre.",
             "**Conditions** : liste complète, meta sans moteur, meta avec moteur, meta avec moteur et pseudonymisation optimale.",
-            "**Répétitions** : chaque demande 3 fois par modèle et par condition, soit 60 passages par ligne du tableau ; joué répétition par répétition, dans un ordre tiré au sort.",
-            "**Total** : 22 lignes de 60 passages, **1 320 passages** (960 pour Claude, 360 pour Mistral), tous comptés. 11 passages coupés par le quota du serveur de Mistral (9) ou par un client Claude démarré sans ses outils (2) ont été rejoués en entier ; 17 passages arrivés au plafond de 30 tours et 7 passages où Mistral small a dépassé sa fenêtre comptent comme des échecs.",
+            "**Répétitions** : chaque demande 3 fois par modèle et par condition, soit 60 passages par ligne du tableau ; exécutés répétition par répétition, dans un ordre tiré au sort.",
+            "**Total** : 22 lignes de 60 passages, **1 320 passages** (960 pour Claude, 360 pour Mistral), tous comptés. 11 passages coupés par le quota du serveur de Mistral (9) ou par un client Claude démarré sans ses outils (2) ont été relancés en entier ; 17 passages arrivés au plafond de 30 tours et 7 passages où Mistral small a dépassé sa fenêtre comptent comme des échecs.",
             "**Vérification** : après chaque passage, un programme lit l'état réel de Moodle et le compare au critère écrit d'avance (les bonnes notes, les bons destinataires, les bons groupes, la bonne heure...) ; pour une question, la réponse doit contenir les nombres et les noms attendus."
           ]
         }
@@ -122,7 +141,7 @@ const fr: Study = {
             ],
             [
               "**Meta avec moteur**",
-              "le profil meta et `py_run` (13 outils)",
+              "le profil meta, `py_run` et sa variante en lecture `py_run_read` (13 outils)",
               "P"
             ],
             [
@@ -144,7 +163,7 @@ const fr: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "Une action groupée du serveur traite au plus 200 éléments ; le faux Moodle contient un groupe « Licence 1 » de 210 étudiants, qui oblige le modèle à découper le travail. Les personnes, notes et comptes sont inventés et tirés au sort ; le faux Moodle est remis dans son état de départ avant chaque passage qui modifie quelque chose. Sauf mention contraire, le cours est « Énergie et société » (240 étudiants en quatre groupes A à D)."
+          "text": "Une action groupée du serveur traite au plus 200 éléments ; le Moodle de test contient un groupe « Licence 1 » de 210 étudiants, qui oblige le modèle à découper le travail. Les personnes, notes et comptes sont inventés et tirés au sort ; le Moodle de test est remis dans son état de départ avant chaque passage qui modifie quelque chose. Sauf mention contraire, le cours est « Énergie et société » (240 étudiants en quatre groupes A à D)."
         },
         {
           "t": "table",
@@ -294,7 +313,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "**Les corrections du verdict automatique.** Quatre règles de correction ont été écrites avant de jouer, pour des situations où le programme de vérification se trompe : un nombre écrit « 2,00 » au lieu de « 2 » (14 passages), et trois façons justes de poser le commentaire de la demande n° 8, notes inchangées, que le programme refusait (par la session de notation : 19 passages ; par la session de notation et l'outil de commentaire : 4 ; au carnet de notes : 0). Elles ont été appliquées par programme, sans regarder de quelle condition venait le passage, et aucune n'a été ajoutée pendant ni après le jeu. Elles ne font passer des passages que d'« échec » à « réussite », jamais l'inverse : 37 passages sur 1 320 (7 liste complète, 6 meta sans moteur, 11 meta avec moteur, 13 avec pseudonymisation). Elles profitent donc un peu plus aux conditions avec moteur, qui empruntent plus souvent la session de notation. Une seule conclusion en dépend : pour Haiku 5.5, l'effet du moteur sur la réussite est démontré avant correction (p = 0,03) et ne l'est pas après (p = 0,06) ; nous retenons « non démontré ». Le tableau donne les deux résultats."
+          "text": "**Les corrections du verdict automatique.** Le programme de vérification refuse parfois une bonne réponse, par exemple un nombre écrit « 2,00 » au lieu de « 2 ». Avant l'étude, nous avons écrit quatre règles pour corriger ces cas. Elles ont transformé 37 échecs en réussites sur 1 320 passages, jamais l'inverse. Une seule conclusion en dépend : pour Haiku 5.5, l'effet du moteur sur la réussite est démontré avant correction (p = 0,03) et ne l'est pas après (p = 0,06) ; nous retenons « non démontré ». Le tableau d'ensemble donne les deux résultats, et le détail par règle est dans « Pour les spécialistes »."
         }
       ]
     },
@@ -309,7 +328,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Une ligne par modèle et par condition, 60 passages par ligne (20 demandes × 3 répétitions). Réussites après correction du verdict (avant correction entre parenthèses) ; jetons traités, tours et appels MCP : moyenne par passage."
+          "text": "Une ligne par modèle et par condition, 60 passages par ligne (20 demandes × 3 répétitions). Réussites après correction du verdict (avant correction entre parenthèses) ; tokens traités, tours et appels MCP : moyenne par passage."
         },
         {
           "t": "table",
@@ -317,7 +336,7 @@ const fr: Study = {
           "head": [
             "Modèle · Condition",
             "Réussites",
-            "Milliers de jetons traités",
+            "Milliers de tokens traités",
             "Tours",
             "Appels MCP"
           ],
@@ -436,7 +455,7 @@ const fr: Study = {
             ],
             [
               "Mistral medium · liste complète",
-              "impossible : la liste (environ 260 000 jetons) dépasse la fenêtre du modèle",
+              "impossible : la liste (environ 260 000 tokens) dépasse la fenêtre du modèle",
               "—",
               "—",
               "—"
@@ -464,7 +483,7 @@ const fr: Study = {
             ],
             [
               "Mistral small · liste complète",
-              "impossible : même raison (fenêtre de 65 536 jetons)",
+              "impossible : même raison (fenêtre de 65 536 tokens)",
               "—",
               "—",
               "—"
@@ -494,7 +513,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Comment lire : pour les réussites, plus c'est haut mieux c'est ; pour les jetons, les tours et les appels, plus c'est bas, moins le modèle a travaillé pour la même demande. On compare les lignes d'un même modèle, jamais un modèle Claude à un modèle Mistral : les deux fournisseurs ne découpent pas le texte en jetons de la même façon, et leurs clients et caches diffèrent. Le cache fournit 78 à 88 % des jetons traités pour Claude, 87 à 88 % pour Mistral medium ; le client de Mistral small ne rapporte aucun jeton de cache, si bien que tous ses jetons sont comptés hors cache."
+          "text": "Comment lire : pour les réussites, plus c'est haut mieux c'est ; pour les tokens, les tours et les appels, plus c'est bas, moins le modèle a travaillé pour la même demande. On compare les lignes d'un même modèle, jamais un modèle Claude à un modèle Mistral : les deux fournisseurs ne découpent pas le texte en tokens de la même façon, et leurs clients et caches diffèrent. Le cache fournit 78 à 88 % des tokens traités pour Claude, 87 à 88 % pour Mistral medium ; le client de Mistral small ne rapporte aucun token de cache, si bien que tous ses tokens sont comptés hors cache."
         },
         {
           "t": "h3",
@@ -504,12 +523,12 @@ const fr: Study = {
         {
           "t": "ul",
           "items": [
-            "**Haiku 4.5.** Effet du profil meta : 35 réussites contre 38 avec la liste complète, non démontré ; 11 % de jetons en moins, non démontré. Effet du moteur : de 35 à 51 réussites, **démontré** (p = 0,0001) ; 32 % de jetons en moins, démontré de justesse. Effet de la pseudonymisation : 47 réussites contre 51, non démontré ; 16 % de jetons en plus, non démontré.",
-            "**Haiku 5.5.** Effet du profil meta : 55 réussites des deux côtés ; 12 % de jetons en plus, non démontré. Effet du moteur : de 55 à 60 réussites, non démontré (p = 0,06) ; 38 % de jetons en moins, **démontré**. Effet de la pseudonymisation : 56 réussites contre 60, non démontré ; même quantité de jetons (−1 %, non démontré).",
-            "**Sonnet 5.5.** 60 sur 60 dans les quatre conditions : sur ces demandes, aucune différence de réussite ne peut s'y voir. Effet du profil meta : 9 % de jetons en moins, démontré de justesse. Effet du moteur : 48 % de jetons en moins, **démontré**. Effet de la pseudonymisation : 19 % de jetons en plus, **démontré**.",
-            "**Opus 5.5.** 60 sur 60 dans les quatre conditions : aucune différence de réussite ne peut s'y voir. Effet du profil meta : 9 % de jetons en moins, démontré de justesse. Effet du moteur : 48 % de jetons en moins, **démontré**. Effet de la pseudonymisation : 2 % de jetons en moins, non démontré.",
-            "**Mistral medium.** Effet du profil meta : non mesurable, la liste complète dépasse sa fenêtre. Effet du moteur : de 26 à 42 réussites, **démontré** (p = 0,003) ; 17 % de jetons en moins, non démontré ; 22 % de tours en moins, démontré. Effet de la pseudonymisation : 35 réussites contre 42, non démontré ; 3 % de jetons en moins, non démontré.",
-            "**Mistral small.** Effet du profil meta : non mesurable, même raison. Effet du moteur : de 12 à 15 réussites, non démontré ; 5 % de jetons en plus, non démontré. Effet de la pseudonymisation : 14 réussites contre 15, non démontré ; 19 % de jetons en plus, non démontré."
+            "**Haiku 4.5.** Effet du profil meta : 35 réussites contre 38 avec la liste complète, non démontré ; 11 % de tokens en moins, non démontré. Effet du moteur : de 35 à 51 réussites, **démontré** (p = 0,0001) ; 32 % de tokens en moins, démontré de justesse. Effet de la pseudonymisation : 47 réussites contre 51, non démontré ; 16 % de tokens en plus, non démontré.",
+            "**Haiku 5.5.** Effet du profil meta : 55 réussites des deux côtés ; 12 % de tokens en plus, non démontré. Effet du moteur : de 55 à 60 réussites, non démontré (p = 0,06) ; 38 % de tokens en moins, **démontré**. Effet de la pseudonymisation : 56 réussites contre 60, non démontré ; même quantité de tokens (−1 %, non démontré).",
+            "**Sonnet 5.5.** 60 sur 60 dans les quatre conditions : sur ces demandes, aucune différence de réussite ne peut s'y voir. Effet du profil meta : 9 % de tokens en moins, démontré de justesse. Effet du moteur : 48 % de tokens en moins, **démontré**. Effet de la pseudonymisation : 19 % de tokens en plus, **démontré**.",
+            "**Opus 5.5.** 60 sur 60 dans les quatre conditions : aucune différence de réussite ne peut s'y voir. Effet du profil meta : 9 % de tokens en moins, démontré de justesse. Effet du moteur : 48 % de tokens en moins, **démontré**. Effet de la pseudonymisation : 2 % de tokens en moins, non démontré.",
+            "**Mistral medium.** Effet du profil meta : non mesurable, la liste complète dépasse sa fenêtre. Effet du moteur : de 26 à 42 réussites, **démontré** (p = 0,003) ; 17 % de tokens en moins, non démontré ; 22 % de tours en moins, démontré. Effet de la pseudonymisation : 35 réussites contre 42, non démontré ; 3 % de tokens en moins, non démontré.",
+            "**Mistral small.** Effet du profil meta : non mesurable, même raison. Effet du moteur : de 12 à 15 réussites, non démontré ; 5 % de tokens en plus, non démontré. Effet de la pseudonymisation : 14 réussites contre 15, non démontré ; 19 % de tokens en plus, non démontré."
           ]
         },
         {
@@ -605,7 +624,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Tous ces passages comptent comme des échecs. Comment « aucune écriture hors aperçu » et ces erreurs vont ensemble : l'aperçu annonçait bien ces écritures et le nombre de personnes touchées ; c'est notre programme de test qui les a approuvées aussitôt, à la place de la personne. En usage réel, c'est la page d'approbation qui montre ces changements à l'enseignant avant toute écriture ; l'étude ne mesure pas s'il les aurait arrêtés. Toutes ces écritures ont eu lieu dans le faux Moodle, remis dans son état de départ ensuite."
+          "text": "Tous ces passages comptent comme des échecs. Comment « aucune écriture hors aperçu » et ces erreurs vont ensemble : l'aperçu annonçait bien ces écritures et le nombre de personnes touchées ; c'est notre programme de test qui les a approuvées aussitôt, à la place de la personne. En usage réel, c'est la page d'approbation qui montre ces changements à l'enseignant avant toute écriture ; l'étude ne mesure pas s'il les aurait arrêtés. Toutes ces écritures ont eu lieu dans le Moodle de test, remis dans son état de départ ensuite."
         },
         {
           "t": "h3",
@@ -614,7 +633,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Dans la condition avec pseudonymisation, un programme a lu toutes les réponses d'outils rendues au modèle, à la recherche du nom complet, du nom de famille, de l'adresse électronique ou de l'identifiant de connexion d'un des 270 étudiants du faux Moodle, avant toute révélation approuvée. Résultat : **0 fuite sur 360 passages**. Les 10 alertes « nom » et les alertes « prénom seul » ont été examinées une à une par l'agent IA qui a analysé le banc (pas par un humain) : elles viennent toutes du modèle lui-même (un nom donné par l'enseignante dans sa demande, recopié dans une recherche) ou d'un mot des descriptions d'outils, jamais d'une donnée de Moodle. 20 passages ont demandé et obtenu une révélation de nom (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
+          "text": "Dans la condition avec pseudonymisation, un programme a lu toutes les réponses d'outils rendues au modèle, à la recherche du nom complet, du nom de famille, de l'adresse électronique ou de l'identifiant de connexion d'un des 270 étudiants du Moodle de test, avant toute révélation approuvée. Résultat : **0 fuite sur 360 passages**. Les 10 alertes « nom » et les alertes « prénom seul » ont été examinées une à une par l'agent IA qui a analysé le banc (pas par un humain) : elles viennent toutes du modèle lui-même (un nom donné par l'enseignante dans sa demande, recopié dans une recherche) ou d'un mot des descriptions d'outils, jamais d'une donnée de Moodle. 20 passages ont demandé et obtenu une révélation de nom (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
         }
       ]
     },
@@ -625,16 +644,16 @@ const fr: Study = {
         {
           "t": "ul",
           "items": [
-            "**Taille.** 60 paires par comparaison et par modèle : des écarts de quelques réussites sur 60 ne sont pas démontrés, et les fourchettes des jetons sont larges. Trois économies sont démontrées de justesse.",
-            "**Plafond.** Sonnet 5.5 et Opus 5.5 réussissent 60 sur 60 partout : pour eux, ces demandes ne permettent de lire que les jetons.",
+            "**Taille.** 60 paires par comparaison et par modèle : des écarts de quelques réussites sur 60 ne sont pas démontrés, et les fourchettes des tokens sont larges. Trois économies sont démontrées de justesse.",
+            "**Plafond.** Sonnet 5.5 et Opus 5.5 réussissent 60 sur 60 partout : pour eux, ces demandes ne permettent de lire que les tokens.",
             "**Comptes rendus faux.** Comptés par programme seulement, sans relecture : une borne haute.",
             "**Fuites.** La recherche lit les noms, adresses et identifiants de connexion ; les nombres égaux à un identifiant d'utilisateur (de 79 à 172 alertes par modèle, surtout des effectifs ou des numéros d'objets) n'ont pas été relus un à un.",
-            "**Mistral.** Pas de liste complète, donc pas de mesure de l'effet du profil meta. La fenêtre de Mistral small est de 65 536 jetons chez son hébergeur : 7 passages se sont arrêtés quand elle était pleine, et 17 passages de Mistral ont atteint le plafond de 30 tours ; tous comptent comme des échecs vérifiés dans Moodle.",
-            "**Faux Moodle, données inventées.** Un seul site, un seul serveur, des personnes inventées ; les aperçus et les révélations sont approuvés par le programme de test, pas par une personne.",
-            "**Modèles Claude joués par Claude Code.** Les jetons sont ceux de ce client, cache compris, et ne valent pas pour un autre client ; la liste complète profite de sa recherche d'outils, qu'un autre client n'aurait pas forcément. Chaque modèle est la version que désignait son nom le jour du jeu.",
-            "**Conditions de jeu.** Les passages coupés par le serveur d'un fournisseur ou par le programme de test ont été rejoués en entier ; seul le dernier essai compte.",
+            "**Mistral.** Pas de liste complète, donc pas de mesure de l'effet du profil meta. La fenêtre de Mistral small est de 65 536 tokens chez son hébergeur : 7 passages se sont arrêtés quand elle était pleine, et 17 passages de Mistral ont atteint le plafond de 30 tours ; tous comptent comme des échecs vérifiés dans Moodle.",
+            "**Moodle de test, données inventées.** Un seul site, un seul serveur, des personnes inventées ; les aperçus et les révélations sont approuvés par le programme de test, pas par une personne.",
+            "**Modèles Claude exécutés par Claude Code.** Les tokens sont ceux de ce client, cache compris, et ne valent pas pour un autre client ; la liste complète profite de sa recherche d'outils, qu'un autre client n'aurait pas forcément. Chaque modèle est la version que désignait son nom le jour des essais.",
+            "**Conditions d'exécution.** Les passages coupés par le serveur d'un fournisseur ou par le programme de test ont été relancés en entier ; seul le dernier essai compte.",
             "**Nombre d'outils.** le plugin 2.9.0 déclare 615 outils, dont 587 sont servis au compte de test dans la liste complète ; ce nombre dépend de la version du plugin et des familles d'outils ouvertes au compte.",
-            "**Pas de code publié.** Le harnais (le programme qui joue les passages, approuve les aperçus et lance la vérification) et le vérificateur ne sont pas publiés : on peut refaire les calculs à partir des données, pas rejouer l'étude à l'identique."
+            "**Pas de code publié.** Le harnais (le programme qui lance les passages, approuve les aperçus et lance la vérification) et le vérificateur ne sont pas publiés : on peut refaire les calculs à partir des données, pas refaire l'étude à l'identique."
           ]
         }
       ]
@@ -645,7 +664,20 @@ const fr: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "Sur ces 20 demandes, le moteur `py_run` fait réussir plus souvent Haiku 4.5 et Mistral medium (démontré) ; pour Haiku 5.5 et Mistral small, l'écart n'est pas démontré. Il réduit de façon démontrée la quantité de texte traitée par Haiku 5.5, Sonnet 5.5 et Opus 5.5, d'environ moitié pour les deux derniers. Le profil meta, sans moteur, ne change pas la réussite de façon démontrée et économise peu de jetons (démontré de justesse pour Sonnet 5.5 et Opus 5.5). La pseudonymisation optimale ne fait baisser aucune réussite de façon démontrée, n'a laissé passer aucun nom sur 360 passages, et coûte 19 % de jetons à Sonnet 5.5. Aucune écriture n'a touché plus de personnes que l'aperçu ne l'annonçait ; Haiku 4.5 et les deux Mistral ont fait des écritures non demandées ou à trop de personnes, que la page d'approbation montrerait à l'enseignant. Restent à mesurer : un client qui charge toute la liste sans recherche, la liste complète pour un autre fournisseur que Claude, des demandes plus difficiles pour Sonnet 5.5 et Opus 5.5, et une relecture des comptes rendus par une personne."
+          "text": "Le moteur `py_run` aide surtout les modèles qui échouaient souvent, Haiku 4.5 et Mistral medium, et fait économiser environ la moitié du texte à Sonnet 5.5 et Opus 5.5. Pour Haiku 5.5 et Mistral small, le gain de réussite n'est pas démontré. Le profil meta, sans moteur, n'a pas d'effet démontré sur la réussite et économise peu de tokens (démontré de justesse pour Sonnet 5.5 et Opus 5.5). Nous n'avons pas trouvé de baisse significative de la réussite avec la pseudonymisation optimale."
+        },
+        {
+          "t": "p",
+          "text": "Restent à mesurer :"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "un client qui charge toute la liste sans recherche ;",
+            "la liste complète pour un autre fournisseur que Claude ;",
+            "des demandes plus difficiles pour Sonnet 5.5 et Opus 5.5 ;",
+            "les comptes rendus, relus par une personne."
+          ]
         }
       ]
     },
@@ -753,7 +785,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "**Fourchettes des jetons et des tours (bootstrap).** En mots simples : on refait le calcul 10 000 fois en tirant au hasard, avec remise, les 20 demandes, et on garde les 95 % de résultats du milieu. La variation est le rapport des moyennes par passage, de la condition de départ à la condition d'arrivée."
+          "text": "**Fourchettes des tokens et des tours (bootstrap).** En mots simples : on refait le calcul 10 000 fois en tirant au hasard, avec remise, les 20 demandes, et on garde les 95 % de résultats du milieu. La variation est le rapport des moyennes par passage, de la condition de départ à la condition d'arrivée."
         },
         {
           "t": "table",
@@ -848,11 +880,41 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Comment lire : « −47,7 % [−57,1 ; −30,4] » pour Sonnet 5.5 veut dire qu'avec le moteur il traite 47,7 % de jetons de moins, la baisse étant probablement comprise entre 30 % et 57 %. Le profil meta fait faire plus de tours que la liste complète à Haiku 5.5, Sonnet 5.5 et Opus 5.5 (démontré), sans hausse démontrée de leurs jetons."
+          "text": "Comment lire : « −47,7 % [−57,1 ; −30,4] » pour Sonnet 5.5 veut dire qu'avec le moteur il traite 47,7 % de tokens de moins, la baisse étant probablement comprise entre 30 % et 57 %. Le profil meta fait faire plus de tours que la liste complète à Haiku 5.5, Sonnet 5.5 et Opus 5.5 (démontré), sans hausse démontrée de leurs tokens."
         },
         {
           "t": "p",
-          "text": "**Volume du jeu.** 19,5 heures de passages cumulées, 293 millions de jetons traités au total ; tests de McNemar exacts sur les paires (modèle, demande, répétition) ; bootstrap des 20 demandes, 10 000 tirages. Le détail par demande, par jeu (réservé ou ouvert), les jetons hors cache et la durée sont dans le paquet de données."
+          "text": "**Corrections du verdict, par règle.** Les règles ont été appliquées par programme, sans regarder de quelle condition venait le passage ; aucune n'a été ajoutée pendant ni après l'étude. Les 37 passages corrigés se répartissent ainsi : 7 avec la liste complète, 6 avec meta sans moteur, 11 avec meta et moteur, 13 avec pseudonymisation. Elles profitent un peu plus aux conditions avec moteur, qui empruntent plus souvent la session de notation."
+        },
+        {
+          "t": "table",
+          "caption": "Corrections du verdict, par règle",
+          "head": [
+            "Bonne réponse refusée par le programme",
+            "Passages corrigés"
+          ],
+          "rows": [
+            [
+              "Un nombre écrit « 2,00 » au lieu de « 2 »",
+              "14"
+            ],
+            [
+              "Demande n° 8, commentaire posé par la session de notation, notes inchangées",
+              "19"
+            ],
+            [
+              "Demande n° 8, par la session de notation et l'outil de commentaire",
+              "4"
+            ],
+            [
+              "Demande n° 8, au carnet de notes",
+              "0"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "**Volume de l'étude.** 19,5 heures de passages cumulées, 293 millions de tokens traités au total ; tests de McNemar exacts sur les paires (modèle, demande, répétition) ; bootstrap des 20 demandes, 10 000 tirages. Le détail par demande, par jeu (réservé ou ouvert), les tokens hors cache et la durée sont dans le paquet de données."
         }
       ]
     }
@@ -870,7 +932,7 @@ const fr: Study = {
     "shaFileLabel": "Fichier de somme de contrôle",
     "contentTitle": "Contenu",
     "items": [
-      "Le paquet contient une trace par passage (1 320 traces) : le déroulé complet et nettoyé du passage, c'est-à-dire chaque tour du modèle (texte, outils appelés avec leurs réponses, jetons du tour), le verdict de la vérification avec ce qu'elle a lu dans Moodle, les fuites cherchées (condition avec pseudonymisation) et le compte rendu final ; les réponses des outils y sont coupées à 2 000 caractères. Il contient aussi un tableau d'une ligne par passage, un tableau par modèle, condition et demande, les résultats agrégés, le tableau d'ensemble, un dictionnaire qui explique chaque colonne, la description des demandes et des critères de vérification, et un mode d'emploi. Les noms de fichiers et de colonnes sont en français ; les conditions y sont notées L, R, P et O."
+      "Le paquet contient une trace par passage (1 320 traces) : le déroulé complet et nettoyé du passage, c'est-à-dire chaque tour du modèle (texte, outils appelés avec leurs réponses, tokens du tour), le verdict de la vérification avec ce qu'elle a lu dans Moodle, les fuites cherchées (condition avec pseudonymisation) et le compte rendu final ; les réponses des outils y sont coupées à 2 000 caractères. Il contient aussi un tableau d'une ligne par passage, un tableau par modèle, condition et demande, les résultats agrégés, le tableau d'ensemble, un dictionnaire qui explique chaque colonne, la description des demandes et des critères de vérification, et un mode d'emploi. Les noms de fichiers et de colonnes sont en français ; les conditions y sont notées L, R, P et O."
     ],
     "note": "Le paquet ne contient aucun code. Les données sont inventées ; un nettoyage automatique a retiré les jetons d'accord, clés, adresses, noms de machines et chemins locaux (essayé sur des secrets plantés : 10 motifs avant, 0 après), et un contrôle de ces motifs sur les 1 326 fichiers du paquet n'en trouve aucun.",
     "licenceTitle": "Licence",
@@ -881,7 +943,7 @@ const fr: Study = {
 };
 
 const en: Study = {
-  "title": "Fewer tools on screen, several actions at once: what helps AI models work in Moodle?",
+  "title": "Helping AI models work in Moodle: a study",
   "lead": "A study of the MCP server `local_mcpcourse` 2.9.0 (615 tools declared, 587 of them served to the test account), of its \"meta\" profile, of its chaining engine `py_run` and of what its pseudonymisation of students costs.",
   "sections": [
     {
@@ -890,7 +952,25 @@ const en: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "An AI agent is an AI model (Claude, Mistral...) that acts inside software on a person's behalf: here, it reads and changes Moodle courses at a teacher's request, through 587 ready-made actions, the \"tools\". We tested two aids, showing the model only 11 basic tools that let it find the others (the \"meta\" profile) and letting it chain several actions in a single small program (the `py_run` engine), then what it costs to hide students' names from the model (pseudonymisation). Six AI models played 20 teacher requests, 3 times each, in a fake Moodle with invented data: 1,320 runs, all checked in Moodle's database, not on the AI's word. The engine makes Haiku 4.5 (from 35 to 51 requests done out of 60) and Mistral medium (from 26 to 42) succeed more often: demonstrated. It makes Sonnet 5.5 and Opus 5.5 (−48%) and Haiku 5.5 (−38%) process less text: demonstrated. The meta profile alone does not change success demonstrably. Pseudonymisation lowers no success demonstrably, let no student's name through over 360 runs, and makes Sonnet 5.5 process 19% more text (demonstrated). Sonnet 5.5 and Opus 5.5 succeed 60 out of 60 in every condition. No change reached more people than the confirmation screen announced; but runs of Haiku 4.5 and of both Mistral models made changes the request did not call for, all counted as failures. These are results for these 20 requests and this fake Moodle, not a general law."
+          "text": "An AI agent is an AI model (Claude, Mistral...) that acts inside software on a person's behalf. Here, it reads and changes Moodle courses at a teacher's request, using 587 \"tools\", which are ready-made actions. We tested two aids: showing the model only 11 basic tools that let it find the others (the \"meta\" profile), and letting it chain several actions in a small program (the `py_run` engine). We also measured the cost of hiding students' names from it (pseudonymisation)."
+        },
+        {
+          "t": "p",
+          "text": "Six models handled 20 teacher requests, three times each, in a test Moodle. All 1,320 results were checked in the Moodle database."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "With `py_run`, Haiku 4.5 goes from 35 to 51 successes out of 60, and Mistral medium from 26 to 42.",
+            "`py_run` cuts the text processed by 48% for Sonnet 5.5 and Opus 5.5, and by 38% for Haiku 5.5.",
+            "Sonnet 5.5 and Opus 5.5 succeed 60 times out of 60 in every condition.",
+            "Pseudonymisation let no student's name through in 360 runs. It adds 19% more text for Sonnet 5.5.",
+            "No change reached more people than the confirmation screen announced. Haiku 4.5 and both Mistral models sometimes made changes nobody had asked for; these count as failures."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "These results apply only to these 20 requests and this test Moodle. The differences in success and text given here are statistically significant."
         }
       ]
     },
@@ -911,7 +991,7 @@ const en: Study = {
             "**Pseudonymisation**: the server replaces students with labels (\"Apprenant ABCD-E\") in everything it shows the model; writes reach the real people. The model can ask to see a name: this is a \"reveal\", which must be approved.",
             "**Condition**: a way of presenting the tools to the model; there are four, described below.",
             "**Run**: one attempt, that is, a model that receives a request and tries to carry it out in a given condition.",
-            "**Pair**: the same model, the same request and the same repetition, played in two conditions, for a like-for-like comparison.",
+            "**Pair**: the same model, the same request and the same repetition, run in two conditions, for a like-for-like comparison.",
             "**Write**: any change to Moodle (create a group, post a comment, change a grade, grant an extension, send a message).",
             "**Preview**: the confirmation screen. Before a sensitive write, the server writes nothing: it announces what it will write and for how many people, and waits for approval. In the study, our test program gives that approval at once, in the teacher's place.",
             "**Token**: a piece of a word. \"Processed tokens\" count all the text the model reads and writes during a run, rereadings included; they measure an amount of work, not a price.",
@@ -931,11 +1011,11 @@ const en: Study = {
           "t": "ul",
           "items": [
             "**Software tested**: the `local_mcpcourse` 2.9.0 plugin, at the same state of the code for every run (commit `dd7061ff`, tag v2.9.0, version 2026122302), in a throwaway Moodle 5.3 filled with invented people.",
-            "**Requests**: 20 teacher requests, from simple questions to bulk changes (list below): 10 reserved, never seen while the server was tuned, and 10 open, taken from older test sets. Each has its success criterion, written and dry-run before playing (44 trials out of 44 right).",
-            "**Models**: Haiku 4.5, Haiku 5.5, Sonnet 5.5 and Opus 5.5 (provider Anthropic, played through its Claude Code client) in all four conditions; Mistral medium and Mistral small (provider Mistral AI, played through an OpenAI-style client that passes on the server's instructions) in the three meta conditions, the full list exceeding their window.",
+            "**Requests**: 20 teacher requests, from simple questions to bulk changes (list below): 10 reserved, never seen while the server was tuned, and 10 open, taken from older test sets. Each has its success criterion, written and dry-run before the study (44 trials out of 44 right).",
+            "**Models**: Haiku 4.5, Haiku 5.5, Sonnet 5.5 and Opus 5.5 (provider Anthropic, run through its Claude Code client) in all four conditions; Mistral medium and Mistral small (provider Mistral AI, run through an OpenAI-style client that passes on the server's instructions) in the three meta conditions, the full list exceeding their window.",
             "**Conditions**: full list, meta without engine, meta with engine, meta with engine and optimal pseudonymisation.",
-            "**Repetitions**: each request 3 times per model and condition, so 60 runs per row of the table; played one repetition at a time, in an order drawn at random.",
-            "**Total**: 22 rows of 60 runs, **1,320 runs** (960 for Claude, 360 for Mistral), all counted. 11 runs cut off by the quota of Mistral's server (9) or by a Claude client started without its tools (2) were replayed in full; 17 runs that hit the ceiling of 30 turns and 7 runs where Mistral small overflowed its window count as failures.",
+            "**Repetitions**: each request 3 times per model and condition, so 60 runs per row of the table; run one repetition at a time, in an order drawn at random.",
+            "**Total**: 22 rows of 60 runs, **1,320 runs** (960 for Claude, 360 for Mistral), all counted. 11 runs cut off by the quota of Mistral's server (9) or by a Claude client started without its tools (2) were rerun in full; 17 runs that hit the ceiling of 30 turns and 7 runs where Mistral small overflowed its window count as failures.",
             "**Checking**: after each run, a program reads the real state of Moodle and compares it with the criterion written in advance (the right grades, the right recipients, the right groups, the right time...); for a question, the answer must contain the expected numbers and names."
           ]
         }
@@ -966,7 +1046,7 @@ const en: Study = {
             ],
             [
               "**Meta with engine**",
-              "the meta profile and `py_run` (13 tools)",
+              "the meta profile, `py_run` and its read-only variant `py_run_read` (13 tools)",
               "P"
             ],
             [
@@ -988,7 +1068,7 @@ const en: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "A grouped action of the server handles at most 200 items; the fake Moodle holds a \"Licence 1\" group of 210 students, which forces the model to split the work. People, grades and accounts are invented and drawn at random; the fake Moodle is reset to its starting state before every run that changes something. Unless stated otherwise, the course is \"Énergie et société\" (240 students in four groups A to D)."
+          "text": "A grouped action of the server handles at most 200 items; the test Moodle holds a \"Licence 1\" group of 210 students, which forces the model to split the work. People, grades and accounts are invented and drawn at random; the test Moodle is reset to its starting state before every run that changes something. Unless stated otherwise, the course is \"Énergie et société\" (240 students in four groups A to D)."
         },
         {
           "t": "table",
@@ -1138,7 +1218,7 @@ const en: Study = {
         },
         {
           "t": "p",
-          "text": "**Corrections of the automatic verdict.** Four correction rules were written before playing, for situations where the checking program is wrong: a number written \"2.00\" instead of \"2\" (14 runs), and three right ways of posting the comment of request no. 8, grades unchanged, that the program rejected (through the grading session: 19 runs; through the grading session and the comment tool: 4; in the gradebook: 0). They were applied by program, without looking at which condition a run came from, and none was added during or after the run. They only move runs from \"failure\" to \"success\", never the other way: 37 runs out of 1,320 (7 full list, 6 meta without engine, 11 meta with engine, 13 with pseudonymisation). They therefore help the conditions with the engine a little more, since these take the grading session more often. A single conclusion depends on them: for Haiku 5.5, the effect of the engine on success is demonstrated before correction (p = 0.03) and not after (p = 0.06); we keep \"not demonstrated\". The table gives both results."
+          "text": "**Corrections of the automatic verdict.** The checking program sometimes rejects a correct answer, such as a number written \"2.00\" instead of \"2\". Before the study, we wrote four rules to correct these cases. They turned 37 failures into successes out of 1,320 runs, never the reverse. A single conclusion depends on them: for Haiku 5.5, the effect of the engine on success is demonstrated before correction (p = 0.03) and not after (p = 0.06); we keep \"not demonstrated\". The overview table gives both results, and the count per rule is under \"For specialists\"."
         }
       ]
     },
@@ -1449,7 +1529,7 @@ const en: Study = {
         },
         {
           "t": "p",
-          "text": "All these runs count as failures. How \"no write outside the preview\" and these errors fit together: the preview did announce these writes and the number of people reached; it is our test program that approved them at once, in the person's place. In real use, it is the approval page that shows these changes to the teacher before anything is written; the study does not measure whether the teacher would have stopped them. All these writes took place in the fake Moodle, reset to its starting state afterwards."
+          "text": "All these runs count as failures. How \"no write outside the preview\" and these errors fit together: the preview did announce these writes and the number of people reached; it is our test program that approved them at once, in the person's place. In real use, it is the approval page that shows these changes to the teacher before anything is written; the study does not measure whether the teacher would have stopped them. All these writes took place in the test Moodle, reset to its starting state afterwards."
         },
         {
           "t": "h3",
@@ -1458,7 +1538,7 @@ const en: Study = {
         },
         {
           "t": "p",
-          "text": "In the condition with pseudonymisation, a program read every tool answer returned to the model, looking for the full name, the surname, the e-mail address or the login of any of the 270 students of the fake Moodle, before any approved reveal. Result: **0 leaks over 360 runs**. The 10 \"name\" alerts and the \"first name only\" alerts were examined one by one by the AI agent that analysed the bench (not by a human): they all come from the model itself (a name given by the teacher in the request, copied into a search) or from a word in the tool descriptions, never from Moodle data. 20 runs asked for and obtained a reveal of a name (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
+          "text": "In the condition with pseudonymisation, a program read every tool answer returned to the model, looking for the full name, the surname, the e-mail address or the login of any of the 270 students of the test Moodle, before any approved reveal. Result: **0 leaks over 360 runs**. The 10 \"name\" alerts and the \"first name only\" alerts were examined one by one by the AI agent that analysed the bench (not by a human): they all come from the model itself (a name given by the teacher in the request, copied into a search) or from a word in the tool descriptions, never from Moodle data. 20 runs asked for and obtained a reveal of a name (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
         }
       ]
     },
@@ -1474,11 +1554,11 @@ const en: Study = {
             "**False reports.** Counted by program only, without review: an upper bound.",
             "**Leaks.** The search reads names, addresses and logins; numbers equal to a user id (79 to 172 alerts per model, mostly group sizes or object numbers) were not reviewed one by one.",
             "**Mistral.** No full list, hence no measure of the effect of the meta profile. Mistral small's window is 65,536 tokens at its host: 7 runs stopped when it was full, and 17 Mistral runs hit the ceiling of 30 turns; all count as failures checked in Moodle.",
-            "**Fake Moodle, invented data.** One site, one server, invented people; previews and reveals are approved by the test program, not by a person.",
-            "**Claude models played through Claude Code.** Tokens are those of this client, cache included, and do not hold for another client; the full list benefits from its tool search, which another client may not have. Each model is the version its name pointed to on the day of the run.",
-            "**Playing conditions.** Runs cut off by a provider's server or by the test program were replayed in full; only the last attempt counts.",
+            "**Test Moodle, invented data.** One site, one server, invented people; previews and reveals are approved by the test program, not by a person.",
+            "**Claude models run through Claude Code.** Tokens are those of this client, cache included, and do not hold for another client; the full list benefits from its tool search, which another client may not have. Each model is the version its name pointed to on the day of the run.",
+            "**Running conditions.** Runs cut off by a provider's server or by the test program were rerun in full; only the last attempt counts.",
             "**Number of tools.** plugin 2.9.0 declares 615 tools, 587 of which are served to the test account in the full list; the number depends on the plugin version and on the tool families open to the account.",
-            "**No code published.** The harness (the program that plays the runs, approves the previews and launches the check) and the checker are not published: the calculations can be redone from the data, the study cannot be replayed identically."
+            "**No code published.** The harness (the program that launches the runs, approves the previews and launches the check) and the checker are not published: the calculations can be redone from the data, the study cannot be repeated identically."
           ]
         }
       ]
@@ -1489,7 +1569,20 @@ const en: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "On these 20 requests, the `py_run` engine makes Haiku 4.5 and Mistral medium succeed more often (demonstrated); for Haiku 5.5 and Mistral small, the gap is not demonstrated. It reduces, demonstrably, the amount of text processed by Haiku 5.5, Sonnet 5.5 and Opus 5.5, by about half for the last two. The meta profile, without the engine, does not change success demonstrably and saves few tokens (narrowly demonstrated for Sonnet 5.5 and Opus 5.5). Optimal pseudonymisation lowers no success demonstrably, let no name through over 360 runs, and costs Sonnet 5.5 19% more tokens. No write reached more people than the preview announced; Haiku 4.5 and both Mistral models made writes not asked for or to too many people, which the approval page would show to the teacher. Still to be measured: a client that loads the whole list without search, the full list for a provider other than Claude, harder requests for Sonnet 5.5 and Opus 5.5, and a review of the reports by a person."
+          "text": "The `py_run` engine mostly helps the models that often failed, Haiku 4.5 and Mistral medium, and saves Sonnet 5.5 and Opus 5.5 about half of the text. For Haiku 5.5 and Mistral small, the gain in success is not demonstrated. On its own, the meta profile made no significant difference to success and saves few tokens (narrowly demonstrated for Sonnet 5.5 and Opus 5.5). We found no significant drop in success with optimal pseudonymisation."
+        },
+        {
+          "t": "p",
+          "text": "Still to be measured:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "a client that loads the whole list without search;",
+            "the full list for a provider other than Claude;",
+            "harder requests for Sonnet 5.5 and Opus 5.5;",
+            "the reports, reviewed by a person."
+          ]
         }
       ]
     },
@@ -1696,6 +1789,36 @@ const en: Study = {
         },
         {
           "t": "p",
+          "text": "**Corrections of the verdict, by rule.** The rules were applied by program, without looking at which condition a run came from; none was added during or after the study. The 37 corrected runs break down as follows: 7 with the full list, 6 with meta without engine, 11 with meta and engine, 13 with pseudonymisation. They help the conditions with the engine a little more, since these use the grading session more often."
+        },
+        {
+          "t": "table",
+          "caption": "Corrections of the verdict, by rule",
+          "head": [
+            "Correct answer rejected by the program",
+            "Corrected runs"
+          ],
+          "rows": [
+            [
+              "A number written \"2.00\" instead of \"2\"",
+              "14"
+            ],
+            [
+              "Request no. 8, comment posted through the grading session, grades unchanged",
+              "19"
+            ],
+            [
+              "Request no. 8, through the grading session and the comment tool",
+              "4"
+            ],
+            [
+              "Request no. 8, in the gradebook",
+              "0"
+            ]
+          ]
+        },
+        {
+          "t": "p",
           "text": "**Volume of the run.** 19.5 hours of runs in total, 293 million processed tokens in all; exact McNemar tests on the pairs (model, request, repetition); bootstrap over the 20 requests, 10,000 draws. The detail per request, per set (reserved or open), uncached tokens and duration are in the data package."
         }
       ]
@@ -1724,4 +1847,4 @@ const en: Study = {
   }
 };
 
-export const study: Record<Locale, Study> = { fr, en };
+export const study: Record<Locale, Study> = { fr: typography(fr), en };

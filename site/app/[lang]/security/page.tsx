@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
 function Locks({ lang }: { lang: 'fr' | 'en' }) {
   const labels =
     lang === 'fr'
-      ? ['Authentification', "Porte d'accès", "Familles d'outils", 'Cours ouvert', 'Droits Moodle']
+      ? ['Authentification', 'Porte d’accès', 'Familles d’outils', 'Cours ouvert', 'Droits Moodle']
       : ['Authentication', 'Access gate', 'Tool families', 'Open course', 'Moodle permissions'];
   const title = lang === 'fr' ? 'Cinq contrôles pour chaque écriture' : 'Five checks on every write';
   return (

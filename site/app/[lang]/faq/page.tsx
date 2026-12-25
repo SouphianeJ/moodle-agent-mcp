@@ -40,6 +40,15 @@ export default async function FaqPage({ params }: Props) {
                   </>
                 ) : null}
               </p>
+              {item.points ? (
+                <ul>
+                  {item.points.map((p) => (
+                    <li key={p}>
+                      <Rich text={p} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </details>
           ))}
         </div>

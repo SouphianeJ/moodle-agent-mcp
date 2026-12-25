@@ -46,6 +46,7 @@ export default async function StudyPage({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = study[lang];
   const d = t.data;
+  const colon = lang === 'fr' ? '\u00a0: ' : ': ';
   const base = `/etude/${d.file}`;
   return (
     <>
@@ -82,10 +83,14 @@ export default async function StudyPage({ params }: Props) {
                 <code>{d.file}</code>
               </li>
               <li>
-                {d.sizeLabel} : {d.size}
+                {d.sizeLabel}
+                {colon}
+                {d.size}
               </li>
               <li>
-                {d.shaLabel} : <code style={{ wordBreak: 'break-all' }}>{d.sha}</code> (<a href={`${base}.sha256`}>{d.shaFileLabel}</a>)
+                {d.shaLabel}
+                {colon}
+                <code style={{ wordBreak: 'break-all' }}>{d.sha}</code> (<a href={`${base}.sha256`}>{d.shaFileLabel}</a>)
               </li>
             </ul>
             <h3 style={{ marginTop: 28 }}>{d.contentTitle}</h3>

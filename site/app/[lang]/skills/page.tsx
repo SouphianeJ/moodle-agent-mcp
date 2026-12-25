@@ -71,7 +71,7 @@ export default async function SkillsPage({ params }: Props) {
                   ))}
                 </ol>
                 <p className="sources">
-                  {lang === 'fr' ? 'Sources :' : 'Sources:'}{' '}
+                  {lang === 'fr' ? 'Sources\u00a0:' : 'Sources:'}{' '}
                   {p.sources.map((s, i) => (
                     <span key={s.url}>
                       {i > 0 && ' · '}
@@ -96,7 +96,7 @@ export default async function SkillsPage({ params }: Props) {
               <p className="card-muted">{t.licence}</p>
             </div>
             <pre className="terminal">
-              <code>{`# Claude Code\n/plugin marketplace add SouphianeJ/moodle-agent-mcp\n/plugin install moodle-agent-mcp@moodle-agent-mcp\n\n# ${lang === 'fr' ? 'Mettre à jour depuis le plugin' : 'Refresh from the plugin'}\nscripts/sync-skills.sh ../local_mcpcourse\nscripts/build-skill-zips.sh`}</code>
+              <code>{`# Claude Code\n/plugin marketplace add SouphianeJ/moodle-agent-mcp\n/plugin install moodle-agent-mcp@moodle-agent-mcp`}</code>
             </pre>
           </div>
         </section>

@@ -69,7 +69,7 @@ export default async function ApprovalPage({ params }: Props) {
           <p className="notice" role="note" style={{ marginTop: 28 }}>
             <Info />
             <span>
-              {t.note} <Link href={href(lang, 'security')}>{nav.security}</Link>
+              {t.note} <Link href={href(lang, 'security')}>{nav.security}</Link>.
             </span>
           </p>
         </div>

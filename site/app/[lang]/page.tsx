@@ -107,12 +107,6 @@ export default async function Home({ params }: Props) {
           <div className="section-head">
             <h2 id="chat">{t.demo.title}</h2>
             <p className="lead">{t.demo.lead}</p>
-            <p className="chat-aside">
-              <svg viewBox="0 0 60 40" fill="none" aria-hidden="true">
-                <path d="M4 34C14 14 30 6 52 8M44 2l9 6-8 8" />
-              </svg>
-              {t.aside}
-            </p>
           </div>
           <div className="hero-chat">
             <Conversation t={t.demo} />

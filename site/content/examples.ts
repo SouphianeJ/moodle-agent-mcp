@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { typography } from '@/lib/typography';
 import type { Example } from './types';
 
 /**
@@ -6,7 +7,7 @@ import type { Example } from './types';
  * the defaults and the guards come from that plan. Courses, people and figures are invented.
  */
 export const examples: Record<Locale, Example[]> = {
-  fr: [
+  fr: typography([
     {
       id: 'build',
       persona: 'Enseignant, licence de gestion',
@@ -51,7 +52,7 @@ export const examples: Record<Locale, Example[]> = {
       result: [
         '« 6 élèves n’ont pas rendu. Relance envoyée aux 6 après votre accord. Prolongation jusqu’au 21 accordée à 2 élèves, visible dans la liste des prolongations du devoir. »',
       ],
-      guard: 'Un message envoyé ne se reprend pas : vous relisez la liste et le texte dans Moodle, puis vous approuvez d’un clic.',
+      guard: 'Un message envoyé ne peut pas être rappelé : vous relisez la liste et le texte dans Moodle, puis vous approuvez d’un clic.',
     },
     {
       id: 'session',
@@ -75,7 +76,7 @@ export const examples: Record<Locale, Example[]> = {
       request: 'Notre disque se remplit. Qu’est-ce qui prend de la place, et que peut-on libérer sans risque ?',
       plan: [
         'Lit l’inventaire nocturne du stockage : volumes du site, cours les plus lourds, cours inactifs (en écartant les cours masqués, qui peuvent être des modèles).',
-        'Propose de supprimer d’abord les sauvegardes les plus anciennes, en gardant la plus récente de chaque cours, avec l’espace réellement récupérable.',
+        'Propose de supprimer d’abord les sauvegardes les plus anciennes, en gardant la plus récente de chaque cours, avec l’espace récupérable.',
         'Supprime par lots, chacun après un aperçu que vous confirmez.',
       ],
       result: [
@@ -158,7 +159,7 @@ export const examples: Record<Locale, Example[]> = {
       ],
       guard: 'Le retour le plus petit possible d’abord ; une restauration plus large demande une confirmation explicite.',
     },
-  ],
+  ]),
   en: [
     {
       id: 'build',
@@ -217,7 +218,7 @@ export const examples: Record<Locale, Example[]> = {
         'Enrols the trainees through a cohort, creates the group of the session, then posts the welcome announcement last, once you approve it in Moodle.',
       ],
       result: [
-        '"The session is open: course created with its dates, 9 accounts created and 3 found, 12 trainees enrolled as students, group "March" created. The welcome announcement is in the announcements forum."',
+        '"The session is open: course created with its dates, 9 accounts created and 3 found, 12 trainees enrolled as students, group ‘March’ created. The welcome announcement is in the announcements forum."',
       ],
       guard: 'One step at a time, each result read before the next; created accounts cannot be undone, hence the preview.',
     },
@@ -228,7 +229,7 @@ export const examples: Record<Locale, Example[]> = {
       request: 'Our disk is filling up. What takes the space, and what can we free safely?',
       plan: [
         'Reads the nightly storage inventory: site volumes, heaviest courses, inactive courses (leaving hidden ones aside: they may be templates).',
-        'Proposes to delete the oldest backups first, keeping the latest of each course, with the space that can really be reclaimed.',
+        'Proposes to delete the oldest backups first, keeping the latest of each course, with the space that can be reclaimed.',
         'Deletes in batches, each after a preview you confirm.',
       ],
       result: [
@@ -247,7 +248,7 @@ export const examples: Record<Locale, Example[]> = {
         'Adds the time override of the group, then reads the questions and the settings back.',
       ],
       result: [
-        '"The exam is ready and hidden, with 20 questions and 90 minutes. The "Extra time" group has 2 hours. Preview it before you open it to students."',
+        '"The exam is ready and hidden, with 20 questions and 90 minutes. The ‘Extra time’ group has 2 hours. Preview it before you open it to students."',
       ],
       guard: 'Exam settings (review closed during the attempt, a single attempt) change only on your explicit request.',
     },
@@ -258,7 +259,7 @@ export const examples: Record<Locale, Example[]> = {
       request: 'How did the chapter 3 quiz go? What should I teach again?',
       plan: [
         'Reads the quiz statistics: facility and discrimination of each question.',
-        'Reads the answers to the failed questions to find the common mistakes.',
+        'Reads the answers to the questions most students got wrong to find the common mistakes.',
         'Checks who did not take the quiz, without contacting anyone.',
       ],
       result: [
@@ -274,7 +275,7 @@ export const examples: Record<Locale, Example[]> = {
       plan: [
         'Computes the preview: every date of the course and its activities with its new value.',
         'Shows you the preview and waits for your agreement.',
-        'Applies the shift with the fingerprint of the preview; if a date changed in between, nothing is written.',
+        'Applies the shift with the fingerprint of the preview; if a date has changed since the preview, nothing is written.',
       ],
       result: [
         '"Every date is now 7 days later: the course start, 9 assignment due dates and 4 quiz openings. Empty dates stay empty. The shift can be undone."',

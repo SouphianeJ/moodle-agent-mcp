@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { typography } from '@/lib/typography';
 import type { Table } from './types';
 
 /** Public API prices, in US dollars per million tokens, as published on 25 December 2026. */
@@ -62,10 +63,10 @@ export function getPricing(lang: Locale): Pricing {
   const c = cost(sonnet, demoSession);
   const row = (p: Price) => [p.model, ...[p.input, p.write5m, p.write1h, p.read, p.output].map((v) => usd(v, Number.isInteger(v * 100) ? 2 : 3))];
   if (fr) {
-    return {
-      title: 'Ce que représentent ces jetons en dollars',
+    return typography({
+      title: 'Ce que représentent ces tokens en dollars',
       lead:
-        'Les chiffres de cette page sont des jetons. Pour s’en faire une idée, voici les prix publics de l’API, par million de jetons. Avec un abonnement Claude (Pro, Max, Team…), on ne paie pas au jeton : l’usage entre dans les limites de l’abonnement.',
+        'Les chiffres de cette page sont des tokens (des morceaux de mots). Pour s’en faire une idée, voici les prix publics de l’API, par million de tokens. Avec un abonnement Claude (Pro, Max, Team…), on ne paie pas au token : l’usage entre dans les limites de l’abonnement.',
       table: {
         head: ['Modèle', 'Entrée nouvelle', 'Écriture en cache (5 min)', 'Écriture en cache (1 h)', 'Relecture du cache', 'Sortie'],
         rows: prices.map(row),
@@ -76,12 +77,12 @@ export function getPricing(lang: Locale): Pricing {
       ],
       exampleTitle: 'Un exemple : la démonstration « Un cours en une demande »',
       example: [
-        `Session ${demoSession.model} : ${num(demoSession.cacheRead)} jetons relus en cache, ${num(demoSession.cacheWrite)} écrits en cache, ${num(demoSession.input)} en entrée, ${num(demoSession.output)} en sortie.`,
+        `Session ${demoSession.model} : ${num(demoSession.cacheRead)} tokens relus en cache, ${num(demoSession.cacheWrite)} écrits en cache, ${num(demoSession.input)} en entrée, ${num(demoSession.output)} en sortie.`,
         `Au tarif public de l’API, cela fait de ${usd(c.low)} à ${usd(c.high)} selon que le cache est écrit au tarif de 5 minutes ou d’une heure.`,
-        `Les relectures du cache, ${readPct}${nbsp}% des jetons, comptent pour environ ${usd(c.reads)}.`,
+        `Les relectures du cache, ${readPct}${nbsp}% des tokens, comptent pour environ ${usd(c.reads)}.`,
       ],
       linkFaq: 'Voir aussi « Combien ça coûte ? » dans la FAQ',
-    };
+    });
   }
   return {
     title: 'What these tokens come to in dollars',
@@ -99,7 +100,7 @@ export function getPricing(lang: Locale): Pricing {
     example: [
       `${demoSession.model} session: ${num(demoSession.cacheRead)} tokens read from the cache, ${num(demoSession.cacheWrite)} written to the cache, ${num(demoSession.input)} input, ${num(demoSession.output)} output.`,
       `At the public API price, that comes to ${usd(c.low)} to ${usd(c.high)}, depending on whether the cache is written at the 5-minute or the 1-hour rate.`,
-      `The cache reads, ${readPct} % of the tokens, account for about ${usd(c.reads)}.`,
+      `The cache reads, ${readPct}% of the tokens, account for about ${usd(c.reads)}.`,
     ],
     linkFaq: 'See also “How much does it cost?” in the FAQ',
   };

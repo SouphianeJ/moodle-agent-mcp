@@ -21,7 +21,8 @@ export default async function ExamplesPage({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = getDict(lang).examples;
   const [open, close] = lang === 'fr' ? ['«\u00a0', '\u00a0»'] : ['“', '”'];
-  const colon = lang === 'fr' ? ' : ' : ': ';
+  const colon = lang === 'fr' ? '\u00a0: ' : ': ';
+  const percent = lang === 'fr' ? '\u00a0%' : '%';
   const m = measured[lang];
   const d = getDict(lang).demos;
   const titles = new Map(scenarioFamilies(lang).flatMap((f) => f.scenarios.map((s) => [s.slug, s.title] as const)));
@@ -81,7 +82,8 @@ export default async function ExamplesPage({ params }: Props) {
                   </div>
                 </dl>
                 <p className="haiku-fig">
-                  {r.cachePct} % {m.cacheRead} · {tokens(r.output, lang)} {m.produced}
+                  {r.cachePct}
+                  {percent} {m.cacheRead} · {tokens(r.output, lang)} {m.produced}
                 </p>
               </article>
             ))}

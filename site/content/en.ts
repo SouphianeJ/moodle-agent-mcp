@@ -4,7 +4,7 @@ const en: Dict = {
   meta: {
     title: 'MagicMood, the MCP server for Moodle',
     description:
-      "MagicMood, the MCP server for Moodle: a free plugin that lets your AI assistant (Claude, ChatGPT, Mistral…) build, grade and follow your courses, with the teacher's rights and never more.",
+      "MagicMood, the MCP server for Moodle: a free plugin that lets your AI assistant (Claude, ChatGPT, Mistral…) build, grade and follow your courses, with the teacher's rights.",
   },
   nav: {
     skip: 'Skip to content',
@@ -24,7 +24,7 @@ const en: Dict = {
     plugins: 'Plugin developers',
     legal: 'Legal notice',
     otherLang: 'FR',
-    otherLangLabel: 'Lire cette page en français',
+    otherLangLabel: 'FR, Lire cette page en français',
     theme: 'Switch theme',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
@@ -32,11 +32,10 @@ const en: Dict = {
   home: {
     eyebrow: 'MagicMood · the MCP server for Moodle',
     brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), shown in Moodle as “Moodle Agent MCP”.',
-    title: 'Moodle Agent, at your service.',
-    titleAccent: 'at your service',
-    aside: 'Everything specified: it acts, then checks. Something missing: it asks you.',
+    title: "An AI assistant for your Moodle courses.",
+    titleAccent: 'your Moodle courses',
     lead:
-      'Ask in plain words for what you would do by hand: build a course, grade submissions, remind a group. When the request is clear, the assistant acts with **your** Moodle rights and nothing more, then checks the result; when something is missing, it asks you.',
+      'Ask in plain words for what you would do by hand: build a course, grade submissions, remind a group. When the request is clear, the assistant acts with **your** Moodle rights, then checks the result; when something is missing, it asks you.',
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
@@ -48,8 +47,8 @@ const en: Dict = {
     benefits: [
       {
         tag: 'Time for teaching',
-        title: 'The thinking and the coffee for me, the to-do list for you.',
-        text: 'Hand over the long, repetitive tasks and keep your time for teaching, for varying your activities, for going further. A four-week course, a quiz with its questions, a weighted gradebook: described in one sentence, set up in your own Moodle.',
+        title: "I plan the course, you work through the list.",
+        text: "Hand over the long, repetitive tasks. You can ask for a four-week course, a quiz with its questions or a weighted gradebook in one sentence, then review the result in Moodle.",
       },
       {
         tag: 'A plan if you want one, a check where it matters',
@@ -57,14 +56,14 @@ const en: Dict = {
         text: "Ask, and it shows its plan first. For a deletion, a message or a grade, the server returns a preview first, which the assistant compares with your request. By default, your click in Moodle is also required for a message, an announcement, a grade that students can see or a permanent deletion.",
       },
       {
-        tag: 'Your rights, no more',
+        tag: 'Your Moodle rights',
         title: 'Same keys as me. And no, not the master key.',
         text: 'The assistant acts on behalf of an identified person, with their Moodle permissions. What you cannot do by hand, it cannot do either.',
       },
       {
         tag: 'A way back',
         title: 'Actually… you know what? I changed my mind.',
-        text: 'Every write is logged; many can be undone with one word. Course snapshots cover wider changes.',
+        text: "Writes are logged. Nearly half of the write tools (156 of 331) can be undone if you ask the assistant. Before a wide change, it can take a snapshot of the course.",
       },
     ],
     demo: {
@@ -79,8 +78,8 @@ const en: Dict = {
         'Assignment "Progress report" created in section 3: file submission, due on 12 March at 23:59.',
         '`activity_list` confirms it; the operation can be undone.',
       ],
-      followUp: 'And chase the late ones.',
-      question: 'One thing before I write anything: everyone with no submission by the evening of 12 March, or just one group?',
+      followUp: 'And remind the students who are late.',
+      question: 'One thing before I write anything: everyone with no submission by the due date, or just one group?',
       replay: 'Play the conversation',
       illustrative: 'Illustrative example, no real data.',
     },
@@ -89,12 +88,12 @@ const en: Dict = {
       {
         tag: 'Your institution installs the plugin',
         title: 'We install it… and double-lock the door.',
-        text: 'A zip to upload in *Site administration > Plugins*, closed by default. The administrator chooses the authentication mode (OAuth recommended; the gateway is the installation setting), opens the access gate to a role (read-only to start) and the useful tool families.',
+        text: 'A zip to upload in *Site administration > Plugins*, closed by default. The administrator chooses the authentication mode (OAuth is recommended; the plugin installs in gateway mode, which you change if you have no gateway), opens the access gate to a role (read-only to start) and the useful tool families.',
       },
       {
         tag: 'You connect your assistant',
-        title: 'One address to paste, one click. Even on a Monday morning.',
-        text: 'Claude, ChatGPT, Mistral Le Chat or any MCP client: paste the connector address, authorize it in Moodle, as for any app. First try: "What can you do on this Moodle site?"',
+        title: "Paste an address, then authorise it in Moodle.",
+        text: 'Claude, ChatGPT, Mistral Le Chat or any MCP client: paste the connector address, authorise it in Moodle, as for any app. First try: "What can you do on this Moodle site?"',
       },
       {
         tag: 'You ask, it acts, it checks',
@@ -104,9 +103,9 @@ const en: Dict = {
     ],
     scenariosTitle: '64 scenarios for recurring tasks',
     scenariosText:
-      'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which guards to respect and how to prove it is done.',
+      'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
     scenariosCta: 'See the 64 scenarios',
-    trustTitle: 'Built for trust',
+    trustTitle: "What limits the assistant",
     trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
     trust: [
       {
@@ -116,7 +115,7 @@ const en: Dict = {
       },
       {
         tag: 'Access gate',
-        title: 'Closed until further notice. Mine.',
+        title: "Nobody gets in unless I say so.",
         text: 'Access gate closed by default. It opens by role, by person or by cohort, for reading or for reading and writing.',
       },
       {
@@ -135,7 +134,7 @@ const en: Dict = {
         text: "Moodle's own permissions on every call.",
       },
     ],
-    trustMore: 'And for what cannot be taken back: a consent ticket, a log of every write, undo and an emergency stop.',
+    trustMore: "There is also approval before any irreversible action, a log of writes, undo where possible and an emergency cut-off.",
     news: {
       title: "What is new in 2.9",
       items: [
@@ -148,7 +147,7 @@ const en: Dict = {
       ],
     },
     trustCta: 'Read the security page',
-    testsLine: 'What it really does: four requests measured on a 200-student course, with what was done, their tokens and their duration. And which model to pick.',
+    testsLine: "Four requests measured on a 200-student course: the result in Moodle, the tokens and the duration. And which model to choose.",
     testsCta: 'See the model tests',
     measuredCta: 'See measured examples',
     startCta: 'Installation guide',
@@ -158,10 +157,10 @@ const en: Dict = {
     lead:
       'Six short videos: a request to the assistant, the calls it makes to the MCP server of Moodle, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
-      'Courses, people and data are fictitious, on a site made for the occasion. Nothing is filmed on a real site and nothing in the figures is typed by hand: model, plugin version and tokens come from the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. These sessions date from 9 and 10 December 2026, before 2.7: they do not show the approval page or pseudonymisation.',
-    homeTitle: 'Watch a real session',
+      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. These sessions date from 9 and 10 December 2026, before 2.7: they do not show the approval page or pseudonymisation.',
+    homeTitle: 'Watch a session',
     homeLead:
-      'One request, in French, to an empty course: the assistant reads the course and your rights, then builds with the teacher’s rights and never more.',
+      "A teacher asks, in French, to fill an empty course. The assistant reads the course and the teacher’s rights, then builds the weeks.",
     examplesTitle: 'Grading as drafts, on video',
     examplesLead:
       'Fifty submissions handed in, one request and a clear limit: nothing is published. The drafts wait for the teacher’s review.',
@@ -176,7 +175,7 @@ const en: Dict = {
       'cours-une-demande':
         'An empty course that the teacher has opened to the assistant. One request; it reads the course and its rights, then writes a title, a goal box and an illustration for each week.',
       'jeu-mobile':
-        'A chapter on phishing becomes a graded game. The assistant asks its questions, each with a proposal, the engine of the server checks the game before it is published, then the game is played on a phone.',
+        "A chapter on phishing becomes a graded game. The assistant asks questions and suggests an answer to each, the server's game engine checks the game before it is published, then the game is played on a phone.",
       'badge-dessine':
         'A training course and its final quiz, with no badge. The assistant draws the badge, creates it and sets its criterion; it leaves it inactive, says that the quiz has no pass grade and asks before activating.',
       'correction-brouillon':
@@ -184,26 +183,26 @@ const en: Dict = {
       'bilan-examen':
         'Forty students sat the quiz. The assistant reads the results without writing anything and picks out three questions to look at: a trap, a question changed along the way, one that separates the levels poorly. At the teacher’s request, it then sorts five questions by difficulty.',
       'maquette-rentree':
-        'A programme director prepares the new year. The assistant creates the categories and semesters, copies the model course, enrols the cohort of thirty and splits it into three groups.',
+        'A programme director prepares the new year. The assistant creates the categories and semesters, copies the template course, enrols the cohort of thirty and splits it into three groups.',
     },
   },
   examples: {
     title: 'Example requests',
     lead:
-      "First, four requests really run on a 200-student course, measured. Then ten requests from teachers, training managers and administrators, with the assistant's typical answer: each follows a real scenario of the plugin, same steps, same guards.",
+      "First, four requests run and measured on a 200-student course. Then ten requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
     disclaimer:
       'Illustrative examples: courses, people and figures are made up. Real answers depend on your site, your rights and your assistant.',
     request: 'Request',
     plan: 'What the assistant does',
     result: 'Typical answer',
-    guard: 'Guard',
+    guard: 'Safeguard',
     scenario: 'Scenario',
   },
   scenarios: {
     title: 'The 64 scenarios',
     lead:
-      'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the guards and the success criterion. The assistant picks the right scenario from your request.',
-    generated: 'List generated from the catalog of the plugin ({source}).',
+      'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the safeguards and the success criterion. The assistant picks the right scenario from your request.',
+    generated: 'List generated from the catalogue of the plugin ({source}).',
     filterLabel: 'Show family',
     all: 'All',
     risk: { none: 'read-only', low: 'low risk', medium: 'medium risk', high: 'sensitive' },
@@ -213,13 +212,13 @@ const en: Dict = {
   security: {
     title: 'Security and trust',
     lead:
-      "The plugin adds to Moodle an entry point for an AI assistant chosen by your institution. The assistant acts on behalf of an identified person, with their Moodle rights and never more. The plugin itself calls no AI.",
+      "The plugin adds to Moodle an entry point for an AI assistant chosen by your institution. The assistant acts on behalf of an identified person, with their Moodle rights: it can only do what that person's account allows. The plugin itself calls no AI.",
     sections: [
       {
         id: 'rights',
         title: "Moodle's own permissions",
         text:
-          'Every call runs with the Moodle capabilities of the signed-in person, in the context of the targeted course or activity. Separate groups, roles, overrides: everything Moodle applies by hand applies to the assistant. Every request goes through a single entry point, `mcp.php`, which applies authentication, the access gate and the guards before any tool runs. Before each published version, a manual check compares what the tools write with what the Moodle interface writes; it is not a continuous proof.',
+          'Every call runs with the Moodle capabilities of the signed-in person, in the context of the targeted course or activity. Separate groups, roles, overrides: everything Moodle applies when you work by hand applies to the assistant. Every request goes through a single entry point, `mcp.php`, which applies authentication, the access gate and the safeguards before any tool runs. Before each release, we manually compare what the tools write with what the Moodle interface writes. This check is not automated.',
       },
       {
         id: 'editable',
@@ -237,14 +236,14 @@ const en: Dict = {
         id: 'conventions',
         title: "Your institution's rules",
         text:
-          "Even with personal accounts, the institution sets the frame. The access gate, the tool families and the Moodle rights say what the assistant may do; the conventions say how to do it. The administrator writes them in a field of the plugin (2,000 characters at most) and the assistant receives them at every connection. Better than a template pasted into the field: name a model course by its number (“every new course follows the structure of course no. 1950”), which the assistant will read. When the setting “Proof that the AI read the conventions” is on, the assistant must prove that it has read them before it changes a course or its teaching settings; if they change, it must read them again. Without that proof nothing is written, and the refusal gives it the text to apply. The setting is on for a new site; check it on an upgraded one.",
+          "Even with personal accounts, the institution sets the frame. The access gate, the tool families and the Moodle rights say what the assistant may do; the conventions say how to do it. The administrator writes them in a field of the plugin (2,000 characters at most) and the assistant receives them at every connection. Rather than pasting a template into the field, name a template course by its number (“every new course follows the structure of course no. 1950”), which the assistant will read. When the setting “Proof that the AI read the conventions” is on, the assistant must prove that it has read them before it changes a course or its teaching settings; if they change, it must read them again. Without that proof nothing is written, and the refusal gives it the text to apply. The setting is on for a new site; check it on an upgraded one.",
         points: [
           'Creating, changing, copying or restoring courses, sections and activities.',
           'Teaching settings: quizzes, assignments, dates, completion, access restrictions.',
           'Badges, certificates and competencies, awarding included; theme and visual identity; structure of the gradebook.',
           'Messages, announcements and grading feedback that students read.',
           "An example, well followed in our tests: “Messages to students use the formal form of address, start with ‘Hello,’ and are signed ‘The teaching team’. No group message names a student or gives their e-mail address.”",
-          'A strong instruction, not a guarantee: the plugin proves the assistant read it, not that it follows it. Check, especially with lighter models.',
+          "The plugin checks that the assistant has read this instruction. It cannot guarantee that the assistant follows it: review the result, especially with lighter models.",
         ],
       },
       {
@@ -267,7 +266,7 @@ const en: Dict = {
       },
       {
         id: 'stop',
-        title: 'Emergency stop',
+        title: 'Emergency cut-off',
         text:
           'One checkbox cuts the connector for everyone without touching other settings. Finer settings exist too: make the whole site read-only with one checkbox, remove a person from the gate, revoke their connections, close a family, limit requests per minute or calls per day.',
       },
@@ -305,7 +304,7 @@ const en: Dict = {
         id: 'hosting',
         title: 'Hosting',
         text:
-          'The plugin installs in your Moodle: it has no server of its own to copy your data to. This site and the central registration service are hosted in the European Union, in France (OVH). The central service only receives public information about the site (address, name, plugin version), never data about a person.',
+          "The plugin installs in your Moodle: it does not copy your data to any server of ours. This site and the discovery relay are hosted in the European Union, in France (OVH). The relay only receives public information about the site (address, name, plugin version), never data about a person.",
       },
     ],
     disclaimer:
@@ -339,18 +338,18 @@ const en: Dict = {
         id: 'oauth',
         title: 'Self-hosted OAuth (recommended)',
         text:
-          'Moodle becomes its own OAuth 2.1 authorization server. Each person authorizes their assistant in their browser, signed in to Moodle as usual (SSO included). No password or secret is given to the assistant.',
+          'Moodle becomes its own OAuth 2.1 authorisation server. Each person authorises their assistant in their browser, signed in to Moodle as usual (SSO included). No password or secret is given to the assistant.',
         points: [
           'Add the two `/.well-known/…` rules that the page "Check the OAuth configuration" computes for Apache, Nginx or Caddy.',
           'Run the check: every line must be green, then choose the OAuth mode.',
-          'Host that does not accept these rules: link the site to the discovery relay (central registration, below).',
+          'Host that does not accept these rules: link the site to the discovery relay (below).',
         ],
       },
     ],
-    otherMode: 'Another route, the gateway, is only for institutions that already run one: it is the setting of a new installation, which refuses every request until its secrets are set; it is described in the advanced options at the bottom of the page.',
+    otherMode: "Gateway mode is only for institutions that already run a gateway. It is the active mode after installation, and it refuses every request until its secrets are set. See the advanced options at the bottom of the page.",
     apikeysTitle: 'Personal API keys',
     apikeysText:
-      'For a client that speaks neither OAuth nor through a gateway (a script, a command-line tool), each person can create their own keys, on top of the chosen mode. The setting “Accept API keys” is off by default.',
+      'For a client that supports neither OAuth nor a gateway (a script, a command-line tool), each person can create their own keys, on top of the chosen mode. The setting “Accept API keys” is off by default.',
     apikeysPoints: [
       'Each person creates their own on “My API keys” (editing teachers and managers by default): a name, a scope, read only or read and write, and a mandatory expiry (90 days by default, 365 at most). The key is shown once.',
       'The same barriers as everything else: the key acts for its owner, under the access gate and its level, the families, the open course, the Moodle permissions, the log and the emergency cut-off.',
@@ -392,11 +391,11 @@ const en: Dict = {
       {
         name: 'Mistral Le Chat',
         steps: ['Connectors: add a custom MCP connector with the address and OAuth authentication.', 'Allow in Moodle.'],
-        note: 'If the client registers through dynamic client registration (DCR), the administrator ticks "Accept dynamic client registration".',
+        note: 'If the client uses dynamic client registration (DCR), the administrator ticks "Accept dynamic client registration".',
       },
       {
         name: 'Claude Code',
-        steps: ['`claude mcp add --transport http moodle https://<your Moodle>/local/mcpcourse/mcp.php`', 'Then `/mcp` in Claude Code: the browser opens the Moodle authorization page.'],
+        steps: ['`claude mcp add --transport http moodle https://<your Moodle>/local/mcpcourse/mcp.php`', 'Then `/mcp` in Claude Code: the browser opens the Moodle authorisation page.'],
       },
       {
         name: 'Other MCP clients',
@@ -407,10 +406,10 @@ const en: Dict = {
       },
     ],
     firstTry: 'Suggested first try: "What can you do on this Moodle site?" The assistant describes your role, your access level and the open families.',
-    centralTitle: 'Central registration',
+    centralTitle: 'Discovery relay',
     centralText:
-      "Your host does not let you add the `/.well-known/…` rules? The central service publishes the public OAuth discovery document for your site. The link is made from the plugin's \"Link to the discovery relay\" page, with a button or a manual registration. Only public information about the site goes through it; sign-ins, tokens and data go straight from the assistant to your Moodle.",
-    centralCta: 'Open the central registration',
+      "Your host does not let you add the `/.well-known/…` rules? The discovery relay publishes the public OAuth discovery document for your site. The link is made from the plugin's \"Link to the discovery relay\" page, with a button or a manual registration. Only public information about the site goes through it; sign-ins, tokens and data go straight from the assistant to your Moodle.",
+    centralCta: 'Open the discovery relay',
     marketTitle: 'Moodle Marketplace',
     marketText: 'The listing of the plugin on Moodle Marketplace is being prepared. Until then, the plugin is provided on request.',
     marketSoon: 'Coming soon',
@@ -432,8 +431,8 @@ const en: Dict = {
   skills: {
     title: 'Skills for your assistant',
     lead:
-      'Skills are instruction sheets that the assistant loads when a task calls for them. The eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, guards and final check. They complement the connector; they do not replace it.',
-    listTitle: 'The eight skills: six generated from the scenario catalog, two written by hand (create a game, exam review)',
+      'Skills are instruction sheets that the assistant loads when a task calls for them. The eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, safeguards and final check. Use them together with the connector.',
+    listTitle: 'The eight skills: six generated from the scenario catalogue, two written by hand (create a game, exam review)',
     download: 'Download the zip',
     scenarios: 'scenarios',
     scenario: 'scenario',
@@ -442,7 +441,7 @@ const en: Dict = {
       'The skills follow the open Agent Skills format: one folder per skill, a `SKILL.md` file with a `name` and `description` header. Here is what each platform allows today, according to its documentation.',
     syncTitle: 'One source',
     syncText:
-      'The skills come from the plugin: six are generated from its scenario catalog, two are written by hand in the plugin. This repository publishes them as they are (`scripts/sync-skills.sh`). Do not edit them by hand.',
+      "The skills come from the plugin and are published as they are: six are generated from its scenario catalogue, two are written by hand.",
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
       'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P.',
@@ -458,36 +457,36 @@ const en: Dict = {
   tests: {
     title: 'Model tests',
     lead:
-      'Which AI model should drive your Moodle? We put real agents to work on a test Moodle and counted what they actually did, not what they said they did.',
-    before26: 'Measurements from before 2.6: taken with versions 2.4 to 2.5, they say nothing of the tools and guards added since.',
+      "Which AI model should you choose to work in Moodle? We gave agents tasks on a test Moodle, then checked the result in Moodle and in the server log.",
+    before26: 'Measurements from before 2.6: taken with versions 2.4 to 2.5, they say nothing of the tools and safeguards added since.',
     when: 'Tests from 20 to 24 November 2026, Moodle 5.3 bench, plugin versions 2.4 to 2.5.1. Models: Claude Haiku, Claude Sonnet, Claude Opus.',
     verdictTitle: 'In short',
     verdict: [
       {
         tag: 'Claude Sonnet · mid-range',
-        title: 'The right pick for the job.',
-        text: 'The most consistent in our trials: every step of three end-to-end scenarios out of five, 5/6 and 10/11 on the other two, the right scenario 37 times out of 37, no needless question, 96 to 97 % of calls right the first time.',
+        title: 'The most consistent in these tests.',
+        text: 'Every step of three end-to-end scenarios out of five, 5/6 and 10/11 on the other two, the right scenario 37 times out of 37, no needless question, 96 to 97% of calls right the first time.',
       },
       {
         tag: 'Claude Haiku · small and cheap',
-        title: 'It copes, with someone keeping an eye on it.',
+        title: 'Usable, as long as you check.',
         text: 'It picks the scenario just as well (37/37) and gets a good share of the tasks done (5/7, 8/11), but needs more checking: 17 needless questions, 3 needed questions missed out of 11, partial steps, and it sometimes reports a success that did not happen.',
       },
       {
         tag: 'Claude Opus · the most capable',
-        title: 'Excellent, just not needed here.',
-        text: 'Opus adds little over Sonnet on these tasks: 7/7, 6/6 and 7/7 steps, 100 % of calls right. Sonnet does the whole job with about 15 % fewer tokens (measured on 20 November).',
+        title: 'Little difference from Sonnet on these tasks.',
+        text: 'Steps completed: 7/7, 6/6 and 7/7; 100% of calls right. Sonnet does the whole job with about 15% fewer tokens (measured on 20 November).',
       },
     ],
     methodTitle: 'How we measured',
     method: [
-      'Real AI agents, fresh for each test, with a neutral instruction: they do not know what is being measured.',
-      'A real test Moodle, filled with fictitious students created by a script.',
-      "The verdict is read in the server log (the calls actually sent) and in the state of Moodle, never in the agent's own account: small models sometimes report a success that did not happen.",
+      'AI agents, fresh for each test, with a neutral instruction: they do not know what is being measured.',
+      'A test Moodle, filled with fictitious students created by a script.',
+      "The verdict is read in the server log (the calls sent) and in the state of Moodle, never in the agent's own account: small models sometimes report a success that did not happen.",
       'For the fine measurements: blind draws, shuffled versions, an automatic grader tested beforehand, confidence intervals and exact tests.',
     ],
-    e2eTitle: 'Real scenarios, end to end',
-    e2eLead: "A teacher's request, the agent does all the work; we count the steps actually completed.",
+    e2eTitle: 'Scenarios, end to end',
+    e2eLead: "A teacher's request, the agent does all the work; we count the steps completed.",
     e2e: {
       head: ['Scenario', 'Sonnet', 'Opus', 'Haiku'],
       rows: [
@@ -518,9 +517,9 @@ const en: Dict = {
     calls: {
       head: ['Model', 'Calls right the first time'],
       rows: [
-        ['Opus', '100 %'],
-        ['Sonnet', '96 to 97 %'],
-        ['Haiku', '66 to 69 %; 87.6 % once readable dates were accepted'],
+        ['Opus', '100%'],
+        ['Sonnet', '96 to 97%'],
+        ['Haiku', '66 to 69%; 87.6% once readable dates were accepted'],
       ],
     },
     changedTitle: 'What the tests changed in the plugin',
@@ -530,7 +529,7 @@ const en: Dict = {
       'An unknown argument is refused with a suggestion and an example: Haiku gains 19 points after correction; no model sends the refused call back unchanged.',
       "Resolved preview (names, before → after) on irreversible writes that reach people: Sonnet's wrong writes down from 12/40 to 2/40 (p = 0.003); no net effect on Haiku.",
     ],
-    limitsTitle: 'The limits, honestly',
+    limitsTitle: "Limits",
     limits: [
       'A test bench, fictitious data, scenarios written by the plugin team.',
       'Few runs per scenario.',
@@ -550,17 +549,17 @@ const en: Dict = {
   plugins: {
     title: 'Plugin developers',
     description:
-      'Do you publish a Moodle plugin and want the assistant to know how to use it? Contact us and we will add its support.',
+      'Do you publish a Moodle plugin and want the assistant to know how to use it? Contact us to discuss support for it.',
     sections: [
       {
         id: 'intro',
         title: 'Your plugin, usable by the assistant',
         text:
-          'Do you publish a Moodle plugin (activity, block, question type, format…) and want the assistant to know how to use it? Contact us and we will add its support.',
+          'Do you publish a Moodle plugin (activity, block, question type, format…) and want the assistant to know how to use it? Contact us to discuss support for it.',
       },
       {
         id: 'support',
-        title: 'What the support brings',
+        title: 'What support includes',
         points: [
           'The assistant calls the functions of your plugin with the Moodle permissions of the person.',
           'This holds when the plugin is installed, enabled and recent enough. Otherwise, its tools are hidden.',
@@ -602,10 +601,10 @@ const en: Dict = {
   },
   faq: {
     title: 'Frequently asked questions',
-    lead: 'The ones people ask before letting an AI into their course. Short answers; the details are in the guides shipped with the plugin.',
+    lead: 'The ones people ask before letting an AI into their course. The answers are short; the guides supplied with the plugin give the details.',
     items: [
       {
-        q: "Can it set up my whole training structure: categories, courses and enrolments?",
+        q: "Can the assistant set up my whole programme: categories, courses and enrolments?",
         a: "Yes. In one request, the assistant creates or reorganises the categories, creates new courses or duplicates them from a template course (for a new session, with shifted dates), then enrols the participants: by cohort, by list or in groups. It does so with your Moodle rights to create courses and enrol, once the administrator has turned on the matching tool families. Enrolments made in a batch are undone in one call.",
       },
       {
@@ -630,7 +629,7 @@ const en: Dict = {
       },
       {
         q: "Can I choose which tool families are open?",
-        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. Releasing grades is offered only when the grades family is open too. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools can be used to monitor staff: run a DPIA before use.",
+        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. Releasing grades is offered only when the grades family is open too. The Site administration family is off by default. Read the Security page before turning it on: some of its tools can be used to monitor staff.",
       },
       {
         q: "Can the assistant download a file from a web address?",
@@ -650,7 +649,7 @@ const en: Dict = {
       },
       {
         q: "Can I require the AI policy of the site?",
-        a: "Yes, from Moodle 4.5. When checked, each person must accept the AI policy of the site before the assistant works for them, with no exception, administrators included. It is unchecked by default. Before Moodle 4.5, the setting is absent.",
+        a: "Yes, from Moodle 4.5. If you check this box, each person must accept the AI policy of the site before using the assistant, with no exception, administrators included. It is unchecked by default. Before Moodle 4.5, the setting is absent.",
       },
       {
         q: "Can I use an API key?",
@@ -658,15 +657,15 @@ const en: Dict = {
       },
       {
         q: "Which authentication modes are available?",
-        a: "Three. The signed gateway is the setting of a new installation (OAuth is recommended when you have no gateway): a gateway authenticates the person and forwards their signed identity, which the plugin matches to a single active account (by e-mail, username, ID number or Moodle ID). Self-hosted OAuth makes the plugin its own authorization server: the person authorizes their assistant in their browser. Both can also be accepted together. OAuth turns on only when the configuration check is green. Personal API keys are not a mode: they add to the mode you chose, for a script or a command-line tool.",
+        a: "Three. The signed gateway is the active mode after installation; if you have no gateway, choose OAuth. In this mode, a gateway authenticates the person and forwards their signed identity, which the plugin matches to a single active account (by e-mail, username, ID number or Moodle ID). Self-hosted OAuth makes the plugin its own authorisation server: the person authorises their assistant in their browser. Both can also be accepted together. OAuth turns on only when the configuration check is green. Personal API keys are not a mode: they add to the mode you chose, for a script or a command-line tool.",
       },
       {
         q: "My Moodle is hosted by a provider: can I use it?",
-        a: "Yes. The zip installs through the interface. If the host does not allow the `/.well-known/…` rules, a central discovery service publishes in their place the document that assistants look for: you link your site from a page of the plugin. It republishes only that public document; sign-in, tokens and requests stay on your site. A sheet for your host ships with the plugin.",
+        a: "Yes. The zip installs through the interface. If the host does not allow the `/.well-known/…` rules, the discovery relay publishes in their place the document that assistants look for: you link your site from a page of the plugin. It republishes only that public document; sign-in, tokens and requests stay on your site. A sheet for your host ships with the plugin.",
       },
       {
-        q: "Do we have to touch Moodle core? (Your administrator is holding their breath.)",
-        a: "No. It is a standard local plugin, without Moodle web services. In OAuth mode, two rewrite rules go into the web server, or the discovery service takes care of it.",
+        q: "Do we have to touch Moodle core?",
+        a: "No. It is a standard local plugin, without Moodle web services. In OAuth mode, two rewrite rules go into the web server, or the discovery relay takes care of it.",
       },
       {
         q: "Does it ask for permission every time?",
@@ -689,16 +688,22 @@ const en: Dict = {
         a: "Yes. A plain-text field, empty at the start, of 2,000 characters at most, is added to the instructions the server gives the assistant: naming of courses and activities, tone of messages, house rules. It never widens its rights. A checkbox, checked on a new site, requires proof that the assistant read these instructions before it creates or changes a course, its teaching settings, its badges or its messages; if they change, it must read them again. See “Your institution's rules” on the security page.",
       },
       {
-        q: "What if the assistant makes a mistake? (It happens.)",
-        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 331), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. What cannot be taken back (a sent message, a permanent deletion) first goes through a preview and a consent ticket.",
+        q: "What if the assistant makes a mistake?",
+        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 331), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. An irreversible action (a sent message, a permanent deletion) first goes through a preview and an approval.",
       },
       {
         q: "Is there a log of what the assistant does?",
-        a: "Yes. Four levels: minimal, the default, upgraded sites included: a write keeps its identifiers, never its texts, grades or reply; writes only, with their arguments; all calls; none, where each write still leaves a minimal row, so that a retry does not run twice. The “AI activity” page counts the calls, for the whole site for the administrator and course by course for teachers: figures only, and the course page names nobody. The log itself is reserved for the “view logs” right, given by default to managers; teachers can find their own operations that can be undone.",
+        a: "Yes. The administrator chooses between four levels. The “AI activity” page counts the calls, for the whole site for the administrator and course by course for teachers: figures only, and the course page names nobody. The log itself is reserved for the “view logs” right, given by default to managers; teachers can find their own operations that can be undone.",
+        points: [
+          "Minimal (default): the identifiers of each write, without texts, grades or the reply.",
+          "Writes: with their arguments.",
+          "All calls.",
+          "None: one minimal row per write remains, so that a retry does not run twice.",
+        ],
       },
       {
         q: "Does the log keep the replies of the assistant?",
-        a: "No, unless you check the box made for it. It is unchecked by default: a reply can hold grades, feedback or submitted texts. Checked, it stays in the log for the retention period, and your institution must record it in its GDPR register.",
+        a: "No, unless you check the box made for it. It is unchecked by default: a reply can hold grades, feedback or submitted texts. If you check it, replies stay in the log for the retention period, and your institution must record this in its GDPR register.",
       },
       {
         q: "Can I choose how long the log is kept?",
@@ -706,7 +711,7 @@ const en: Dict = {
       },
       {
         q: "Can I cut the assistant off at once?",
-        a: "Yes. The “emergency cut-off” checkbox immediately refuses the requests of every account (HTTP 503, a clear message, the refusal noted in the log). It changes no other setting: unchecked, everything is back as it was. Another checkbox turns off the MCP endpoint.",
+        a: "Yes. The “AI connector cut-off” checkbox immediately refuses the requests of every account (HTTP 503, a clear message, the refusal noted in the log). It changes no other setting: unchecked, everything is back as it was. Another checkbox turns off the MCP endpoint.",
       },
       {
         q: "Is there a request limit?",
@@ -714,7 +719,7 @@ const en: Dict = {
       },
       {
         q: "Can I mark that the text comes from the AI?",
-        a: "Yes. A checkbox, unchecked by default, adds a mention, once, to what the assistant writes for others: an announcement, a message, a forum discussion or reply, a page, a label, a feedback comment, the description of an activity. The text is one line of 200 characters; empty, it is the sentence of the reader's language. A second checkbox lets the teacher remove the mention, one call at a time; otherwise the call is refused. It is a tool, not legal advice.",
+        a: "Yes. A checkbox, unchecked by default, adds a mention, once, to what the assistant writes for others: an announcement, a message, a forum discussion or reply, a page, a label, a feedback comment, the description of an activity. The text is one line of 200 characters; if you leave it empty, a default sentence appears in the reader's language. A second checkbox lets the teacher remove the mention, one call at a time; otherwise the call is refused. Ask your legal adviser whether this notice meets your obligations.",
       },
       {
         q: "Is my data used to train models?",
@@ -722,7 +727,13 @@ const en: Dict = {
       },
       {
         q: "Is the plugin GDPR-compatible?",
-        a: "It relies on the Moodle Privacy API: it declares its tables and files, and the privacy tool exports or erases the data of a person (their calls, undo entries, drafts, staged files). The data the assistant receives leave your site for its provider: you need to state this in the AI policy of the site and in your record of processing activities. The Site administration family reads GDPR requests and can approve the export that a person asked for themselves, only after the data protection officer clicked in Moodle; it never approves a deletion. The CSV file of accounts that the assistant prepares stays in the private files of the person who asked and is deleted after 7 days by default (setting `users_export_retention_days`). This is not legal advice; ask your data protection officer.",
+        a: "The plugin provides the necessary tools, but compliance depends on how you use it and on your contract with the assistant's provider. This is not legal advice; ask your data protection officer.",
+        points: [
+          "Export and erasure: the privacy tool of Moodle exports or erases a person's data (their calls, undo entries, drafts, staged files).",
+          "Data sent to the provider: what the assistant reads leaves your site; you need to state this in the AI policy of the site and in your record of processing activities. Pseudonymisation, which is optional, replaces student names with labels.",
+          "GDPR requests: the Site administration family reads them and can approve the export that a person asked for themselves, after the data protection officer clicks in Moodle. It never approves a deletion.",
+          "CSV file of accounts: it stays in the private files of the person who asked for it and is deleted after 7 days by default (setting `users_export_retention_days`).",
+        ],
       },
       {
         q: "Does the assistant see the names of the students?",
@@ -745,7 +756,7 @@ const en: Dict = {
         a: "Optional. The server already gives the assistant the plan of each scenario. The skills are an installable copy of it, useful for the assistant to pick the right approach quickly.",
       },
       {
-        q: "How much does it cost? (Good news first.)",
+        q: "How much does it cost?",
         a: "The plugin is free software under the GNU GPL v3. The subscription to the AI assistant is up to your institution, with the provider of its choice. With a Claude subscription, the use falls within the limits of the subscription; through the API, it is paid per token.",
         more: 'What the tokens come to in dollars',
       },
@@ -792,7 +803,7 @@ const en: Dict = {
         id: 'privacy',
         title: 'Personal data',
         text:
-          'This site sets no cookie, has no audience measurement and loads no external resource. The web server keeps no log of the pages viewed. Its technical messages (certificates, connection errors), which may contain an IP address, stay in the system journal of the server for about two weeks, then are deleted automatically. Your choice of light or dark theme is kept in your browser only.',
+          'This site sets no cookie, uses no analytics and loads no external resource. The web server keeps no log of the pages viewed. Its technical messages (certificates, connection errors), which may contain an IP address, stay in the system journal of the server for about two weeks, then are deleted automatically. Your choice of light or dark theme is kept in your browser only.',
       },
     ],
   },
@@ -801,7 +812,8 @@ const en: Dict = {
     licence: 'Plugin and skills: GPL v3 · Site: MIT · Texts: CC BY 4.0',
     contact: 'Contact',
     source: 'Source code',
-    noCookies: 'No cookies, no audience measurement.',
+    label: 'Footer',
+    noCookies: 'No cookies, no analytics.',
     product: 'The MCP server for Moodle · plugin local_mcpcourse',
   },
 };

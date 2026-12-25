@@ -2,6 +2,7 @@ import data from '@/data/scenarios.json';
 import fr from '@/data/scenarios.fr.json';
 import families from '@/data/families.json';
 import type { Locale } from './i18n';
+import { typography } from './typography';
 
 export type Scenario = {
   slug: string;
@@ -20,7 +21,7 @@ const translations = fr as unknown as Record<string, [string, string]>;
 /** The scenarios of the plugin (generated list), grouped by family, in the order of the families file. */
 export function scenarioFamilies(lang: Locale): Family[] {
   const labels = families as FamilyLabels;
-  return Object.entries(labels).map(([id, label]) => ({
+  const list = Object.entries(labels).map(([id, label]) => ({
     id,
     label: label[lang],
     quip: label.quip[lang],
@@ -33,6 +34,7 @@ export function scenarioFamilies(lang: Locale): Family[] {
         return { slug: s.slug, family: s.family, risk: s.risk, title: t?.[0] ?? s.title, summary: t?.[1] ?? s.summary };
       }),
   }));
+  return lang === 'fr' ? typography(list) : list;
 }
 
 export const scenarioCount: number = data.count;

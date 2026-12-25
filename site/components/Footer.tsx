@@ -17,7 +17,7 @@ export function Footer({ lang, t, nav }: { lang: Locale; t: Dict['footer']; nav:
             <p className="footer-product">{t.product}</p>
             <p style={{ margin: '4px 0 0' }}>{t.tagline}</p>
           </div>
-          <nav aria-label="Footer">
+          <nav aria-label={t.label}>
             <Link href={href(lang, 'faq')}>{nav.faq}</Link>
             <Link href={href(lang, 'plugins')}>{nav.plugins}</Link>
             <Link href={href(lang, 'legal')}>{nav.legal}</Link>

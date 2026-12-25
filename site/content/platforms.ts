@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { typography } from '@/lib/typography';
 import type { SkillPlatform } from './types';
 
 /**
@@ -19,7 +20,7 @@ const sources = {
 };
 
 export const platforms: Record<Locale, SkillPlatform[]> = {
-  fr: [
+  fr: typography([
     {
       name: 'Claude Code',
       status: 'Place de marché de plugins',
@@ -91,7 +92,7 @@ export const platforms: Record<Locale, SkillPlatform[]> = {
       steps: ['Donner le contenu du `SKILL.md` comme instructions du projet ou de l’agent. Le format suit la spécification ouverte Agent Skills.'],
       sources: [sources.spec],
     },
-  ],
+  ]),
   en: [
     {
       name: 'Claude Code',

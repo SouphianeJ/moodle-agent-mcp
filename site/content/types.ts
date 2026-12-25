@@ -65,7 +65,6 @@ export type Dict = {
     benefitsTitle: string;
     benefits: Step[];
     titleAccent: string;
-    aside: string;
     demo: {
       title: string;
       lead: string;
@@ -87,7 +86,7 @@ export type Dict = {
     trustLead: string;
     trustTitle: string;
     trust: Step[];
-    /** One line after the five locks: what guards what cannot be taken back. */
+    /** One line after the five locks: what else limits the assistant. */
     trustMore: string;
     trustCta: string;
     /** What 2.6 added: one short line each. */
@@ -217,9 +216,9 @@ export type Dict = {
   };
   missing: { kicker: string; title: string; lead: string; back: string };
   plugins: { title: string; description: string; sections: Section[] };
-  faq: { title: string; lead: string; items: { q: string; a: string; more?: string }[] };
+  faq: { title: string; lead: string; items: { q: string; a: string; points?: string[]; more?: string }[] };
   legal: { title: string; description: string; sections: Section[] };
-  footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string;
+  footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string; label: string;
     /** The line under the logo: what the product is. */
     product: string };
 };
