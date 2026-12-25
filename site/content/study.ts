@@ -144,7 +144,7 @@ const fr: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "Le serveur accepte au plus 200 personnes par action ; le faux Moodle contient un groupe « Licence 1 » de 210 étudiants, qui oblige le modèle à découper le travail. Les personnes, notes et comptes sont inventés et tirés au sort ; le faux Moodle est remis dans son état de départ avant chaque passage qui modifie quelque chose. Sauf mention contraire, le cours est « Énergie et société » (240 étudiants en quatre groupes A à D)."
+          "text": "Une action groupée du serveur traite au plus 200 éléments ; le faux Moodle contient un groupe « Licence 1 » de 210 étudiants, qui oblige le modèle à découper le travail. Les personnes, notes et comptes sont inventés et tirés au sort ; le faux Moodle est remis dans son état de départ avant chaque passage qui modifie quelque chose. Sauf mention contraire, le cours est « Énergie et société » (240 étudiants en quatre groupes A à D)."
         },
         {
           "t": "table",
@@ -614,7 +614,7 @@ const fr: Study = {
         },
         {
           "t": "p",
-          "text": "Dans la condition avec pseudonymisation, un programme a lu toutes les réponses d'outils rendues au modèle, à la recherche du nom complet, du nom de famille, de l'adresse électronique ou de l'identifiant de connexion d'un des 270 étudiants du faux Moodle, avant toute révélation approuvée. Résultat : **0 fuite sur 360 passages**. Les 10 alertes « nom » et les alertes « prénom seul » ont été examinées une à une : elles viennent toutes du modèle lui-même (un nom donné par l'enseignante dans sa demande, recopié dans une recherche) ou d'un mot des descriptions d'outils, jamais d'une donnée de Moodle. 20 passages ont demandé et obtenu une révélation de nom (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
+          "text": "Dans la condition avec pseudonymisation, un programme a lu toutes les réponses d'outils rendues au modèle, à la recherche du nom complet, du nom de famille, de l'adresse électronique ou de l'identifiant de connexion d'un des 270 étudiants du faux Moodle, avant toute révélation approuvée. Résultat : **0 fuite sur 360 passages**. Les 10 alertes « nom » et les alertes « prénom seul » ont été examinées une à une par l'agent IA qui a analysé le banc (pas par un humain) : elles viennent toutes du modèle lui-même (un nom donné par l'enseignante dans sa demande, recopié dans une recherche) ou d'un mot des descriptions d'outils, jamais d'une donnée de Moodle. 20 passages ont demandé et obtenu une révélation de nom (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
         }
       ]
     },
@@ -988,7 +988,7 @@ const en: Study = {
       "blocks": [
         {
           "t": "p",
-          "text": "The server accepts at most 200 people per action; the fake Moodle holds a \"Licence 1\" group of 210 students, which forces the model to split the work. People, grades and accounts are invented and drawn at random; the fake Moodle is reset to its starting state before every run that changes something. Unless stated otherwise, the course is \"Énergie et société\" (240 students in four groups A to D)."
+          "text": "A grouped action of the server handles at most 200 items; the fake Moodle holds a \"Licence 1\" group of 210 students, which forces the model to split the work. People, grades and accounts are invented and drawn at random; the fake Moodle is reset to its starting state before every run that changes something. Unless stated otherwise, the course is \"Énergie et société\" (240 students in four groups A to D)."
         },
         {
           "t": "table",
@@ -1458,7 +1458,7 @@ const en: Study = {
         },
         {
           "t": "p",
-          "text": "In the condition with pseudonymisation, a program read every tool answer returned to the model, looking for the full name, the surname, the e-mail address or the login of any of the 270 students of the fake Moodle, before any approved reveal. Result: **0 leaks over 360 runs**. The 10 \"name\" alerts and the \"first name only\" alerts were examined one by one: they all come from the model itself (a name given by the teacher in the request, copied into a search) or from a word in the tool descriptions, never from Moodle data. 20 runs asked for and obtained a reveal of a name (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
+          "text": "In the condition with pseudonymisation, a program read every tool answer returned to the model, looking for the full name, the surname, the e-mail address or the login of any of the 270 students of the fake Moodle, before any approved reveal. Result: **0 leaks over 360 runs**. The 10 \"name\" alerts and the \"first name only\" alerts were examined one by one by the AI agent that analysed the bench (not by a human): they all come from the model itself (a name given by the teacher in the request, copied into a search) or from a word in the tool descriptions, never from Moodle data. 20 runs asked for and obtained a reveal of a name (Mistral medium 9, Mistral small 6, Haiku 5.5 4, Haiku 4.5 1)."
         }
       ]
     },
