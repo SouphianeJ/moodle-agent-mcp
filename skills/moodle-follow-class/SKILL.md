@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.
@@ -29,6 +29,10 @@ The rule of every plan, as the server states it:
 - [Student follow-up](references/student_activity_review.md) (`student_activity_review`, risk low): Review student activity and progress, spot the students who stopped coming (no access to the course for N days) and the at-risk ones, and propose follow-up actions without writing anything.
 - [Assignment follow-up](references/assignment_follow_up.md) (`assignment_follow_up`, risk medium): Follow an assignment after its due date: list the students who have not handed in, remind them by message and, for those the teacher decides, grant an extension. Nothing is sent or granted before the teacher has seen the list.
 - [Quiz results analysis](references/quiz_results_analysis.md) (`quiz_results_analysis`, risk low): Analyse the results of a quiz from the statistics of Moodle: which questions failed and why, which students struggle, what to teach again, without writing anything.
+- [Remedy a misconception of a quiz](references/quiz_misconception_remediation.md) (`quiz_misconception_remediation`, risk medium): After a quiz, find the wrong answer that most students chose, build a short activity on that misconception, open it only to the students who chose it (a group with a neutral name in a grouping, the restriction hidden from the others) and tell them by a message, each step agreed by the teacher.
+- [Turn a quiz into evidence of competencies](references/competency_evidence_from_quiz.md) (`competency_evidence_from_quiz`, risk medium): Turn a quiz into evidence of competencies: link its questions to the competencies of the course, read the success of each student on the questions of each competency, propose evidence above a threshold agreed by the teacher, then write it; the rating of each competency stays with the teacher.
+- [Prepare a class council](references/class_council_prepare.md) (`class_council_prepare`, risk medium): Prepare a class council or a jury: the dossier of the class or of one group (grades and trend, completion, late and missing work, competencies, overrides, attendance, with the medians), a draft appraisal of facts for each student, agreed or rewritten by the teacher, then written as the feedback of a manual grade item "Appraisal".
+- [Bring learners back, one message per segment](references/learner_reengagement.md) (`learner_reengagement`, risk medium): Bring learners back: sort them into segments (no access for N days, work not handed in, an activity not completed), write one message per segment, and send them all after one agreement of the teacher.
 - [SCORM progress](references/scorm_progress_review.md) (`scorm_progress_review`, risk none): See who started, completed or passed a SCORM package and with which score, then read the tracks of one attempt.
 - [Learning plans](references/learning_plan_follow_up.md) (`learning_plan_follow_up`, risk medium): Read the learning plans of a learner, create one (blank or from a template), add competencies, and move its status as the buttons of the plan page.
 - [Take the attendance](references/attendance_follow_up.md) (`attendance_follow_up`, risk medium): Add a session to an attendance activity (mod_attendance), take the attendance of the students and read the attendance report.
@@ -37,6 +41,18 @@ The rule of every plan, as the server states it:
 - [Certificates of the end of a training](references/training_certificates.md) (`training_certificates`, risk medium): Give the learners of a course a certificate of the end of the training: create a certificate activity from a template (mod_customcert), open it only once its last activity is completed, then list who received it and verify a code; or, with tool_certificate, issue the certificate of a template to named users.
 - [Award a badge by hand](references/badge_manual_award.md) (`badge_manual_award`, risk medium): Award by hand an existing badge of a course to the students the teacher names, as the page "Award badge" of Moodle, then check who holds it; revoke an award only on request.
 - [Check the facts in the logs](references/log_fact_check.md) (`log_fact_check`, risk low): Establish from the log what a person did in a course and when (entered the course or an activity, tried an action), before or after a date, and state the facts without concluding in the place of the teacher. Example: a student says they logged in and could not hand in before the deadline.
+
+## When the site pseudonymises the learners
+
+A site may give the learners (and, at the total level, the staff of the course) as labels such as "Learner K7QX-4" with random ids: the instructions of the server say so in one line, and `capabilities_guide_get` gives the level (`pseudonymisation`).
+
+- Pass the ids and the labels back as the answers gave them: they are the people. Never invent a user id.
+- A list of names from the teacher (a spreadsheet, a class list): `people_resolve` with the whole names. A part of a name or initials find nobody.
+- In a text that people read, write `{{<label>}}` for a person and `{{firstname}}` for the recipient, never a bare label: Moodle writes the real names when it sends the text.
+- A document with the names (a list for the office, a letter or a sheet per learner): `people_document_render`, written by Moodle; you never read its content.
+- Writes on people wait for a click of the teacher in Moodle, on a page that names them: give the teacher the `approve_url`.
+- When the task really needs the names, at the optimal level only: `identity_reveal_request`, which the teacher approves in Moodle, for a short time. At the total level, tell the teacher which page of Moodle to use.
+- Refused at both levels: a filter of a custom report on a column of a person (`PSEUDONYM_PERSON_FILTER`), and reading back a file that lists people (`PSEUDONYM_PEOPLE_FILE`). The teacher reads the names on their page Pseudonyms.
 
 ## Finish: verify with session_check
 

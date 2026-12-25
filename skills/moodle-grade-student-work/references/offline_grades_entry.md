@@ -20,7 +20,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - the class: course_participants_list {courseid, roleshortname: student, onlyactive: true}; match each name of the list of the teacher to one userid, and show the names that match nobody or several people
 - grade_draft_bulk_create {courseid, grades: [{itemid, userid, grade, feedback}]}, feedback optional, 200 at most per call; nothing reaches the gradebook before grade_bulk_commit {courseid, draftids}
 - an absent or not graded student gets no draft: the grade stays empty, not 0, unless the teacher says that an absence counts 0; list them by name in the summary
-- the export: gradebook_export_file {courseid}, CSV content as the plain text export of Moodle (one line per student, one column per item), page+1 while has_more is true; the server makes no spreadsheet or PDF file: give the CSV, or lay its rows out as the teacher asks
+- the export: gradebook_export_file {courseid}, CSV content as the plain text export of Moodle (one line per student, one column per item), again with the page and the perpage of next_page while has_more is true; the server makes no spreadsheet or PDF file: give the CSV, or lay its rows out as the teacher asks
 
 Steps:
 
@@ -43,9 +43,9 @@ Consent (a site that asks for it, the default of a new site): grade_bulk_commit:
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-gradebook_manual_item_create {"courseid":42}
-grade_draft_bulk_create {"courseid":42}
-grade_bulk_commit {"courseid":42}
+gradebook_manual_item_create {"courseid":42,"itemname":"Oral exam","grademax":20}
+grade_draft_bulk_create {"courseid":42,"grades":[{"itemid":10,"userid":7,"grade":1}]}
+grade_bulk_commit {"courseid":42,"draftids":[10]}
 ```
 
 Done when: gradebook_item_grades_list {courseid, itemid, include_ungraded: true} gives the grade of each student and null for the absent ones, and gradebook_export_file gives the column of the item with the same grades; the final answer quotes them.

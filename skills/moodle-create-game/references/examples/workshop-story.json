@@ -1,5 +1,5 @@
 {
- "meta": {"id":"presse_bloquee","titre":"La presse bloquée","sous_titre":"Récit à embranchements, consignation en atelier","accroche":"Une pièce coincée dans la presse, une équipe pressée : intervenez sans vous blesser.","duree":"8 minutes","organisation":"Ateliers Méca-Sud","version":"1.0","seuil_reussite":70,"score":"borne(0.6 * securite + 0.4 * quiz, 0, 100)","a_retenir":["Avant d'intervenir, on consigne : arrêt, séparation, cadenas, vérification.","Le cadenas est personnel : chacun pose le sien, chacun l'enlève.","Lunettes et gants adaptés à chaque tâche."]},
+ "meta": {"id":"presse_bloquee","titre":"La presse bloquée","sous_titre":"Récit à embranchements, consignation en atelier","accroche":"Une pièce coincée dans la presse, une équipe pressée : intervenez sans vous blesser.","duree":"8 minutes","organisation":"Ateliers Méca-Sud","version":"1.0","langue":"fr","seuil_reussite":70,"score":"borne(0.6 * securite + 0.4 * quiz, 0, 100)","a_retenir":["Avant d'intervenir, on consigne : arrêt, séparation, cadenas, vérification.","Le cadenas est personnel : chacun pose le sien, chacun l'enlève.","Lunettes et gants adaptés à chaque tâche."]},
  "variables": {
   "securite": {"type":"jauge","min":0,"max":100,"initial":50,"libelle":"Sécurité","alerte":{"bas":25}},
   "cadenas": {"type":"drapeau","initial":false,"libelle":"Cadenas de consignation","icone":"cadenas"}

@@ -40,8 +40,8 @@ const en: Dict = {
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
-      { value: '58', count: 'scenarios', label: 'guided scenarios' },
-      { value: '599', count: 'tools', label: 'Moodle tools' },
+      { value: '64', count: 'scenarios', label: 'guided scenarios' },
+      { value: '615', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
     benefitsTitle: 'What you gain',
@@ -102,10 +102,10 @@ const en: Dict = {
         text: 'The assistant picks the right scenario. When everything is specified, it acts step by step, then checks and quotes what Moodle returns. When something is missing (the course, the date, the group…), it asks you one short question. It shows its plan first if you ask for it.',
       },
     ],
-    scenariosTitle: '58 scenarios for recurring tasks',
+    scenariosTitle: '64 scenarios for recurring tasks',
     scenariosText:
       'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which guards to respect and how to prove it is done.',
-    scenariosCta: 'See the 58 scenarios',
+    scenariosCta: 'See the 64 scenarios',
     trustTitle: 'Built for trust',
     trustLead: 'Five locks that add up, closed by default on a new site.',
     trust: [
@@ -199,7 +199,7 @@ const en: Dict = {
     scenario: 'Scenario',
   },
   scenarios: {
-    title: 'The 58 scenarios',
+    title: 'The 64 scenarios',
     lead:
       'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the guards and the success criterion. The assistant picks the right scenario from your request.',
     generated: 'List generated from the catalog of the plugin ({source}).',
@@ -432,11 +432,11 @@ const en: Dict = {
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
       'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P.',
-      'moodle-create-assessment': 'Secure exam, practice quiz, assignment and gradebook.',
+      'moodle-create-assessment': 'Secure exam, practice quiz, quiz written from the course material, assignment and gradebook.',
       'moodle-grade-student-work': 'Grade assignments, the open questions of a quiz, a peer workshop; enter and export the grades of an oral.',
-      'moodle-follow-class': 'Activity, missing submissions, results, SCORM, plans, attendance, reports, logs, certificates.',
+      'moodle-follow-class': 'Activity, missing submissions, results, SCORM, plans, attendance, reports, logs, certificates, class council, remediation after a quiz, re-engaging inactive students, evidence of competencies.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
-      'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, storage.',
+      'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, accessibility, storage.',
       'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity: a branching story or a management simulation.',
       'moodle-review-exam': 'Write the review of a quiz for its teacher from its statistics and flags, read-only.',
     },

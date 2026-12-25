@@ -38,7 +38,7 @@ export type Study = {
 
 const fr: Study = {
   "title": "Moins d'outils à l'écran, plusieurs actions d'un coup : qu'est-ce qui aide les modèles d'IA à travailler dans Moodle ?",
-  "lead": "Une étude du serveur MCP `local_mcpcourse` 2.9.0 (587 outils pour Moodle), de son profil « meta », de son moteur d'enchaînement `py_run` et de ce que coûte sa pseudonymisation des étudiants.",
+  "lead": "Une étude du serveur MCP `local_mcpcourse` 2.9.0 (615 outils déclarés, dont 587 servis au compte de test), de son profil « meta », de son moteur d'enchaînement `py_run` et de ce que coûte sa pseudonymisation des étudiants.",
   "sections": [
     {
       "id": "en-bref",
@@ -633,7 +633,7 @@ const fr: Study = {
             "**Faux Moodle, données inventées.** Un seul site, un seul serveur, des personnes inventées ; les aperçus et les révélations sont approuvés par le programme de test, pas par une personne.",
             "**Modèles Claude joués par Claude Code.** Les jetons sont ceux de ce client, cache compris, et ne valent pas pour un autre client ; la liste complète profite de sa recherche d'outils, qu'un autre client n'aurait pas forcément. Chaque modèle est la version que désignait son nom le jour du jeu.",
             "**Conditions de jeu.** Les passages coupés par le serveur d'un fournisseur ou par le programme de test ont été rejoués en entier ; seul le dernier essai compte.",
-            "**Nombre d'outils.** 587 outils sont servis dans la liste complète ; ce nombre dépend de la version du plugin et des familles d'outils ouvertes au compte.",
+            "**Nombre d'outils.** le plugin 2.9.0 déclare 615 outils, dont 587 sont servis au compte de test dans la liste complète ; ce nombre dépend de la version du plugin et des familles d'outils ouvertes au compte.",
             "**Pas de code publié.** Le harnais (le programme qui joue les passages, approuve les aperçus et lance la vérification) et le vérificateur ne sont pas publiés : on peut refaire les calculs à partir des données, pas rejouer l'étude à l'identique."
           ]
         }
@@ -882,7 +882,7 @@ const fr: Study = {
 
 const en: Study = {
   "title": "Fewer tools on screen, several actions at once: what helps AI models work in Moodle?",
-  "lead": "A study of the MCP server `local_mcpcourse` 2.9.0 (587 tools for Moodle), of its \"meta\" profile, of its chaining engine `py_run` and of what its pseudonymisation of students costs.",
+  "lead": "A study of the MCP server `local_mcpcourse` 2.9.0 (615 tools declared, 587 of them served to the test account), of its \"meta\" profile, of its chaining engine `py_run` and of what its pseudonymisation of students costs.",
   "sections": [
     {
       "id": "en-bref",
@@ -1477,7 +1477,7 @@ const en: Study = {
             "**Fake Moodle, invented data.** One site, one server, invented people; previews and reveals are approved by the test program, not by a person.",
             "**Claude models played through Claude Code.** Tokens are those of this client, cache included, and do not hold for another client; the full list benefits from its tool search, which another client may not have. Each model is the version its name pointed to on the day of the run.",
             "**Playing conditions.** Runs cut off by a provider's server or by the test program were replayed in full; only the last attempt counts.",
-            "**Number of tools.** 587 tools are served in the full list; the number depends on the plugin version and on the tool families open to the account.",
+            "**Number of tools.** plugin 2.9.0 declares 615 tools, 587 of which are served to the test account in the full list; the number depends on the plugin version and on the tool families open to the account.",
             "**No code published.** The harness (the program that plays the runs, approves the previews and launches the check) and the checker are not published: the calculations can be redone from the data, the study cannot be replayed identically."
           ]
         }

@@ -44,10 +44,10 @@ custom_report_column_add {"reportid":10,"uniqueidentifier":"user:fullname","sort
 custom_report_condition_add {"reportid":10,"uniqueidentifier":"user:lastaccess","values":{"user:lastaccess_operator":9,"user:lastaccess_value":15,"user:lastaccess_unit":1}}
 custom_report_conditions_set {"reportid":10,"values":{"user:lastaccess_value":30}}
 custom_report_column_update {"reportid":10,"columnid":25,"sortenabled":true,"sortdirection":"desc"}
-custom_report_column_remove {"reportid":10,"columnid":10}
+custom_report_column_remove {"reportid":10,"columnid":11}
 custom_report_filter_add {"reportid":10,"uniqueidentifier":"user:fullname"}
-custom_report_condition_remove {"reportid":10,"conditionid":10}
-custom_report_filter_remove {"reportid":10,"filterid":10}
+custom_report_condition_remove {"reportid":10,"conditionid":11}
+custom_report_filter_remove {"reportid":10,"filterid":11}
 custom_report_update {"reportid":10,"name":"Inactive accounts"}
 custom_report_delete {"reportid":10,"confirm":true}
 undo {"target_request_id":"<target_request_id>"}

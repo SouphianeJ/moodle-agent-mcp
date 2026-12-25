@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.
@@ -35,6 +35,18 @@ The rule of every plan, as the server states it:
 - [Accommodation of a student](references/student_accommodation_apply.md) (`student_accommodation_apply`, risk medium): Apply the accommodation of ONE student (extra time, a third by default; for a whole group, see group_differentiation) to all their assessments of a course: more time on the quizzes and lessons with a time limit, an extension on the assignments and lessons with a deadline, shown first as a preview, applied after the agreement, and taken back by the undo.
 - [Take a student out of a course](references/student_unenrol.md) (`student_unenrol`, risk high): Take a student out of a course: suspend the enrolment by default (the grades and the work stay), or unenrol after a preview of what it removes, on an explicit request; taken back by the undo.
 - [Create a poll or a survey](references/survey_create.md) (`survey_create`, risk low): Ask the class: a poll of one question (choice) or a survey of several questions (feedback), created with its questions, anonymous by default, its dates set, then its results read once the answers are in.
+
+## When the site pseudonymises the learners
+
+A site may give the learners (and, at the total level, the staff of the course) as labels such as "Learner K7QX-4" with random ids: the instructions of the server say so in one line, and `capabilities_guide_get` gives the level (`pseudonymisation`).
+
+- Pass the ids and the labels back as the answers gave them: they are the people. Never invent a user id.
+- A list of names from the teacher (a spreadsheet, a class list): `people_resolve` with the whole names. A part of a name or initials find nobody.
+- In a text that people read, write `{{<label>}}` for a person and `{{firstname}}` for the recipient, never a bare label: Moodle writes the real names when it sends the text.
+- A document with the names (a list for the office, a letter or a sheet per learner): `people_document_render`, written by Moodle; you never read its content.
+- Writes on people wait for a click of the teacher in Moodle, on a page that names them: give the teacher the `approve_url`.
+- When the task really needs the names, at the optimal level only: `identity_reveal_request`, which the teacher approves in Moodle, for a short time. At the total level, tell the teacher which page of Moodle to use.
+- Refused at both levels: a filter of a custom report on a column of a person (`PSEUDONYM_PERSON_FILTER`), and reading back a file that lists people (`PSEUDONYM_PEOPLE_FILE`). The teacher reads the names on their page Pseudonyms.
 
 ## Finish: verify with session_check
 

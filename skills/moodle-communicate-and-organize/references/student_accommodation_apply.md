@@ -9,14 +9,14 @@
 Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
-- `student` (user ref, required) -> `userid`, `query`: name of the student, course_participants_search
+- `student` (user ref, required) -> `userid`, `query`: name of the student, course_participants_list
 - `percent` (int, optional) -> `timelimit`: 33 by default (a third)
 - `extension_days` (int, optional) -> `extensionduedate`, `deadline`: days added to a due date or a deadline
 - `activities` (int[], optional) -> `cmid`: default: every assessment of the course
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
-- one student: course_participants_search {courseid, query} gives the userid; several people or a group: group_differentiation
+- one student: course_participants_list {courseid, query} gives the userid; several people or a group: group_differentiation
 - the assessments: activity_list {courseid} gives in one call the quizzes, assignments and lessons with their dates: the due date of an assignment and the deadline of a lesson are read there, without a call per activity
 - no tool reads the time limits of every quiz at once: activity_get {cmid} for each quiz and each lesson only (timelimit of a quiz, lesson_settings.timelimit of a lesson), never for an assignment
 - extra time in percent, 33 by default (a third): a quiz or a lesson with a time limit gets timelimit = round(timelimit x (1 + percent/100)) seconds, by quiz_user_override_create {cmid, userid, timelimit} or lesson_user_override_create {cmid, userid, timelimit}
@@ -26,7 +26,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 Steps:
 
-1. Read first (pre): `course_participants_search`, `activity_list`, `activity_get?quiz_or_lesson`, `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`, `course_deadlines_list`
+1. Read first (pre): `course_participants_list`, `activity_list`, `activity_get?quiz_or_lesson`, `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`, `course_deadlines_list`
 2. Write (run): `quiz_user_override_create?quiz_with_time_limit`, `assign_extension_set?assign_with_due_date`, `lesson_user_override_create?lesson_with_limit_or_deadline`
 3. When needed (opt): `quiz_user_override_update?existing_override`, `undo?take_back`
 4. Prove the result (check): `quiz_user_override_list`, `assign_extension_list`, `lesson_user_override_list`

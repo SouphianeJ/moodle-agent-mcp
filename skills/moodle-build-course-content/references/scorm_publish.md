@@ -21,7 +21,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 Steps:
 
 1. Read first (pre): `course_get`, `course_sections_list`, `staged_files_list?already_staged`
-2. Write (run): `staged_file_add`, `activity_create`
+2. Write (run): `staged_file_add?new_file`, `activity_create`
 3. When needed (opt): `activity_update?settings`, `activity_completion_settings_update`, `scorm_package_replace?new_package`, `scorm_attempts_list?later`
 4. Prove the result (check): `scorm_get`
 5. Close with `session_check`.

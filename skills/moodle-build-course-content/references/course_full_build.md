@@ -37,7 +37,7 @@ Steps:
 
 Guards, before any write:
 
-- journal every write (request_id); undo reverts: course_starter_bundle_create, section_create, activity_create, badge_create_from_staged_file; no undo for: section_update, quiz_create_with_questions, activity_completion_settings_update, course_completion_settings_update, badge_criteria_set, image_draw_badge
+- journal every write (request_id); undo reverts: course_starter_bundle_create, section_create, section_update, activity_create, badge_create_from_staged_file; no undo for: quiz_create_with_questions, activity_completion_settings_update, course_completion_settings_update, badge_criteria_set, image_draw_badge
 - confirm before writing into a non-empty course
 - badge for a grade: set the pass mark of the activity BEFORE the criterion, with activity_completion_settings_update {cmid, completion: 2, completionusegrade: true, completionpassgrade: true, passinggrade: N} (the quiz tools have no passinggrade), then badge_create_from_staged_file or badge_criteria_set with activity_completion [{cmid}]; the criterion is the completion of the activity, not a mark. Moodle only knows "at least N": tell the teacher that "more than 15" becomes "15 or more" (15 included). The badge stays inactive until activate_badge true, which awards it at once to everyone who already passed (notified, not undone by undo): ask the teacher, then name the holders with badge_recipients_list and quote them
 
@@ -50,7 +50,6 @@ activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodl
 quiz_create_with_questions {"courseid":42,"section":1,"category":{"name":"European capitals"},"quiz":{"name":"Capitals quiz","intro":"<p>Knowledge check quiz.</p>","attempts":1,"questionsperpage":1},"questions":[{"name":"France","qtype":"multichoice","questiontext":"What is the capital of France?","answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}],"page":1,"maxmark":1}]}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}
 course_completion_settings_update {"courseid":42,"enablecompletion":true,"completionnotify":false}
-image_draw_badge {"courseid":42}
 badge_create_from_staged_file {"courseid":42,"uploadid":10,"name":"Example","course_completion":{"enabled":true}}
 badge_criteria_set {"courseid":42,"badgeid":10,"activity_completion":[{"cmid":1234}]}
 ```

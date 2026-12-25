@@ -36,7 +36,7 @@ Guards, before any write:
 
 - journal every write (request_id); undo reverts: activity_create, group_members_add_bulk, quiz_group_override_create, quiz_user_override_create, activity_availability_update, badge_create_from_staged_file; no undo for: question_category_create, question_upsert, quiz_create_with_questions, quiz_question_random_add, group_create, course_completion_settings_update, badge_criteria_set, activity_completion_settings_update, image_draw_badge
 - a group override helps nobody while its group is empty (group_create makes an empty group): add the students with group_members_add_bulk {groupid, userids} before the override, or take a group that group_list already shows with its members
-- quiz.timelimit is in SECONDS (the schema gives no unit): 90 minutes is 5400, never 90
+- quiz.timelimit is in SECONDS, as the schema says: 90 minutes is 5400, never 90
 - exam settings to confirm: review closed during and right after the attempt (review_preset exam, or exam_grade_after_close when the students may read their mark once the quiz is closed), attempt submitted automatically when the time limit ends, navmethod sequential if students must not go back, delay1/delay2 between attempts, shufflequestions to shuffle the questions
 - all-or-nothing multiple choice (qtype multichoiceset) needs the third-party plugin qtype_multichoiceset: when question_upsert refuses it (not installed), tell the teacher, who may ask the site administrator to install it, and ask before using instead multichoice single=false with negative fractions for wrong answers, which gives partial marks; never substitute it silently
 - Moodle 5: when question_category_list finds no shared question bank, create one with activity_create {courseid, module: "qbank", section: 0, params: {name}} (name inside params; its answer carries the cmid of the bank and defaultcategoryid), then give the questions that category (categoryid in question_upsert, category.id in quiz_create_with_questions) or add one with question_category_create {courseid, cmid: that cmid, name}; a category only named in quiz_create_with_questions lives in that quiz own bank, which no other quiz shares
@@ -56,7 +56,6 @@ quiz_user_override_create {"cmid":1234,"userid":7,"timelimit":3600}
 quiz_question_random_add {"cmid":88,"categoryname":"Final exam sports traumatology L2 2026","numbertoadd":10,"includesubcategories":false,"page":1,"maxmark":1}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}
 course_completion_settings_update {"courseid":42,"enablecompletion":true,"completionnotify":false}
-image_draw_badge {"courseid":42}
 badge_create_from_staged_file {"courseid":42,"uploadid":10,"name":"Example","course_completion":{"enabled":true}}
 badge_criteria_set {"courseid":42,"badgeid":10,"activity_completion":[{"cmid":1234}]}
 ```

@@ -13,19 +13,19 @@ Inputs to collect (a required input blocks until the teacher gives it):
 - `name` (string, optional) -> `name`
 - `framework` (int, optional) -> `frameworkid`: from competency_framework_list, to find the competencies of a blank plan
 - `search` (string, optional) -> `query`: a word of the short name, of the ID number or of the description of the competency
-- `competency` (int, optional) -> `competencyid`: from competency_list; not for a plan made from a template (it holds its own)
+- `competency` (int, optional) -> `competencyid`: from competency_framework_competencies_list; not for a plan made from a template (it holds its own)
 - `course` (int, optional) -> `courseid`: only to read the rating of a competency in a course (user_competency_get)
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - a plan from a template takes the name, the due date and the competencies of the template, and is active
 - a plan based on a template is not edited: unlink it first (learning_plan_update unlink_template=true, not undone) only when the teacher asks for it
-- the competencyid of a competency to add comes from competency_list {frameworkid} (frameworkid from competency_framework_list; query searches the short name, the ID number and the description, whatever the case and the accents); a hidden framework (visible false in the answer) cannot be linked: the core links none of its competencies
+- the competencyid of a competency to add comes from competency_framework_competencies_list {frameworkid} (frameworkid from competency_framework_list; query searches the short name, the ID number and the description, whatever the case and the accents); a hidden framework (visible false in the answer) cannot be linked: the core links none of its competencies
 - a rating (user_competency_get) is the one of a course, not of the plan: courseid is required and the competency must be linked to that course
 
 Steps:
 
-1. Read first (pre): `learning_plan_list`, `learning_plan_template_list`, `competency_framework_list?blank_plan`, `competency_list?blank_plan`
+1. Read first (pre): `learning_plan_list`, `learning_plan_template_list`, `competency_framework_list?blank_plan`, `competency_framework_competencies_list?blank_plan`
 2. Write (run): `learning_plan_create`
 3. When needed (opt): `learning_plan_competency_add?blank_plan`, `learning_plan_update?status_change`, `user_competency_get?rating_in_course`, `learning_plan_competency_remove`, `undo?revert`
 4. Prove the result (check): `learning_plan_list`
@@ -42,8 +42,8 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 
 ```text
 learning_plan_create {"userid":7,"name":"Plan"}
-learning_plan_competency_add {"planid":10,"competencyid":10}
-learning_plan_competency_remove {"planid":10,"competencyid":10}
+learning_plan_competency_add {"planid":10,"competencyid":11}
+learning_plan_competency_remove {"planid":10,"competencyid":11}
 undo {"target_request_id":"<target_request_id>"}
 ```
 

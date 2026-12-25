@@ -15,7 +15,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
-- the genre picks the way: a game that the engine of the server plays (a branching story, a management game) -> scorm_game_schema_get, write the JSON of the game, scorm_game_build; any other module or game -> write the package yourself and send it to scorm_package_build; both stage the .zip and publish nothing
+- the genre picks the way: a game that the engine of the server plays (a branching story, a management game, a memory game, steps to put in order, a timeline, a timed quiz, a text with gaps, a role play) -> scorm_game_schema_get, write the JSON of the game, scorm_game_build; any other module or game -> write the package yourself and send it to scorm_package_build; both stage the .zip and publish nothing
 - a package written by hand: imsmanifest.xml at the root and every file that it names (HTML, JavaScript, CSS; media in base64); the SCO finds the SCORM API of Moodle in a parent window, sets its status and score, and commits; it saves its progress in cmi.suspend_data and restores it when cmi.core.entry is resume, sets cmi.core.exit to "" at the end of the game (suspend only for a learner who leaves before), and its layout holds on a 390 px wide screen with tap targets of 44 px at least
 - correct each entry of the checks of scorm_package_build, then build again, before activity_create
 - when the ending must count in the pass: for a game of the engine, put it in meta.score (an expression of quiz and of the variables that pick the ending); in a package written by hand, set cmi.core.lesson_status from the ending
@@ -26,6 +26,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - correct an activity that exists, in any conversation: scorm_package_get reads its package back (for a game of the engine, the JSON of the game whole; otherwise its files one by one); change it, then send it again as above
 - a branching story has real branches: at least 2 choices whose options lead to different scenes (suite), not only gauges that pick the ending (examples.recit of scorm_game_schema_get shows it)
 - a figure of the lesson that no diagram model nor illustration shows (a circuit, a cell, a body set by its joints): drawing_schema_get, drawing_check until it is valid, then copy the drawing as it is into the dessin {titre, alt, figure} of a scene; scorm_game_build checks it again with its path in the game
+- a game in competition (meta.competition): in Moodle, each learner sees their own rank and points ("Tu es 3e sur 24 · 37 pts") and those of their group, never a name nor a score of another learner, and the ranking of the groups by name; portee "jeu" ranks the score of the game, "scenes" also the scenes with points marked competition true; off Moodle the game plays without it; a game in competition built before version 2.9.0 shows no ranking until scorm_game_build builds it again
 - to design a game with the teacher (what to ask, which way, what the checks miss, short examples by sector), use the agent skill moodle-create-game when it is installed
 
 Steps:
@@ -47,8 +48,6 @@ Consent (a site that asks for it, the default of a new site): scorm_package_repl
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-scorm_game_build {"courseid":42}
-scorm_package_build {"courseid":42,"files":[{"path":"<path>","content":"Example text"}]}
 activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
 scorm_package_replace {"cmid":1234,"uploadid":10}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}

@@ -16,6 +16,8 @@ Each example is a whole game that `scorm_game_build` accepts with no warning: a 
 | Industry, workshop | [workshop-story.json](examples/workshop-story.json) | La presse bloquée | story |
 | Laboratory | [laboratory-story.json](examples/laboratory-story.json) | Le flacon renversé | story |
 | Logistics, risk spotting | [warehouse-spotting.json](examples/warehouse-spotting.json) | La tournée du quai | story |
+| Escape game, physics (palette: town in ruins, creatures) | [escape-ruined-city.json](examples/escape-ruined-city.json) | Évasion de la ville en ruines | story |
+| Investigation, critical thinking (palette: werewolf, animals) | [werewolf-investigation.json](examples/werewolf-investigation.json) | L'enquête du loup-garou | story |
 
 ## Health care: Une chute dans la nuit (`examples/health-story.json`, 8.1 KB)
 
@@ -47,7 +49,7 @@ Chaque semaine, répartissez 3 000 € entre le stock, la vitrine et l'accueil. 
 - Objects: `caisse`, `colis`, `calculatrice`, `pieces`, `chariot`, `trophee`.
 - Mechanics: `repartition`; chance (`tirage`); `retour` on the options of a choice; `calculs` in an option; question `nombre` (tolerance, unite, indice_saisie, indice, cout_indice); endings picked on `score`; chart of the rounds (`graphique`, `releve`); `fin.a_retenir`; alert `bas` on `tresorerie`; `meta.score`; `meta.a_retenir`; `meta.libelles`.
 
-## Catering: Le service de midi (`examples/kitchen-story.json`, 8.4 KB)
+## Catering: Le service de midi (`examples/kitchen-story.json`, 8.5 KB)
 
 Une livraison tiède, une étiquette à lire, un client allergique : tenez l'hygiène jusqu'au service.
 
@@ -67,7 +69,7 @@ Une élève en larmes, une photo partagée, des messages : protégez Lina sans l
 - Objects: `livre`, `horloge`, `telephone`, `contrat`, `alerte`.
 - Mechanics: box `encadre: attention`; `retour` on the options of a choice; `reactions`; clue hunt (`enquete`, support `sms`); question `unique` (melanger false, retour); question `texte` (indice_saisie); alert `bas` on `confiance`; inventory: flag `fiche` (icone `contrat`); `meta.score`; `meta.a_retenir`.
 
-## Sport: Objectif tournoi (`examples/sport-management.json`, 11.9 KB)
+## Sport: Objectif tournoi (`examples/sport-management.json`, 12 KB)
 
 Trois semaines avant le tournoi : dosez endurance, technique et récupération sans épuiser l'équipe.
 
@@ -116,3 +118,23 @@ Avant l'arrivée des camions, faites le tour de l'entrepôt : repérez ce qui pe
 - Characters: `gilet_hv` + `casque_chantier` (Responsable de quai); `combinaison` (Cariste).
 - Objects: `chariot`, `colis`, `alerte`, `gilet`, `cone`, `panneau_danger`.
 - Mechanics: box `encadre: info`; risk spotting in the setting (`enquete`, support `decor`); `retour` on the options of a choice; question `unique` (retour); alert `bas` on `securite`; `meta.score`; `meta.a_retenir`.
+
+## Escape game, physics (palette: town in ruins, creatures): Évasion de la ville en ruines (`examples/escape-ruined-city.json`, 8.7 KB)
+
+La ville est tombée. Trois énigmes de physique ouvrent la porte du bunker avant la nuit.
+
+- Genre: branching story, 1 choice that branches, 11 scenes, 3 endings.
+- Settings: `ville_ruines`, `metro_desaffecte`, `labo_abandonne`, `bunker`, `terrain_vague`.
+- Characters: `survivant` (Survivante).
+- Objects: `carte_tresor`, `radio`, `parchemin`, `coffre`.
+- Mechanics: box `encadre: info`; `retour` on the options of a choice; `reactions`; clue hunt (`enquete`, support `note`); question `vrai_faux`; question `nombre` (tolerance, unite); question `ordre`; alert `haut` on `danger`; inventory: flag `carte` (icone `carte_tresor`); inventory: flag `radio` (icone `radio`); `meta.score`; `meta.a_retenir`.
+
+## Investigation, critical thinking (palette: werewolf, animals): L'enquête du loup-garou (`examples/werewolf-investigation.json`, 8.2 KB)
+
+Au village, on accuse le meunier d'être un loup-garou. Faits ou rumeurs ? À vous d'enquêter.
+
+- Genre: branching story, 1 choice that branches, 10 scenes, 3 endings.
+- Settings: `taverne` (soir), `chateau` (soir), `ferme` (matin, soir), `foret_morte`.
+- Characters: `lunettes` (Enquêtrice); `barbe` (Meunier); `tablier` (Aubergiste).
+- Objects: `empreinte`, `loupe`, `parchemin`.
+- Mechanics: `retour` on the options of a choice; `reactions`; clue hunt (`enquete`, support `note`); question `vrai_faux`; question `ordre`; alert `haut` on `rumeur`; inventory: flag `empreinte` (icone `empreinte`); `meta.score`; `meta.a_retenir`.

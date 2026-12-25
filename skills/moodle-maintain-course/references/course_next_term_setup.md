@@ -46,7 +46,6 @@ course_clone_for_term {"shortname":"EXAMPLE-1","fullname":"Example","sourcecours
 course_import_content_from_course {"sourcecourseid":10,"targetcourseid":43}
 course_archive {"courseid":42}
 cohort_promote_to_course {"cohortid":10,"sourcecourseid":10,"categoryid":3,"shortname":"EXAMPLE-1","fullname":"Example","startdate":1767222000,"enddate":1769814000}
-course_dates_shift_commit {"courseid":42,"preview_fingerprint":"example"}
 section_copy_to_course {"courseid":42,"targetcourseid":43,"section":1}
 ```
 

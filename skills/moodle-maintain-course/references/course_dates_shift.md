@@ -38,7 +38,6 @@ Consent (a site that asks for it, the default of a new site): undo: the first ca
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-course_dates_shift_commit {"courseid":42,"preview_fingerprint":"example"}
 undo {"target_request_id":"<target_request_id>"}
 ```
 

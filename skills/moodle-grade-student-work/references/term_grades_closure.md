@@ -19,7 +19,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - close: gradebook_item_lock_set {courseid, itemid, locked: true} for each item agreed; a locked item keeps its grades, a later grade of the activity no longer reaches it
 - a grade settled by hand: grade_override_set {courseid, itemid, userid, grade} only on an explicit request, before the lock; one grade alone: grade_lock_set {courseid, itemid, userid, locked: true}
 - show the grades to the students only when the teacher asks: gradebook_item_visibility_set {courseid, itemid, hidden: false}
-- the export: gradebook_export_file {courseid}, page+1 while has_more is true
+- the export: gradebook_export_file {courseid}, then again with the page and the perpage of next_page while has_more is true
 
 Steps:
 

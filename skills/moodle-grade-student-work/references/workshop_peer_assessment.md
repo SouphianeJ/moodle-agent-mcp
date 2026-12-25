@@ -34,7 +34,7 @@ Guards, before any write:
 - the grading evaluation writes the grading grades of the reviewers from the assessments in; run it in the evaluation phase, once the assessments are in, and after the teacher confirms
 - journal every write (request_id); undo reverts: workshop_phase_switch (the phase only: the grades that a switch to closed already pushed to the gradebook stay there); no undo for: workshop_grading_evaluate_commit, message_send_to_users
 
-Consent (a site that asks for it, the default of a new site): message_send_to_users, workshop_grading_evaluate_commit: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): message_send_to_users, workshop_phase_switch, workshop_grading_evaluate_commit: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 

@@ -10,7 +10,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
 - `groups` (string[], optional) -> `name`: group names to create or reuse
-- `members` (user refs, optional) -> `query`, `userid`, `userids`, `groupid`: names of the members of each group, course_participants_search
+- `members` (user refs, optional) -> `query`, `userid`, `userids`, `groupid`: names of the members of each group, course_participants_list
 - `overrides` (object, optional) -> `timeopen`, `timeclose`, `timelimit`, `extensionduedate`: per-group quiz overrides or assignment extensions
 - `activity` (int, optional) -> `cmid`: the quiz or the assignment of the override or of the extension: its cmid, from activity_list
 - `extra_time` (int, optional) -> `timelimit`: the new time limit of the quiz for the group, in SECONDS (45 minutes = 2700), not a yes or no: activity_get {cmid} gives the limit of the quiz now
@@ -19,7 +19,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 - minimal membership changes
 - explicit group names
-- the members: the teacher gives names; course_participants_search {courseid, query} gives the userid of each, and a name that matches nobody or several people is shown, never guessed
+- the members: the teacher gives names; course_participants_list {courseid, query} gives the userid of each, and a name that matches nobody or several people is shown, never guessed
 - several empty groups at once: group_auto_create {courseid, count, namepattern} (# for numbers, @ for letters), else group_create {courseid, name} one by one
 - a new grouping is made by grouping_create {courseid, name}; grouping_group_add then needs its groupingid
 - several members of one group: group_members_add_bulk {courseid, groupid, userids}, one call
@@ -28,7 +28,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 Steps:
 
-1. Read first (pre): `course_get`, `group_list`, `grouping_list`, `course_participants_search?members_by_name`, `activity_list?quiz_or_assign`, `activity_get?quiz_time_limit`
+1. Read first (pre): `course_get`, `group_list`, `grouping_list`, `course_participants_list?members_by_name`, `activity_list?quiz_or_assign`, `activity_get?quiz_time_limit`
 2. Write (run): `group_create`, `group_member_add`, `grouping_create?new_grouping`, `grouping_group_add`
 3. When needed (opt): `group_auto_create?several_groups`, `group_members_add_bulk?several_members`, `activity_groupmode_update?activity_by_group`, `activity_availability_update?restrict_to_group`, `quiz_group_override_create?quiz`, `assign_group_extension_set?assign`
 4. Prove the result (check): `group_members_list`, `activity_get?groups_or_restriction`, `quiz_group_override_list?quiz`, `assign_group_extension_list?assign`

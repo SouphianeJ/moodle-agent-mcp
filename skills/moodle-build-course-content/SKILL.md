@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.

@@ -9,22 +9,22 @@
 Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
-- `student` (user ref, required) -> `userid`, `query`: name of the student, course_participants_search
+- `student` (user ref, required) -> `userid`, `query`: name of the student, course_participants_list
 - `mode` (string, optional), informs drafting only: suspend (default) or unenrol
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
-- the student: course_participants_search {courseid, query}; course_enrolment_get {courseid, userid} gives each enrolment and its type: the tools act on the manual enrolment only, an enrolment by a cohort or by self enrolment is left to its method (say so)
+- the student: course_participants_list {courseid, query}; course_enrolment_get {courseid, userid} gives each enrolment, its type and its instanceid: the tools act on the enrolment of its method (enrolid when the person has several) when Moodle allows it; a cohort sync refuses, say so
 - !suspend, not unenrol: course_enrolment_suspend {courseid, userid} keeps the grades, the submissions and the groups, and the student no longer enters the course; course_enrolment_reactivate {courseid, userid} gives the access back
 - unenrol only on an explicit request, after course_unenrol_preview {courseid, userid} told the teacher what goes: course_unenrol_user {courseid, userid}; gradebook_user_grades_get {courseid, userid} before, so that the teacher keeps the grades
 - out of one group only: group_member_remove {courseid, groupid, userid}, the enrolment stays
 
 Steps:
 
-1. Read first (pre): `course_participants_search`, `course_enrolment_get`, `course_unenrol_preview`, `gradebook_user_grades_get?before_unenrol`
+1. Read first (pre): `course_participants_list`, `course_enrolment_get`, `course_unenrol_preview`, `gradebook_user_grades_get?before_unenrol`
 2. Write (run): `course_enrolment_suspend`
 3. When needed (opt): `course_unenrol_user?explicit_request`, `group_member_remove?one_group_only`, `course_enrolment_reactivate?take_back`, `undo?take_back`
-4. Prove the result (check): `course_enrolment_get`, `course_participants_search`
+4. Prove the result (check): `course_enrolment_get`, `course_participants_list`
 5. Close with `session_check`.
 
 Guards, before any write:
@@ -45,6 +45,6 @@ course_enrolment_reactivate {"courseid":42,"userid":7}
 undo {"target_request_id":"<target_request_id>"}
 ```
 
-Done when: course_enrolment_get shows the enrolment suspended or gone, and course_participants_search {courseid, query, onlyactive: true} no longer lists the student; the final answer quotes them.
+Done when: course_enrolment_get shows the enrolment suspended or gone, and course_participants_list {courseid, query, onlyactive: true} no longer lists the student; the final answer quotes them.
 
 Finish with `session_check {}` and report what it lists.

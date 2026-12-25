@@ -1,7 +1,7 @@
 {
-    "source": "local_mcpcourse 2.7.0",
-    "count": 58,
-    "tools": 595,
+    "source": "local_mcpcourse 2.9.0",
+    "count": 64,
+    "tools": 615,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -180,6 +180,14 @@
             "risk": "medium"
         },
         {
+            "slug": "quiz_from_course_material",
+            "family": "moodle-create-assessment",
+            "title": "Write a quiz from the material of the course",
+            "summary": "Read the material of the course, write questions on it, and put them into a new quiz kept hidden as a draft until the teacher has reviewed it.",
+            "goal": "Read the material of the course, write questions on it (the agent writes them: the plugin calls no AI), and put them into a new quiz kept hidden as a draft, which the teacher reviews before it is shown.",
+            "risk": "medium"
+        },
+        {
             "slug": "workshop_setup",
             "family": "moodle-create-assessment",
             "title": "Set up a workshop",
@@ -220,6 +228,22 @@
             "risk": "medium"
         },
         {
+            "slug": "class_council_prepare",
+            "family": "moodle-follow-class",
+            "title": "Prepare a class council",
+            "summary": "Read the dossier of a class or a group, draft for each student an appraisal of facts with their sources, and write in the gradebook the appraisals that the teacher agreed; the teacher decides.",
+            "goal": "Prepare a class council or a jury: the dossier of the class or of one group (grades and trend, completion, late and missing work, competencies, overrides, attendance, with the medians), a draft appraisal of facts for each student, agreed or rewritten by the teacher, then written as the feedback of a manual grade item \"Appraisal\".",
+            "risk": "medium"
+        },
+        {
+            "slug": "competency_evidence_from_quiz",
+            "family": "moodle-follow-class",
+            "title": "Turn a quiz into evidence of competencies",
+            "summary": "Link the questions of a quiz to the competencies of the course, read the success of each student on each competency, and write evidence for those at or above a threshold agreed by the teacher; the teacher rates the competencies.",
+            "goal": "Turn a quiz into evidence of competencies: link its questions to the competencies of the course, read the success of each student on the questions of each competency, propose evidence above a threshold agreed by the teacher, then write it; the rating of each competency stays with the teacher.",
+            "risk": "medium"
+        },
+        {
             "slug": "custom_report_compose",
             "family": "moodle-follow-class",
             "title": "Compose a custom report",
@@ -236,6 +260,14 @@
             "risk": "low"
         },
         {
+            "slug": "learner_reengagement",
+            "family": "moodle-follow-class",
+            "title": "Bring learners back, one message per segment",
+            "summary": "Sort the learners into segments (inactive for some days, work not handed in, an activity not completed), write one message per segment and send them all after one agreement of the teacher.",
+            "goal": "Bring learners back: sort them into segments (no access for N days, work not handed in, an activity not completed), write one message per segment, and send them all after one agreement of the teacher.",
+            "risk": "medium"
+        },
+        {
             "slug": "learning_plan_follow_up",
             "family": "moodle-follow-class",
             "title": "Learning plans",
@@ -250,6 +282,14 @@
             "summary": "Establish from the logs what a person did in a course and when, and state the facts without judging.",
             "goal": "Establish from the log what a person did in a course and when (entered the course or an activity, tried an action), before or after a date, and state the facts without concluding in the place of the teacher. Example: a student says they logged in and could not hand in before the deadline.",
             "risk": "low"
+        },
+        {
+            "slug": "quiz_misconception_remediation",
+            "family": "moodle-follow-class",
+            "title": "Remedy a misconception of a quiz",
+            "summary": "After a quiz, build a short activity on the wrong answer most students chose, open it only to them in a group with a neutral name, and invite them by a message.",
+            "goal": "After a quiz, find the wrong answer that most students chose, build a short activity on that misconception, open it only to the students who chose it (a group with a neutral name in a grouping, the restriction hidden from the others) and tell them by a message, each step agreed by the teacher.",
+            "risk": "medium"
         },
         {
             "slug": "scorm_progress_review",
@@ -353,6 +393,14 @@
             "title": "Back up and restore an activity or a section",
             "summary": "Back up one activity or one section to a .mbz kept in Moodle, then restore it into this course or another one.",
             "goal": "Back up one activity or one section to a .mbz kept in Moodle, read what the backup holds, then restore it into a course (the same one or another), in addition to what that course holds.",
+            "risk": "medium"
+        },
+        {
+            "slug": "course_accessibility_fix",
+            "family": "moodle-maintain-course",
+            "title": "Make a course accessible",
+            "summary": "Audit the accessibility of the content of a course, then fix what the teacher agrees after a preview of each text, and say what the teacher must provide.",
+            "goal": "Audit the accessibility of the content of a course (images without alt, vague links, skipped headings, tables without headers, videos without captions, low contrast, scanned PDF files), then fix what the teacher agrees, each text shown before and after, through the write tool each finding names.",
             "risk": "medium"
         },
         {

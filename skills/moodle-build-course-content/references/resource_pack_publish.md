@@ -19,19 +19,19 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - visible to students
 - stable file names
 - target section confirmed
-- staged_file_attach_to_course creates a file resource (targettype resource), a label, a page or the summary of the section, never a folder or a book: a folder is activity_create {module: "folder"} then folder_files_sync {cmid, uploadid}, a book is activity_create {module: "book"}, book_chapter_create then book_media_attach {cmid, uploadid, itemid: the chapter}
+- staged_file_attach_to_course creates a file resource (targettype resource), a label, a page or the summary of the section, never a folder or a book: a folder is activity_create {module: "folder"} then folder_file_add {cmid, uploadid}, a book is activity_create {module: "book"}, book_chapter_create then book_media_attach {cmid, uploadid, itemid: the chapter}
 
 Steps:
 
 1. Read first (pre): `course_get`, `course_sections_list`, `staged_files_list`
-2. Write (run): `staged_file_add`, `staged_file_attach_to_course`, `activity_create`
-3. When needed (opt): `course_file_copy_to_course`, `book_chapter_create`, `section_update`, `image_draw`, `image_draw_badge`, `activity_visibility_set?hidden_resource`, `folder_files_sync?folder`, `book_media_attach?book`
+2. Write (run): `staged_file_add?new_file`, `staged_file_attach_to_course`, `activity_create`
+3. When needed (opt): `course_file_copy_to_course`, `book_chapter_create`, `section_update`, `image_draw`, `image_draw_badge`, `activity_visibility_set?hidden_resource`, `folder_file_add?folder`, `book_media_attach?book`
 4. Prove the result (check): `activity_list`, `course_sections_list`
 5. Close with `session_check`.
 
 Guards, before any write:
 
-- journal every write (request_id); undo reverts: activity_create, course_file_copy_to_course, activity_visibility_set; no undo for: staged_file_add, staged_file_attach_to_course, book_chapter_create, section_update, folder_files_sync, book_media_attach, image_draw, image_draw_badge
+- journal every write (request_id); undo reverts: activity_create, course_file_copy_to_course, activity_visibility_set, folder_file_add, section_update; no undo for: staged_file_add, staged_file_attach_to_course, book_chapter_create, book_media_attach, image_draw, image_draw_badge
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
@@ -40,12 +40,10 @@ staged_file_add {"courseid":42,"file":{"download_url":"https://temporary-file-do
 staged_file_attach_to_course {"courseid":42,"uploadid":12,"section":1,"targettype":"resource","title":"Learner guide","description":"Download the learner guide PDF."}
 activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
 course_file_copy_to_course {"courseid":42,"storedfileid":10}
-book_chapter_create {"cmid":1234}
-image_draw {"courseid":42}
-image_draw_badge {"courseid":42}
+book_chapter_create {"cmid":1234,"title":"Chapter 1","content":"<p>Introduction.</p>"}
 activity_visibility_set {"cmid":5,"visible":0}
-folder_files_sync {"courseid":42,"cmid":1234,"uploadid":10}
-book_media_attach {"courseid":42,"cmid":1234,"uploadid":10,"itemid":10}
+folder_file_add {"cmid":1234,"uploadid":10}
+book_media_attach {"courseid":42,"cmid":1234,"uploadid":10,"itemid":11}
 ```
 
 Done when: Every staged file is attached at the agreed place and appears in activity_list; the final answer quotes that list.

@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.
@@ -33,6 +33,18 @@ The rule of every plan, as the server states it:
 - [Fix a key and regrade a quiz](references/quiz_key_fix_regrade.md) (`quiz_key_fix_regrade`, risk high): Fix the answer key of a question of a quiz already taken (a right answer counted wrong, a mark) and regrade the attempts as the Regrade of the results report of Moodle does, after showing the teacher the question and the grades before and after.
 - [Second chance](references/second_chance_grant.md) (`second_chance_grant`, risk medium): Give one or a few students a second chance: another attempt at an assignment (reopened as the grading table of Moodle does), more time, the submission unlocked, or one more attempt at a quiz by an override, shown first and applied after the agreement of the teacher.
 - [Close the grades of a term](references/term_grades_closure.md) (`term_grades_closure`, risk medium): Close the grades of a term in a course: find what is not graded yet, settle it with the teacher, lock the grade items so that nothing changes them any more, then export the grade sheet.
+
+## When the site pseudonymises the learners
+
+A site may give the learners (and, at the total level, the staff of the course) as labels such as "Learner K7QX-4" with random ids: the instructions of the server say so in one line, and `capabilities_guide_get` gives the level (`pseudonymisation`).
+
+- Pass the ids and the labels back as the answers gave them: they are the people. Never invent a user id.
+- A list of names from the teacher (a spreadsheet, a class list): `people_resolve` with the whole names. A part of a name or initials find nobody.
+- In a text that people read, write `{{<label>}}` for a person and `{{firstname}}` for the recipient, never a bare label: Moodle writes the real names when it sends the text.
+- A document with the names (a list for the office, a letter or a sheet per learner): `people_document_render`, written by Moodle; you never read its content.
+- Writes on people wait for a click of the teacher in Moodle, on a page that names them: give the teacher the `approve_url`.
+- When the task really needs the names, at the optimal level only: `identity_reveal_request`, which the teacher approves in Moodle, for a short time. At the total level, tell the teacher which page of Moodle to use.
+- Refused at both levels: a filter of a custom report on a column of a person (`PSEUDONYM_PERSON_FILTER`), and reading back a file that lists people (`PSEUDONYM_PEOPLE_FILE`). The teacher reads the names on their page Pseudonyms.
 
 ## Finish: verify with session_check
 

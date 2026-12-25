@@ -41,8 +41,8 @@ const fr: Dict = {
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
-      { value: '58', count: 'scenarios', label: 'scénarios guidés' },
-      { value: '599', count: 'tools', label: 'outils Moodle' },
+      { value: '64', count: 'scenarios', label: 'scénarios guidés' },
+      { value: '615', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
     benefitsTitle: 'Ce que vous y gagnez',
@@ -104,10 +104,10 @@ const fr: Dict = {
         text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
-    scenariosTitle: '58 scénarios pour les tâches qui reviennent',
+    scenariosTitle: '64 scénarios pour les tâches qui reviennent',
     scenariosText:
       "Construire, évaluer, corriger, suivre, communiquer, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
-    scenariosCta: 'Voir les 58 scénarios',
+    scenariosCta: 'Voir les 64 scénarios',
     trustTitle: 'Conçu pour la confiance',
     trustLead: 'Cinq verrous qui se cumulent, fermés par défaut sur un nouveau site.',
     trust: [
@@ -201,7 +201,7 @@ const fr: Dict = {
     scenario: 'Scénario',
   },
   scenarios: {
-    title: 'Les 58 scénarios',
+    title: 'Les 64 scénarios',
     lead:
       "Un scénario est un plan que le plugin donne à l'assistant : le but, les informations à demander, les étapes (lire, agir, vérifier), les garde-fous et le critère de réussite. L'assistant choisit le bon scénario à partir de votre demande.",
     generated: 'Liste générée depuis le catalogue du plugin ({source}).',
@@ -440,11 +440,11 @@ const fr: Dict = {
     licence: 'Licence des skills : GNU GPL v3 ou ultérieure, comme le plugin dont elles sont tirées.',
     descriptions: {
       'moodle-build-course-content': 'Construire un cours, publier des ressources, une leçon, un glossaire, un wiki, une base de données, un SCORM, un H5P.',
-      'moodle-create-assessment': 'Examen sécurisé, quiz d’entraînement, devoir et carnet de notes.',
+      'moodle-create-assessment': 'Examen sécurisé, quiz d’entraînement, quiz écrit à partir des supports du cours, devoir et carnet de notes.',
       'moodle-grade-student-work': 'Corriger des devoirs, les questions ouvertes d’un quiz, un atelier entre pairs ; saisir et exporter les notes d’un oral.',
-      'moodle-follow-class': 'Activité, remises manquantes, résultats, SCORM, plans, présences, rapports, journaux, certificats.',
+      'moodle-follow-class': 'Activité, remises manquantes, résultats, SCORM, plans, présences, rapports, journaux, certificats, conseil de classe, remédiation après un quiz, relance des décrocheurs, preuves de compétences.',
       'moodle-communicate-and-organize': 'Annonces, réponses au forum, groupes, tiers-temps d’un étudiant, inscriptions, classe virtuelle, ouverture de session.',
-      'moodle-maintain-course': 'Rentrée suivante, dates, réinitialisation, archivage, catégories, annulation, audit, stockage.',
+      'moodle-maintain-course': 'Rentrée suivante, dates, réinitialisation, archivage, catégories, annulation, audit, accessibilité, stockage.',
       'moodle-create-game': 'Concevoir un jeu sérieux avec l’enseignant et le publier dans Moodle en activité SCORM : récit à embranchements ou jeu de gestion.',
       'moodle-review-exam': 'Rédiger pour l’enseignant le bilan d’un quiz à partir de ses statistiques et de ses drapeaux, en lecture seule.',
     },

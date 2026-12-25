@@ -42,7 +42,6 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 
 ```text
 course_reset_commit {"courseid":42}
-course_dates_shift_commit {"courseid":42,"preview_fingerprint":"example"}
 ```
 
 Done when: course_participants_list {courseid} no longer lists the unenrolled people (roleshortname: student gives a total of 0) and still lists the teacher, course_reset_preview counts 0 for what was removed, and the deadlines are those of the new session.

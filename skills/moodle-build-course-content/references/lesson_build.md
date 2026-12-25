@@ -48,7 +48,7 @@ lesson_page_create {"cmid":1234,"qtype":"shortanswer","title":"Q3","contents":"<
 lesson_page_create {"cmid":1234,"qtype":"numerical","title":"Q4","contents":"<p>3/4 = ?</p>","answers":[{"answer":"0.75","response":"Right.","jumpto":"nextpage","score":1}],"other_answer":{"response":"No.","jumpto":"thispage","score":0}}
 lesson_page_create {"cmid":1234,"qtype":"matching","title":"Q5","contents":"<p>Match each fraction.</p>","answers":[{"answer":"1/2","response":"0.5"},{"answer":"1/4","response":"0.25"}],"correct":{"response":"Right.","jumpto":"nextpage","score":1},"wrong":{"response":"No.","jumpto":"thispage","score":0}}
 lesson_page_create {"cmid":1234,"qtype":"essay","title":"Q6","contents":"<p>Explain 3/4.</p>","answers":[{"jumpto":"nextpage","score":1}]}
-lesson_page_move {"cmid":1234,"pageid":10,"afterpageid":10}
+lesson_page_move {"cmid":1234,"pageid":10,"afterpageid":11}
 lesson_page_delete {"cmid":1234,"pageid":10}
 quiz_create_with_questions {"courseid":42,"section":1,"category":{"name":"European capitals"},"quiz":{"name":"Capitals quiz","intro":"<p>Knowledge check quiz.</p>","attempts":1,"questionsperpage":1},"questions":[{"name":"France","qtype":"multichoice","questiontext":"What is the capital of France?","answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}],"page":1,"maxmark":1}]}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}

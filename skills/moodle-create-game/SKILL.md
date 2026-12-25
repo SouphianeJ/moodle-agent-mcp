@@ -21,13 +21,23 @@ these pages differ from it.
 1. **Ask first, in one message**: [what to ask the teacher](references/ask-the-teacher.md), each point with a value you
    propose (audience, objective, length, grade or not, endings, tone). Do not build or call a write tool before the
    answers; the course and the section are required.
-2. **Choose the way**: a branching story or a management game goes through the engine of the server (a JSON game,
-   `scorm_game_schema_get` then `scorm_game_build`); any other genre (memory, crossword, sorting, timed quiz, hangman...)
-   is a package you write (`scorm_package_build`). With a browser (Claude Code, Claude Desktop), preview and iterate.
+2. **Choose the way**: a branching story, a management game or a short game (pairs to find, steps to put in order, a
+   timeline, a timed quiz, a text with gaps or mistakes, a role play) goes through the engine of the server (a JSON game,
+   `scorm_game_schema_get` then `scorm_game_build`), its types of scene mixed in one game as needed; any other genre
+   (crossword, hangman...) is a package you write (`scorm_package_build`). With a browser (Claude Code, Claude Desktop),
+   preview and iterate.
 3. **Start from an example**: open [the examples by sector](references/examples.md) and read only the closest one. Call
    `scorm_game_schema_get` for the values (settings, outfits, protective equipment, objects, expressions) and the limits:
-   never invent a value, never publish an example as it is. For the schema itself, ask one section at a time
-   (`include_schema: "illustration"`, `"scene"`, `"question"`...): the whole schema is long. A figure that no model nor
+   never invent a value, never publish an example as it is. For the schema itself, ask the kind of game
+   (`profile: "recit"`, `"gestion"`, `"mini_jeux"`, the memory game `paires`, the steps to order `remise_en_ordre` and the
+   timeline `frise`, or `"quiz_jeux"`, the timed quiz `quiz_chrono`, the text with gaps or mistakes `trous_erreurs` and the
+   role play `dialogue`): its schema, its types and its example only; or one section at a time (`include_schema: "illustration"`, `"scene"`, `"question"`...):
+   the whole schema is long. Other worlds (a town in ruins, a castle, a space station, a reef...), creatures and animals
+   (`personnages.espece`), skies and effects are in `include_schema: "palette"`: an escape game and an investigation use
+   them in the [examples](references/examples.md). A challenge between learners or groups is `meta.competition` (`portee: "jeu"` ranks the score
+   of the game, `"scenes"` also the scenes with points marked `competition: true`; `groupes: true` ranks the groups too):
+   each learner sees their own rank and points ("Tu es 3e sur 24 · 37 pts") and those of their group, never another
+   learner's name nor score; a game in competition built before 2.9.0 shows no ranking until it is built again. A figure that no model nor
    illustration shows (a circuit, a cell, a body set by its joints) is drawn with `drawing_check`, then copied as it is
    into the `dessin` of a scene ([build and check](references/build-and-check.md)).
 4. **Reread** with [the lessons](references/lessons.md): palette, scientific accuracy (the answer never in the statement),

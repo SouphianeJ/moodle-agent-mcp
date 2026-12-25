@@ -13,7 +13,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 - `level` (string, optional), informs drafting only
 - `question_count` (int, optional), informs drafting only: number of questions to draft: the length of questions in quiz_create_with_questions
 - `feedback_style` (string, optional), informs drafting only: per-item feedback style: written in the feedback of each question you draft
-- `feedback_timing` (string, optional) -> `quiz.preferredbehaviour`: immediatefeedback or interactive: feedback after each answer (immediate feedback); deferredfeedback: after the attempt is submitted
+- `feedback_timing` (string, optional) -> `quiz.preferredbehaviour`: immediatefeedback or interactive: feedback after each answer (immediate feedback; interactive gives one try, the questions having no hint); deferredfeedback: after the attempt is submitted
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 

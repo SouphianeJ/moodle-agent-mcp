@@ -44,7 +44,7 @@ Consent (a site that asks for it, the default of a new site): site_user_force_pa
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-site_user_create {"username":"<username>"}
+site_user_create {"username":"jdoe","firstname":"Jane","lastname":"Doe","email":"jane.doe@example.org","password":"<password>"}
 course_enrol_user {"courseid":42,"userid":7}
 site_user_suspend {"userid":7}
 cohort_member_add {"cohortid":10,"userid":7}

@@ -50,16 +50,15 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 
 ```text
 course_clone_for_term {"shortname":"EXAMPLE-1","fullname":"Example","sourcecourseid":10,"categoryid":3,"startdate":1767222000,"enddate":1769814000}
-site_users_bulk_create {"users":[{"username":"<username>","firstname":"example","lastname":"example","email":"learner@example.org"}]}
+site_users_bulk_create {"users":[{"username":"jdoe","firstname":"Jane","lastname":"Doe","email":"jane.doe@example.org"}],"dry_run":true}
 cohort_create {"name":"Example"}
 cohort_members_add_bulk {"cohortid":10,"userids":[7]}
 cohort_course_enrol {"courseid":42,"cohortid":10}
 course_enrol_users_bulk {"courseid":42,"userids":[7]}
 group_create {"courseid":42,"name":"Group A","description":"Tutorial subgroup","enablemessaging":true}
 group_members_add_bulk {"courseid":42,"groupid":5,"userids":[7]}
-course_dates_shift_commit {"courseid":42,"preview_fingerprint":"example"}
-course_announcement_draft_create {"courseid":42}
-course_announcement_post {"courseid":42}
+course_announcement_draft_create {"courseid":42,"subject":"Room change","message":"<p>Thursday class is in room B12.</p>"}
+course_announcement_post {"courseid":42,"subject":"Room change","message":"<p>Thursday class is in room B12.</p>"}
 ```
 
 Done when: course_get gives the new course with its dates, course_participants_list {courseid, roleshortname: student} lists every trainee (course_enrolled_list lists the courses of a person, not the people of a course), group_members_list the group of the session, and the welcome announcement is in its forum.

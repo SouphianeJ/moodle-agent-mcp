@@ -39,8 +39,8 @@ Consent (a site that asks for it, the default of a new site): course_announcemen
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-course_announcement_draft_create {"courseid":42}
-course_announcement_post {"courseid":42}
+course_announcement_draft_create {"courseid":42,"subject":"Room change","message":"<p>Thursday class is in room B12.</p>"}
+course_announcement_post {"courseid":42,"subject":"Room change","message":"<p>Thursday class is in room B12.</p>"}
 message_send_to_users {"courseid":42,"message":"Example text","userids":[7]}
 calendar_event_create {"courseid":42,"name":"Revision session","timestart":1767222000,"timeduration":3600}
 forum_discussion_create {"subject":"Example","message":"Example text","cmid":1234}

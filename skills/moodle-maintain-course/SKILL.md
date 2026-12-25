@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.
@@ -30,6 +30,7 @@ The rule of every plan, as the server states it:
 - [Shift the dates of a course](references/course_dates_shift.md) (`course_dates_shift`, risk high): Move every date of a course by one offset (start, end, activity dates, access restrictions, calendar, completion): preview the changes, then commit them with the preview fingerprint.
 - [Recovery and undo](references/course_recovery_undo.md) (`course_recovery_undo`, risk high): Inspect recent agent changes and revert mistakes: undo journaled writes or restore a snapshot.
 - [Course quality audit](references/course_audit_improvement.md) (`course_audit_improvement`, risk none): Audit course quality and produce a prioritized action plan, without writing anything.
+- [Make a course accessible](references/course_accessibility_fix.md) (`course_accessibility_fix`, risk medium): Audit the accessibility of the content of a course (images without alt, vague links, skipped headings, tables without headers, videos without captions, low contrast, scanned PDF files), then fix what the teacher agrees, each text shown before and after, through the write tool each finding names.
 - [Find content in a course](references/course_content_find.md) (`course_content_find`, risk none): Find where a text appears in one course (sections, activities, pages, book chapters, glossary entries, wiki pages, forum posts, lesson pages, questions of the banks), then read the object found.
 - [Storage diagnosis](references/storage_diagnosis.md) (`storage_diagnosis`, risk low): Find what takes the space of the Moodle site and what may be abandoned, read only: the volumes of the site, the heaviest courses and what deleting each would free, the heaviest files of a course, the courses nobody entered for a year, the accounts that never logged in; then a list of proposals for a person to decide; optionally, after the person confirmed, ask the teachers of one course to tidy it by a notification (nothing is deleted).
 - [Free the space of backups and recycle bins](references/storage_cleanup_run.md) (`storage_cleanup_run`, risk high): Free the space that the backups of a course and the recycle bins of a course or a category hold: list them with what each would free, preview a batch, and after the person agreed, delete it for good with the token of the preview; or restore an item of a recycle bin instead.
@@ -42,6 +43,18 @@ The rule of every plan, as the server states it:
 - [Structure of the training offer](references/training_offer_structure.md) (`training_offer_structure`, risk medium): Shape the training offer: read the category tree, create, rename, move or merge categories, place courses in them, open or hide a category, and add a module of another course to a course.
 - [Archive a course at the end of the year](references/course_year_end_archive.md) (`course_year_end_archive`, risk medium): Archive a course at the end of the year: hide it and set its end date, move it to the archive category, and take a backup when asked.
 - [Close the year of a category](references/category_year_end_closure.md) (`category_year_end_closure`, risk high): Close the year of a category: list and audit its courses, take a backup of each, hide them in batches once a person approved the whole list in Moodle, then on demand set their end date, move them to an archive category, unenrol their cohorts and prepare the courses of the next year; last, only when the person asks, reset them five at a time, each one backed up with its people first unless the person chooses no backup.
+
+## When the site pseudonymises the learners
+
+A site may give the learners (and, at the total level, the staff of the course) as labels such as "Learner K7QX-4" with random ids: the instructions of the server say so in one line, and `capabilities_guide_get` gives the level (`pseudonymisation`).
+
+- Pass the ids and the labels back as the answers gave them: they are the people. Never invent a user id.
+- A list of names from the teacher (a spreadsheet, a class list): `people_resolve` with the whole names. A part of a name or initials find nobody.
+- In a text that people read, write `{{<label>}}` for a person and `{{firstname}}` for the recipient, never a bare label: Moodle writes the real names when it sends the text.
+- A document with the names (a list for the office, a letter or a sheet per learner): `people_document_render`, written by Moodle; you never read its content.
+- Writes on people wait for a click of the teacher in Moodle, on a page that names them: give the teacher the `approve_url`.
+- When the task really needs the names, at the optimal level only: `identity_reveal_request`, which the teacher approves in Moodle, for a short time. At the total level, tell the teacher which page of Moodle to use.
+- Refused at both levels: a filter of a custom report on a column of a person (`PSEUDONYM_PERSON_FILTER`), and reading back a file that lists people (`PSEUDONYM_PEOPLE_FILE`). The teacher reads the names on their page Pseudonyms.
 
 ## Finish: verify with session_check
 

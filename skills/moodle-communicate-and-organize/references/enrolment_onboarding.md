@@ -32,7 +32,7 @@ Guards, before any write:
 
 - personal data: confirm every enrolment change with the teacher
 - journal every write (request_id); undo reverts: course_enrol_user, course_role_assign, course_enrol_users_bulk, course_enrolment_suspend, course_enrolment_reactivate, course_enrolment_update, course_enrolment_method_add (a method it created, while nobody is enrolled with it)
-- course_enrolment_suspend and course_enrolment_reactivate act on the manual enrolment only: an enrolment by cohort or self-enrolment is changed in its own method
+- course_enrolment_suspend and course_enrolment_reactivate act on the enrolment of its own method (enrolid when the person has several), as the Participants page; a cohort sync refuses: change the cohort
 - no enabled manual method: add it with course_enrolment_method_add (enrol/manual:config, managers by default); re-enabling a disabled one reactivates its enrolments: confirm first
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):

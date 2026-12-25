@@ -10,19 +10,19 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
 - `badge` (int, required) -> `badgeid`: the badge, from badge_list
-- `students` (user refs, required) -> `userids`, `query`: names of the students, course_participants_search
+- `students` (user refs, required) -> `userids`, `query`: names of the students, course_participants_list
 - `roleid` (int, optional) -> `roleid`: only when the manual criterion names several roles
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - the badge: badge_list {courseid}, active with a manual criterion; badge_criteria_get {courseid, badgeid} gives the roles of its manual criterion: the teacher must hold one, roleid only when it names several
-- the students: course_participants_search {courseid, query} for each name; badge_recipients_list {courseid, badgeid} gives who holds it already: leave them out
+- the students: course_participants_list {courseid, query} for each name; badge_recipients_list {courseid, badgeid} gives who holds it already: leave them out
 - badge_award {courseid, badgeid, userids} for 1 to 100 people, all or nothing; Moodle issues the badge when every criterion of the badge is met and sends its message to the person
 - a badge that is not active or has no manual criterion is not awarded by hand: say so; badge_get {courseid, badgeid} gives its status and criteria
 
 Steps:
 
-1. Read first (pre): `badge_list`, `badge_get`, `badge_criteria_get`, `badge_recipients_list`, `course_participants_search`
+1. Read first (pre): `badge_list`, `badge_get`, `badge_criteria_get`, `badge_recipients_list`, `course_participants_list`
 2. Write (run): `badge_award`
 3. When needed (opt): `badge_award_revoke?explicit_request`
 4. Prove the result (check): `badge_recipients_list`

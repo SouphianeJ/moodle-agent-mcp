@@ -231,5 +231,29 @@
   "quiz_key_fix_regrade": [
     "Corriger une clé et recalculer un quiz",
     "Corriger la clé de réponse d'une question d'un quiz déjà passé, réponses conservées, puis recalculer les tentatives après avoir montré les notes avant et après, et vérifier le carnet de notes."
+  ],
+  "quiz_from_course_material": [
+    "Écrire un quiz à partir du cours",
+    "Lire les supports du cours, écrire des questions à partir d'eux et les placer dans un nouveau quiz, gardé masqué jusqu'à la relecture de l'enseignant."
+  ],
+  "quiz_misconception_remediation": [
+    "Remédier à une idée fausse",
+    "Après un quiz, créer une courte activité sur la mauvaise réponse la plus choisie, l'ouvrir aux seuls étudiants concernés, dans un groupe au nom neutre, et les y inviter par un message."
+  ],
+  "competency_evidence_from_quiz": [
+    "Tirer d'un quiz des preuves de compétences",
+    "Relier les questions aux compétences du cours, lire la réussite de chaque étudiant et consigner une preuve à partir d'un seuil convenu ; l'enseignant évalue les compétences."
+  ],
+  "class_council_prepare": [
+    "Préparer un conseil de classe",
+    "Lire le dossier d'une classe ou d'un groupe, rédiger pour chaque étudiant une appréciation factuelle avec ses sources, et inscrire au carnet de notes celles que l'enseignant a validées."
+  ],
+  "learner_reengagement": [
+    "Relancer les décrocheurs",
+    "Répartir les étudiants par situation (inactif, travail non rendu, activité non achevée), écrire un message par situation et tout envoyer après un seul accord de l'enseignant."
+  ],
+  "course_accessibility_fix": [
+    "Rendre un cours accessible",
+    "Vérifier l'accessibilité du contenu, corriger ce que l'enseignant accepte après un aperçu de chaque texte, et dire ce qu'il doit fournir lui-même."
   ]
 }

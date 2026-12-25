@@ -47,7 +47,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 
 ```text
 assign_rubric_grade_draft_upsert {"cmid":42,"userid":7,"advancedgradingdata":{"criteria":{"31":{"levelid":102,"remark":"Clear cover page"},"32":{"levelid":107}}},"feedback":"Good work, see the remarks."}
-assign_grade_draft_create {"cmid":1234,"userid":7}
+assign_grade_draft_create {"cmid":1234,"userid":7,"grade":14,"feedback":"Clear plan; quote your sources."}
 assign_rubric_grade_commit {"cmid":42,"draftid":12}
 assign_grade_commit {"cmid":1234,"draftid":10}
 assign_grading_workflow_state_set {"cmid":1234,"workflowstate":"inmarking","userid":7}

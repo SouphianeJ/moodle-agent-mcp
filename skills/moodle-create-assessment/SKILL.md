@@ -12,7 +12,7 @@ This skill drives a Moodle site through the MCP server of the plugin local_mcpco
 
 ## How to work
 
-1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get` and pick the slug there.
+1. Choose the scenario below that matches the request, and read its reference file only. Unsure? Call `scenario_catalog_get {"query": "<words of the request>"}` and pick the slug there.
 2. Call `scenario_get_plan {"slug": "<slug>"}` and follow the plan the server returns.
 3. Ask only for the missing required inputs, and for sensitive people, grades, enrolments or destructive actions.
 4. Go pre -> run -> check. Apply every guard before any write. Pass a `request_id` on every write: the same id makes a retry safe (after `REQUEST_PARTIALLY_APPLIED`, read the state and take a new id), and `undo` reverts the writes of the session.
@@ -32,6 +32,7 @@ The rule of every plan, as the server states it:
 - [Gradebook setup](references/gradebook_setup.md) (`gradebook_setup`, risk medium): Structure the course gradebook: categories, weights, manual items and visibility.
 - [Change an existing quiz](references/quiz_edit_existing.md) (`quiz_edit_existing`, risk medium): Change a quiz that already exists: its settings (dates, time limit, attempts, review options), its questions (add one from the bank or a new one, remove, move) and the text of a question, after a preview agreed with the teacher; a quiz already attempted keeps its questions.
 - [Set up a workshop](references/workshop_setup.md) (`workshop_setup`, risk medium): Set up a peer-assessment workshop: create it with its strategy and its grades, write its assessment form, set the dates of its submission and assessment phases, open the submissions, and once the works are in, allocate the reviewers.
+- [Write a quiz from the material of the course](references/quiz_from_course_material.md) (`quiz_from_course_material`, risk medium): Read the material of the course, write questions on it (the agent writes them: the plugin calls no AI), and put them into a new quiz kept hidden as a draft, which the teacher reviews before it is shown.
 
 ## Finish: verify with session_check
 
