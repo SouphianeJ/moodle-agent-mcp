@@ -247,5 +247,6 @@ export type Dict = {
   legal: { title: string; description: string; sections: Section[] };
   footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string; label: string;
     /** The line under the logo: what the product is. */
-    product: string };
+    product: string;
+    project: string };
 };

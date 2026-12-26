@@ -883,6 +883,7 @@ const fr: Dict = {
     licence: 'Plugin et skills : GPL v3 · Site : MIT · Textes : CC BY 4.0',
     contact: 'Contact',
     source: 'Code source',
+    project: 'Projet',
     label: 'Pied de page',
     noCookies: 'Aucun cookie, aucune mesure d’audience.',
     product: 'MagicMood, serveur MCP pour Moodle · plugin local_mcpcourse',

@@ -1354,37 +1354,6 @@ a.tag:hover {
   color: var(--ink-2);
 }
 
-/* Footer */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: 40px 0 48px;
-  color: var(--muted);
-  font-size: 0.92rem;
-  background: var(--bg-soft);
-}
-
-.footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 48px;
-  justify-content: space-between;
-}
-
-.footer-grid nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-}
-
-.footer-grid a {
-  color: var(--ink-2);
-}
-
-.footer-small {
-  margin-top: 20px;
-  font-size: 0.85rem;
-}
-
 /* The five locks of the security page */
 .locks {
   list-style: none;
@@ -2726,13 +2695,7 @@ h3 {
   white-space: nowrap;
 }
 
-/* Footer: the lockup for light backgrounds, the light one under the dark theme. */
-.footer-logo {
-  width: 188px;
-  height: auto;
-}
-
-/* An image drawn for one theme only: the logos of the footer, the pictograms of the kit v3. */
+/* An image drawn for one theme only: the pictograms of the kit v3. */
 .on-dark {
   display: none;
 }
@@ -2752,12 +2715,6 @@ h3 {
   :root:not([data-theme='light']) .on-dark {
     display: block;
   }
-}
-
-.footer-product {
-  margin: 10px 0 0;
-  font-weight: 600;
-  color: var(--ink-2);
 }
 
 /* Buttons: orange primary, outline secondary, both in pills. */
@@ -3612,4 +3569,70 @@ h3 {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--muted);
+}
+
+/* Footer: the pages by intention, as in the menu, on the night violet of the header. */
+.site-footer {
+  padding: 48px 0 32px;
+  background: var(--mm-night);
+  color: #d9c9fb;
+  font-size: 0.92rem;
+  --focus: var(--mm-warm);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 32px 48px;
+}
+
+.footer-product {
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.footer-grid nav {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 24px;
+}
+
+.footer-grid nav a {
+  display: block;
+  padding: 6px 0;
+  color: #f0e8ff;
+  text-decoration-color: transparent;
+}
+
+.footer-grid nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.footer-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--mm-warm);
+}
+
+.footer-small {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1040px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-grid nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

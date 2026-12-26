@@ -871,6 +871,7 @@ const en: Dict = {
     ],
   },
   footer: {
+    project: 'Project',
     tagline: "An AI assistant in Moodle, with the teacher's rights.",
     licence: 'Plugin and skills: GPL v3 · Site: MIT · Texts: CC BY 4.0',
     contact: 'Contact',
