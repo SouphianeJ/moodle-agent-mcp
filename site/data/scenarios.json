@@ -1,7 +1,7 @@
 {
-    "source": "local_mcpcourse 2.9.0",
-    "count": 64,
-    "tools": 615,
+    "source": "local_mcpcourse 2.9.1",
+    "count": 66,
+    "tools": 616,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -49,6 +49,14 @@
             "title": "Course resources",
             "summary": "Upload files and publish them in the right section of a course as visible resources.",
             "goal": "Stage files and attach them to the right course section as visible resources.",
+            "risk": "medium"
+        },
+        {
+            "slug": "revision_escape_game",
+            "family": "moodle-build-course-content",
+            "title": "Turn a chapter into a revision escape game",
+            "summary": "Write a game whose riddles are the questions of a chapter with their right answers, have it built and checked, create the graded SCORM activity hidden, and show it once the teacher has played it.",
+            "goal": "Turn a chapter into a revision escape game: pick questions of the course (and terms of its glossary for the hints), write the JSON of a game of the engine whose every riddle is one of these questions copied with its right answer, have scorm_game_build check and build it, create the graded SCORM activity hidden, and show it once the teacher has played it.",
             "risk": "medium"
         },
         {
@@ -188,6 +196,14 @@
             "risk": "medium"
         },
         {
+            "slug": "spaced_retrieval_series",
+            "family": "moodle-create-assessment",
+            "title": "Schedule a spaced retrieval series",
+            "summary": "After a session, create short formative quizzes drawn from one category of questions, opened at D+1, D+3, D+7 and D+21 and only once the activity of the session is completed.",
+            "goal": "After a session, create a series of short recall quizzes at D+1, D+3, D+7 and D+21 (or the intervals the teacher gives), each drawn at random from the same category of questions, formative, opened on its date and only once the activity of the session is completed, after one agreement of the teacher on the category, the count and the dates.",
+            "risk": "medium"
+        },
+        {
             "slug": "workshop_setup",
             "family": "moodle-create-assessment",
             "title": "Set up a workshop",
@@ -310,7 +326,7 @@
         {
             "slug": "training_certificates",
             "family": "moodle-follow-class",
-            "title": "Certificates of the end of a training",
+            "title": "End-of-training certificates",
             "summary": "Set up and follow the certificates of the end of a training: a certificate activity from a template, who received it, a code checked.",
             "goal": "Give the learners of a course a certificate of the end of the training: create a certificate activity from a template (mod_customcert), open it only once its last activity is completed, then list who received it and verify a code; or, with tool_certificate, issue the certificate of a template to named users.",
             "risk": "medium"
@@ -326,7 +342,7 @@
         {
             "slug": "offline_grades_entry",
             "family": "moodle-grade-student-work",
-            "title": "Grades of an evaluation outside Moodle",
+            "title": "Grades for work done outside Moodle",
             "summary": "Enter the grades of an oral or a practical on paper for the whole class in a manual grade item, as drafts, publish them after the agreement, then export the grade sheet.",
             "goal": "Enter the grades of an evaluation done outside Moodle (an oral, a practical on paper) for the whole class in a manual grade item, as drafts first, publish them after the agreement of the teacher, then export the grade sheet.",
             "risk": "medium"
@@ -374,7 +390,7 @@
         {
             "slug": "account_support",
             "family": "moodle-maintain-course",
-            "title": "Support of an account",
+            "title": "Account support",
             "summary": "Help a person who cannot log in or whose account is at risk: find the account and why it is refused, unlock it, require a new password at the next login or end its open sessions, without any password in the conversation.",
             "goal": "Help a person who cannot log in or whose account is at risk: find the account, say why it is refused (locked out, suspended, not enrolled), then unlock it, require a new password at the next login or end its open sessions, each after the agreement of the administrator.",
             "risk": "medium"
@@ -511,7 +527,7 @@
             "slug": "quiz_results_analysis",
             "family": "moodle-review-exam",
             "title": "Quiz results analysis",
-            "summary": "Analyse the results of a quiz: the questions that failed, the students who struggle, what to teach again.",
+            "summary": "Analyse the results of a quiz: the questions most students got wrong, the students who are struggling, and what to teach again.",
             "goal": "Analyse the results of a quiz from the statistics of Moodle: which questions failed and why, which students struggle, what to teach again, without writing anything.",
             "risk": "low"
         }

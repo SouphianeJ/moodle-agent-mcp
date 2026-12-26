@@ -15,7 +15,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - one course (its backups and its recycle bin) or one category (its recycle bin of deleted courses) at a time: backup_files_list needs a course, so for a category only recyclebin_items_list {categoryid} is read
-- propose the oldest backups first, keep the most recent of each course; never the automated backups that the retention of the core still keeps (automated_retention) without the person saying so
+- propose the oldest backups first, keep the most recent of each course; an automated backup that the retention of the core still keeps (retained: true) is refused: the person deletes it in Moodle
 - show reclaimable_bytes, not only the sizes: a content shared elsewhere (shared_refs) frees nothing
 
 Steps:

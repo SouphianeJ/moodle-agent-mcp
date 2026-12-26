@@ -35,6 +35,7 @@ The rule of every plan, as the server states it:
 - [Publish a SCORM package](references/scorm_publish.md) (`scorm_publish`, risk low): Publish a SCORM package as an activity: stage the zip in the course, create the SCORM activity from it, and read back how it is set.
 - [Create a SCORM module or a game](references/scorm_build.md) (`scorm_build`, risk low): Create a SCORM module or a game from scratch: have the server build and check the .zip, from the JSON of a game that its engine plays or from the files of the package, create the SCORM activity from it, then check it in Moodle.
 - [Create an H5P activity](references/h5p_create.md) (`h5p_create`, risk low): Create an H5P activity: from the content of an H5P type written as its parameters, or from an .h5p file, then read it back.
+- [Turn a chapter into a revision escape game](references/revision_escape_game.md) (`revision_escape_game`, risk medium): Turn a chapter into a revision escape game: pick questions of the course (and terms of its glossary for the hints), write the JSON of a game of the engine whose every riddle is one of these questions copied with its right answer, have scorm_game_build check and build it, create the graded SCORM activity hidden, and show it once the teacher has played it.
 
 ## Finish: verify with session_check
 

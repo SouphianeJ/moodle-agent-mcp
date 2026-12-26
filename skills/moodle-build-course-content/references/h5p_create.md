@@ -39,7 +39,7 @@ Consent (a site that asks for it, the default of a new site): h5pactivity_conten
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-staged_file_add {"courseid":42,"file":{"download_url":"https://temporary-file-download-url.example/guide.pdf","file_id":"file_abc123","mime_type":"application/pdf","file_name":"guide.pdf"},"filedescription":"Learner guide PDF","purpose":"course_resource","dedupe_strategy":"unique","request_id":"agent-upload-file-42-001"}
+staged_file_add {"courseid":42,"content":"group;room\nA;101\nB;102\n","filename":"rooms.csv","request_id":"agent-upload-text-42-001"}
 activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}
 h5pactivity_content_update {"cmid":1234,"params":{"question":"<p>2+2 ?</p>","answers":[{"text":"<div>4</div>","correct":true},{"text":"<div>5</div>","correct":false}]}}

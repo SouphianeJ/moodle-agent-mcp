@@ -7,7 +7,7 @@ export const site = {
   /** The listing of the plugin in the Moodle plugins directory: null until it exists. */
   marketplace: null as string | null,
   contact: 'souphianejender@gmail.com',
-  pluginVersion: '2.9.0',
+  pluginVersion: '2.9.1',
   moodleRange: '4.1 – 5.3',
 };
 

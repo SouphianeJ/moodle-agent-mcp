@@ -17,7 +17,7 @@ you propose, so that the teacher only corrects what does not suit. Do not build 
 | **Grade or practice?** and any completion or restriction downstream | a game with no score is created without a grade; `maxgrade`, completion | graded, passing at 70 |
 | **Does the bad ending fail the module?** | forgotten by every client in tests: without it, a bad ending with a perfect quiz passes | yes |
 | **Quiz**: how many questions, which types (one answer, several, true or false, order, matching, text, number), in the game or apart, counted or not | `question` scenes | 2 questions in the game, counted |
-| **Tone**: *tu* or *vous*, kept from start to end; register; language | the texts; the buttons of the player are in French | *vous* |
+| **Tone**: *tu* or *vous*, kept from start to end; register; language | the texts; `meta.langue`: the buttons of the player are in English with `en`, else in French | *vous* |
 | **Place and sector** (care room, building site, kitchen, shop, classroom, gym, workshop, laboratory, office, outdoors...) | the settings, outfits, protective equipment and objects drawn | from the request |
 | **Characters**: fictional first names and roles | never a real name, a real school or a real brand | 2 or 3 invented names |
 | **Where**: course and section | `courseid`, `section` | ask |

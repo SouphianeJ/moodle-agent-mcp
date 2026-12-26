@@ -16,29 +16,30 @@ Inputs to collect (a required input blocks until the teacher gives it):
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - !propose the mark and the comment of each response, apply them only after the teacher agrees
-- one quiz_attempt_essay_grade call per essay slot: the slots come from quiz_attempt_essay_questions_list, which also gives the text of each response (quiz_attempt_essay_response_get is needed only to read a file attached to a response: the opaqueid of its attachments)
+- several essays: one quiz_essays_bulk_grade {cmid, changes} (one preview, one ticket); one essay: quiz_attempt_essay_grade; the slots come from quiz_attempt_essay_questions_list, which also gives the text of each response (quiz_attempt_essay_response_get is needed only to read a file attached to a response: the opaqueid of its attachments)
 - the check that proves the work is gradebook_item_grades_list {cmid, include_ungraded: true}: one row per student, finalgrade null for who has no grade yet or did not come
 
 Steps:
 
 1. Read first (pre): `course_get`, `activity_list`
 2. Write (run): `quiz_attempts_needing_grading_list`, `quiz_attempt_essay_questions_list`, `quiz_attempt_essay_response_get`, `quiz_attempt_essay_grade`
-3. When needed (opt): `quiz_attempt_review_get?context`
+3. When needed (opt): `quiz_essays_bulk_grade?several_essays`, `quiz_attempt_review_get?context`
 4. Prove the result (check): `quiz_attempts_needing_grading_list`, `gradebook_item_grades_list`
 5. Close with `session_check`.
 
 Guards, before any write:
 
 - personal data: report the grades to the teacher only; students by number
-- confirm with the teacher before any quiz_attempt_essay_grade: the mark is written in the attempt and in the gradebook of the quiz, and each write is journalled (request_id); no undo for: quiz_attempt_essay_grade (grade again to change a mark); with consent tickets on, its first call previews the mark before and after, then the same call with its consent_ticket writes it
+- confirm with the teacher before any quiz_attempt_essay_grade or quiz_essays_bulk_grade: the mark is written in the attempt and in the gradebook of the quiz, and each write is journalled (request_id); no undo for: quiz_attempt_essay_grade, quiz_essays_bulk_grade (grade again to change a mark); with consent tickets on, the first call previews the mark before and after, then the same call with its consent_ticket writes it
 - read the information for graders of the slot (graderInfo of quiz_attempt_essay_questions_list, given to whoever may grade) before proposing a mark: the mark stays within the maximum mark of the slot
 
-Consent (a site that asks for it, the default of a new site): quiz_attempt_essay_grade: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): quiz_attempt_essay_grade, quiz_essays_bulk_grade: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
 quiz_attempt_essay_grade {"attemptid":42,"slot":2,"mark":7.5,"feedback":"Solid argument, but the conclusion is too brief."}
+quiz_essays_bulk_grade {"cmid":1234,"changes":[{"attemptid":42,"slot":2,"mark":7.5,"feedback":"Solid argument, but the conclusion is too brief."},{"attemptid":43,"slot":2,"mark":4}],"request_id":"essays-1234-001"}
 ```
 
 Done when: quiz_attempts_needing_grading_list shows that no attempt of the quiz waits for grading any more (or which ones remain), and gradebook_item_grades_list {cmid, include_ungraded: true} shows the marks that were applied; the final answer quotes what they return.

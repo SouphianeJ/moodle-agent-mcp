@@ -24,6 +24,10 @@
     "Publier des ressources",
     "Déposer des fichiers et les publier comme ressources visibles dans la bonne section d'un cours."
   ],
+  "revision_escape_game": [
+    "Transformer un chapitre en escape game de révision",
+    "Écrire un jeu dont les énigmes sont les questions d'un chapitre avec leurs bonnes réponses, le faire construire et contrôler, créer l'activité SCORM notée et cachée, puis l'afficher une fois que l'enseignant y a joué."
+  ],
   "scorm_publish": [
     "Publier un paquet SCORM",
     "Publier un paquet SCORM comme activité d'un cours, puis vérifier ses réglages."
@@ -231,6 +235,10 @@
   "quiz_key_fix_regrade": [
     "Corriger une clé et recalculer un quiz",
     "Corriger la clé de réponse d'une question d'un quiz déjà passé, réponses conservées, puis recalculer les tentatives après avoir montré les notes avant et après, et vérifier le carnet de notes."
+  ],
+  "spaced_retrieval_series": [
+    "Programmer une révision espacée",
+    "Après une séance, créer de courts quiz formatifs tirés d'une même catégorie de questions, ouverts à J+1, J+3, J+7 et J+21, et seulement une fois l'activité de la séance achevée."
   ],
   "quiz_from_course_material": [
     "Écrire un quiz à partir du cours",
