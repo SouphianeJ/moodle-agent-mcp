@@ -30,13 +30,13 @@ const fr: Dict = {
     themeDark: 'Thème sombre',
   },
   home: {
-    eyebrow: 'MagicMood · serveur MCP pour Moodle',
+    eyebrow: 'Plugin Moodle libre · GPL v3',
     brandLine:
       'MagicMood est un serveur MCP pour Moodle : il relie Claude, ChatGPT, Mistral ou un autre client MCP à vos cours. C’est le plugin libre `local_mcpcourse` (GPL v3), affiché dans Moodle sous le nom « Moodle Agent MCP ».',
-    title: "Un assistant IA pour vos cours Moodle.",
-    titleAccent: 'vos cours Moodle',
+    title: 'MagicMood, serveur MCP pour Moodle',
+    titleAccent: 'serveur MCP pour Moodle',
     lead:
-      "Demandez en français ce que vous feriez à la main : construire un cours, corriger des copies, relancer un groupe. Quand c'est clair, l'assistant agit avec **vos** droits Moodle, puis vérifie le résultat ; s'il lui manque une information, il vous la demande.",
+      "Demandez à votre assistant IA de construire un cours, corriger des copies ou relancer un groupe. Il agit avec **vos** droits Moodle, puis vérifie. S'il lui manque une information, il vous la demande.",
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [

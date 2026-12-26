@@ -82,9 +82,6 @@ export default async function Home({ params }: Props) {
             <p className="lead">
               <Rich text={t.lead} />
             </p>
-            <p className="hero-brand">
-              <Rich text={t.brandLine} />
-            </p>
             <div className="actions">
               <Link className="btn btn-primary" href={href(lang, 'install')}>
                 {t.ctaPrimary} <Arrow />
@@ -164,6 +161,9 @@ export default async function Home({ params }: Props) {
               </li>
             ))}
           </ol>
+          <p className="band-brand">
+            <Rich text={t.brandLine} />
+          </p>
           <div className="actions">
             <Link className="btn btn-primary btn-big" href={href(lang, 'install')}>
               {t.startCta} <Arrow />

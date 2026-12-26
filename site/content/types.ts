@@ -56,7 +56,7 @@ export type Dict = {
   };
   home: {
     eyebrow: string;
-    /** What MagicMood is, under the lead: the technical name of the plugin and the former name of the site. */
+    /** What MagicMood is, under the steps of "how it works": the technical name of the plugin and the former name of the site. */
     brandLine: string;
     title: string;
     lead: string;
