@@ -3471,3 +3471,53 @@ h3 {
     font-size: 1.5rem;
   }
 }
+
+/* Phones: the long grids of cards in two voices become compact rows, the pictogram or the number beside the text. */
+@media (max-width: 640px) {
+  .grid {
+    gap: 12px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .voice h3::before,
+  .family-quip::before {
+    display: none;
+  }
+  .voice:has(> .ico),
+  ol.trust .voice {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  .voice:has(> .ico) > *,
+  ol.trust .voice > * {
+    grid-column: 2;
+  }
+  .voice > .ico,
+  ol.trust .voice > .lock-n {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    margin: 0;
+  }
+  .voice h3,
+  .family-quip,
+  ol.trust h3 {
+    margin-bottom: 4px;
+    font-size: 1.05rem;
+  }
+  .family-card {
+    padding-right: 44px;
+  }
+  .family-card .family-list {
+    display: none;
+  }
+  .family-card .family-note {
+    margin: 0;
+  }
+  .family-card .card-arrow {
+    right: 14px;
+    bottom: calc(50% - 10px);
+  }
+}
