@@ -4,6 +4,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { examples } from '@/content/examples';
 import { duration, measured, tokens } from '@/content/measured';
 import { Arrow, Check, Info, Shield } from '@/components/Icons';
+import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
@@ -30,10 +31,10 @@ export default async function ExamplesPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'examples', t.title)]} />
       <section className="page-head">
-        <div className="container">
+        <PageHead mascot="salue">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="mesures">
         <div className="container">

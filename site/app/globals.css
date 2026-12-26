@@ -3820,3 +3820,11 @@ h3 {
 .role-steps li {
   padding: 4px 0;
 }
+
+/* The images of the mascot have wide empty margins: on a phone, they step back so that the title stays high. */
+@media (max-width: 760px) {
+  .page-art-mascot {
+    width: 230px;
+    margin: -56px 0 -52px;
+  }
+}

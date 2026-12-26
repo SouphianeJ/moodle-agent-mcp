@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Info } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
+import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { approval } from '@/content/approval';
 import { getDict } from '@/lib/dict';
@@ -22,10 +23,10 @@ export default async function ApprovalPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'approval', t.title)]} />
       <section className="page-head">
-        <div className="container">
+        <PageHead mascot="securite">
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
-        </div>
+        </PageHead>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
