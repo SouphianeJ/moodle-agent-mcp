@@ -18,6 +18,11 @@ for (const s of scenarios) {
   if (!families[s.family]?.fr || !families[s.family]?.en) errors.push(`families.json: no label for ${s.family}`);
   if (!families[s.family]?.quip?.fr || !families[s.family]?.quip?.en) errors.push(`families.json: no quip for ${s.family}`);
 }
+for (const [id, family] of Object.entries(families)) {
+  for (const slug of family.first ?? []) {
+    if (!scenarios.some((s) => s.slug === slug && s.family === id)) errors.push(`families.json: ${slug} is not a scenario of ${id}`);
+  }
+}
 for (const slug of Object.keys(fr)) {
   if (!slug.startsWith('_') && !scenarios.some((s) => s.slug === slug)) errors.push(`scenarios.fr.json: ${slug} is not in the plugin any more`);
 }

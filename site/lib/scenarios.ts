@@ -15,12 +15,13 @@ export type Scenario = {
 /** `quip` is what a teacher says before reaching for the family: the human voice of its card. */
 export type Family = { id: string; label: string; quip: string; note?: string; icon: string; scenarios: Scenario[] };
 
-type FamilyLabels = Record<string, { fr: string; en: string; icon: string; quip: { fr: string; en: string }; note?: { fr: string; en: string } }>;
+type FamilyLabels = Record<string, { fr: string; en: string; icon: string; quip: { fr: string; en: string }; note?: { fr: string; en: string }; first?: string[] }>;
 const translations = fr as unknown as Record<string, [string, string]>;
 
-/** The scenarios of the plugin (generated list), grouped by family, in the order of the families file. */
+/** The scenarios of the plugin (generated list), grouped by family, in the order of the families file; `first` names those that open a family. */
 export function scenarioFamilies(lang: Locale): Family[] {
   const labels = families as FamilyLabels;
+  const rank = (first: string[] = [], slug: string) => (first.includes(slug) ? first.indexOf(slug) : first.length);
   const list = Object.entries(labels).map(([id, label]) => ({
     id,
     label: label[lang],
@@ -29,6 +30,7 @@ export function scenarioFamilies(lang: Locale): Family[] {
     icon: label.icon,
     scenarios: data.scenarios
       .filter((s) => s.family === id)
+      .sort((a, b) => rank(label.first, a.slug) - rank(label.first, b.slug))
       .map((s) => {
         const t = lang === 'fr' ? translations[s.slug] : undefined;
         return { slug: s.slug, family: s.family, risk: s.risk, title: t?.[0] ?? s.title, summary: t?.[1] ?? s.summary };
