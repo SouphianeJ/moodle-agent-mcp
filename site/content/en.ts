@@ -510,7 +510,15 @@ const en: Dict = {
     title: 'Skills for your assistant',
     lead:
       'Skills are instruction sheets that the assistant loads when a task calls for them. The eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, safeguards and final check. Use them together with the connector.',
-    listTitle: 'The eight skills: six generated from the scenario catalogue, two written by hand (create a game, exam review)',
+    startTitle: 'In three steps',
+    start: [
+      { title: 'Connect the assistant', text: 'A skill gives the plan; the connector is what acts in Moodle.' },
+      { title: 'Add a skill', text: 'Start with the one for your most frequent task.' },
+      { title: 'Ask as usual', text: 'The assistant loads the skill when the request calls for it.' },
+    ],
+    listTitle: 'Eight skills, one per family of tasks',
+    listNote: 'Six are generated from the scenario catalogue, two are written by hand (create a game, exam review).',
+    ask: 'When you say',
     download: 'Download the zip',
     scenarios: 'scenarios',
     scenario: 'scenario',

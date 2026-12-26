@@ -32,8 +32,21 @@ export default async function SkillsPage({ params }: Props) {
         </PageHead>
       </section>
       <div className="container" style={{ paddingBottom: 72 }}>
+        <section className="block" aria-labelledby="h-start">
+          <h2 id="h-start">{t.startTitle}</h2>
+          <ol className="steps steps-row">
+            {t.start.map((x) => (
+              <li key={x.title}>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section className="block" aria-labelledby="h-list">
           <h2 id="h-list">{t.listTitle}</h2>
+          <p className="card-muted">{t.listNote}</p>
           <div className="grid grid-3">
             {families.map((f) => (
               <article className="card skill-card" key={f.id}>
@@ -41,9 +54,14 @@ export default async function SkillsPage({ params }: Props) {
                   <FamilyIcon name={f.icon} />
                 </span>
                 <h3 style={{ margin: 0 }}>{f.label}</h3>
-                <code>{f.id}</code>
+                <p className="skill-quip">
+                  <span>{t.ask}</span> {f.quip}
+                </p>
                 <p className="card-muted" style={{ margin: 0, fontSize: '0.95rem' }}>
-                  {t.descriptions[f.id]} ({f.scenarios.length} {f.scenarios.length === 1 ? t.scenario : t.scenarios})
+                  {t.descriptions[f.id]}
+                </p>
+                <p className="skill-meta">
+                  <code>{f.id}</code> · {f.scenarios.length} {f.scenarios.length === 1 ? t.scenario : t.scenarios}
                 </p>
                 <a className="btn btn-ghost" href={skillZip(f.id)} rel="noopener" aria-label={`${t.download} ${f.id}`}>
                   <Download /> {t.download}
@@ -60,10 +78,10 @@ export default async function SkillsPage({ params }: Props) {
           </p>
           <div className="platforms" style={{ marginTop: 20 }}>
             {platforms[lang].map((p) => (
-              <article className="card platform" key={p.name}>
-                <h3>
-                  {p.name} <span className="tag">{p.status}</span>
-                </h3>
+              <details className="card platform platform-fold" key={p.name}>
+                <summary>
+                  <h3>{p.name}</h3> <span className="tag">{p.status}</span>
+                </summary>
                 <ol>
                   {p.steps.map((s) => (
                     <li key={s}>
@@ -82,7 +100,7 @@ export default async function SkillsPage({ params }: Props) {
                     </span>
                   ))}
                 </p>
-              </article>
+              </details>
             ))}
           </div>
         </section>

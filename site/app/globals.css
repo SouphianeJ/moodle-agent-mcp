@@ -3644,3 +3644,65 @@ h3 {
 .fold h3 {
   margin: 14px 0 10px;
 }
+
+/* Skills: three steps in a row, the sentence that calls each skill, the assistants folded. */
+.steps-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.skill-quip {
+  margin: 0;
+  font-weight: 600;
+}
+
+.skill-quip span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.skill-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.platform-fold {
+  align-self: start;
+}
+
+.platform-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.platform-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.platform-fold > summary h3 {
+  margin: 0;
+}
+
+.platform-fold > summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--accent-text);
+}
+
+.platform-fold[open] > summary::after {
+  content: '–';
+}
+
+@media (max-width: 860px) {
+  .steps-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

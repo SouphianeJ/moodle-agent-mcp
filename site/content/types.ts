@@ -201,7 +201,13 @@ export type Dict = {
   skills: {
     title: string;
     lead: string;
+    /** The three steps before the list. */
+    startTitle: string;
+    start: Step[];
     listTitle: string;
+    listNote: string;
+    /** Before the quip of a family: what one says for the skill to load. */
+    ask: string;
     download: string;
     scenarios: string;
     scenario: string;
