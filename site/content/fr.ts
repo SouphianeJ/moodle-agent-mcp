@@ -40,7 +40,7 @@ const fr: Dict = {
     title: 'MagicMood, serveur MCP pour Moodle',
     titleAccent: 'serveur MCP pour Moodle',
     lead:
-      "Demandez à votre assistant IA de créer un cours, d'en tirer un jeu noté, ou de repérer qui n'a pas rendu son travail et de préparer les relances. Il agit avec **vos** droits Moodle, puis vérifie. S'il lui manque une information, il vous la demande.",
+      "Demandez à votre assistant IA de créer un cours, un QCM ou un jeu noté, de dire ce que la classe n'a pas compris, ou de repérer qui n'a pas rendu son travail et de préparer les relances. Il agit avec **vos** droits Moodle, puis vérifie. S'il lui manque une information, il vous la demande.",
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
@@ -52,12 +52,14 @@ const fr: Dict = {
     doors: [
       {
         title: 'Vous enseignez',
-        text: "Créer un cours, en faire un jeu, voir qui a travaillé et relancer les autres : ce que vous pouvez demander, et ce qui attend votre accord.",
+        text: "Créer un cours, un QCM ou un jeu, voir ce qui n'est pas compris et qui a travaillé, relancer les autres : ce que vous pouvez demander, et ce qui attend votre accord.",
         cta: 'Voir des exemples',
         to: ['examples', 'illustratifs'],
         links: [
           { label: 'Un cours en une demande, en vidéo', to: ['demos', 'cours-une-demande'] },
+          { label: 'Un QCM écrit à partir du cours, en exemple', to: ['examples', 'qcm'] },
           { label: 'Un jeu noté, joué sur mobile, en vidéo', to: ['demos', 'jeu-mobile'] },
+          { label: 'Les questions à revoir après un examen, en vidéo', to: ['demos', 'bilan-examen'] },
           { label: 'Repérer qui décroche, puis relancer, en vidéo', to: ['demos', 'croiser-relancer'] },
           { label: 'Ce qui attend votre clic dans Moodle', to: ['approval'] },
         ],
@@ -78,23 +80,33 @@ const fr: Dict = {
     benefitsTitle: 'Ce que vous pouvez lui confier',
     benefits: [
       {
-        tag: 'Créer un cours',
-        title: "Je prépare le cours, tu remplis la liste.",
-        text: "Quatre semaines de pages et de devoirs, avec un quiz de synthèse, se demandent en une phrase. Précisez la mise en page voulue : encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Vous relisez le résultat.",
+        tag: "Créer un cours",
+        title: "Des pages, des devoirs et un quiz final",
+        text: "Quatre semaines de cours se demandent en une phrase. Précisez la mise en page voulue : encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Vous relisez le résultat.",
       },
       {
-        tag: 'En faire un jeu SCORM',
-        title: 'On révise. Mais ne leur dites pas.',
-        text: "Histoire à choix, jeu de gestion, escape game ou quiz chronométré : le serveur construit le jeu SCORM et le contrôle. Il se joue sur mobile et peut être noté. En compétition, chaque étudiant voit son rang, jamais le nom ni le score d'un autre.",
+        tag: "Créer un QCM",
+        title: "Des questions tirées de vos supports",
+        text: "L'assistant écrit les questions, avec un retour pour chaque réponse, et les range dans la banque de questions. Le quiz peut les tirer au hasard, pour varier d'un étudiant à l'autre. Vous le relisez avant de l'ouvrir.",
       },
       {
-        tag: 'Suivre et relancer',
-        title: 'Qui a vraiment travaillé ? Et qui a décroché ?',
+        tag: "Créer un jeu SCORM",
+        title: "Un jeu de révision, noté si vous le voulez",
+        text: "Histoire à choix, jeu de gestion, escape game ou quiz chronométré : le serveur construit le jeu et le contrôle. Il se joue sur mobile. En compétition, chaque étudiant voit son rang, jamais le nom ni le score d'un autre.",
+      },
+      {
+        tag: "Analyser un QCM",
+        title: "Les questions ratées et les notions à reprendre",
+        text: "L'assistant lit dans Moodle la réussite de chaque question, la mauvaise réponse la plus choisie et qui l'a choisie. Il en déduit des notions à reprendre ; vous jugez si l'interprétation est juste.",
+      },
+      {
+        tag: "Suivre et relancer",
+        title: "Le travail rendu, le travail manquant, les absences",
         text: "L'assistant croise les devoirs rendus, les dernières visites, les tentatives et les résultats, puis vous donne la liste. Il prépare les messages de relance. Par défaut, rien ne part avant votre clic dans Moodle.",
       },
       {
-        tag: 'Garder la main',
-        title: "Ah non… finalement, j'ai changé d'avis.",
+        tag: "Garder la main",
+        title: "Vos droits Moodle, et l'annulation quand elle existe",
         text: "L'assistant agit avec vos permissions Moodle, jamais plus. Près de la moitié des outils d'écriture (156 sur 332) peuvent être annulés si vous le lui demandez. Avant un changement large, il peut prendre un instantané du cours.",
       },
     ],
@@ -136,7 +148,7 @@ const fr: Dict = {
     ],
     scenariosTitle: '66 scénarios pour les tâches qui reviennent',
     scenariosText:
-      "Construire un cours, créer un jeu, suivre une classe, relancer, évaluer, corriger, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
+      "Construire un cours, écrire un QCM, créer un jeu, analyser des résultats, suivre une classe, relancer, corriger, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
     scenariosCta: 'Voir les 66 scénarios',
     trustTitle: "Ce qui limite l'assistant",
     trustLead: "Cinq contrôles s'appliquent à chaque écriture. Sur un nouveau site, la porte d'accès et tous les cours sont fermés.",
@@ -194,6 +206,7 @@ const fr: Dict = {
       moreTitle: "Les autres nouveautés",
       itemsTitle: "Dans la 2.9.1",
       items: [
+        "Après un quiz, l’assistant peut lire en un appel quels étudiants ont choisi chaque réponse d’une question.",
         "« Lire seulement » ou « Lire et modifier » : vous choisissez au moment d’autoriser l’assistant (OAuth). La lecture seule est cochée d’abord.",
         "Page « Première mise en service » : l’administrateur y voit, dans l’ordre, les réglages à faire et où en est le site.",
         "Les jeux SCORM écrits en anglais ont maintenant des boutons et des messages en anglais.",
@@ -233,7 +246,7 @@ const fr: Dict = {
       "Sept courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
     note:
       "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un cours en une demande » et « Croiser, puis relancer » datent du 26 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
-    homeTitle: 'Voir une session',
+    homeTitle: 'Une session réelle, en vidéo',
     homeLead:
       "Une enseignante demande, en français, de remplir un cours vide avec une mise en page soignée. L'assistant construit quatre semaines de pages et de devoirs, un quiz de synthèse, puis un jeu de révision.",
     examplesTitle: 'Repérer qui décroche, puis relancer, en vidéo',
@@ -271,7 +284,7 @@ const fr: Dict = {
   examples: {
     title: 'Exemples de demandes',
     lead:
-      "Créer des cours, suivre une classe, relancer : d’abord quatre demandes passées et mesurées sur un Moodle de test. Puis douze demandes d'enseignants, de responsables de formation et d'administrateurs, avec la réponse type de l'assistant : chacune suit les étapes et les garde-fous d'un scénario du plugin.",
+      "Créer des cours et des QCM, analyser des réponses, suivre une classe, relancer : d’abord quatre demandes passées et mesurées sur un Moodle de test. Puis quatorze demandes d'enseignants, de responsables de formation et d'administrateurs, avec la réponse type de l'assistant : chacune suit les étapes et les garde-fous d'un scénario du plugin.",
     disclaimer:
       'Exemples illustratifs : les cours, personnes et chiffres sont inventés. Les réponses réelles dépendent de votre site, de vos droits et de votre assistant.',
     request: 'Demande',
@@ -571,13 +584,13 @@ const fr: Dict = {
     licence: 'Licence des skills : GNU GPL v3 ou ultérieure, comme le plugin dont elles sont tirées.',
     descriptions: {
       'moodle-build-course-content': 'Construire un cours, un escape game de révision, une leçon, un H5P, un SCORM, un glossaire, un wiki, une base de données, publier des ressources.',
-      'moodle-create-assessment': 'Examen sécurisé, quiz d’entraînement, quiz écrit à partir des supports du cours, série de révision espacée, devoir et carnet de notes.',
+      'moodle-create-assessment': 'QCM écrit à partir des supports du cours, quiz d’entraînement, examen sécurisé avec questions tirées au hasard, série de révision espacée, devoir et carnet de notes.',
       'moodle-grade-student-work': 'Corriger des devoirs, les questions ouvertes d’un quiz, un atelier entre pairs ; saisir et exporter les notes d’un oral.',
       'moodle-follow-class': 'Activité de chacun, remises manquantes, relance des décrocheurs, résultats, SCORM, remédiation après un quiz, présences, conseil de classe, rapports, journaux, plans, certificats, preuves de compétences.',
       'moodle-communicate-and-organize': 'Annonces, réponses au forum, groupes, tiers-temps d’un étudiant, inscriptions, classe virtuelle, ouverture de session.',
       'moodle-maintain-course': 'Rentrée suivante, dates, réinitialisation, archivage, catégories, annulation, audit, accessibilité, stockage.',
       'moodle-create-game': 'Concevoir un jeu sérieux avec l’enseignant et le publier dans Moodle en activité SCORM, notée ou non : récit à embranchements, jeu de gestion ou mini-jeux.',
-      'moodle-review-exam': 'Rédiger pour l’enseignant le bilan d’un quiz à partir de ses statistiques et de ses drapeaux, en lecture seule.',
+      'moodle-review-exam': 'Rédiger pour l’enseignant le bilan d’un quiz à partir de ses statistiques : questions ratées, réponses choisies, notions à reprendre. En lecture seule.',
     },
   },
   tests: {
@@ -731,11 +744,19 @@ const fr: Dict = {
     items: [
       {
         q: 'Qu’est-ce que MagicMood ?',
-        a: 'MagicMood est un serveur MCP pour Moodle : un plugin libre (`local_mcpcourse`, GNU GPL v3), installé dans votre Moodle 4.1 à 5.3. Il permet à un assistant IA comme Claude, ChatGPT ou Mistral Le Chat de créer des cours et des jeux, de suivre le travail des étudiants et de préparer les relances, à votre demande et avec vos droits Moodle.',
+        a: 'MagicMood est un serveur MCP pour Moodle : un plugin libre (`local_mcpcourse`, GNU GPL v3), installé dans votre Moodle 4.1 à 5.3. Il permet à un assistant IA comme Claude, ChatGPT ou Mistral Le Chat de créer des cours, des QCM et des jeux, d’analyser les réponses, de suivre le travail des étudiants et de préparer les relances, à votre demande et avec vos droits Moodle.',
       },
       {
         q: "Peut-il créer un cours complet ?",
         a: "Oui. En une demande, l'assistant crée les sections, les pages, les devoirs et un quiz avec ses questions, dans un cours que vous avez ouvert. Précisez la mise en page voulue : titres, encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Relisez le contenu avant de le montrer aux étudiants.",
+      },
+      {
+        q: "Peut-on créer un quiz Moodle avec l'IA ?",
+        a: "Oui. L'assistant lit les supports du cours, écrit les questions avec un retour pour chaque réponse, puis crée le quiz. Il sait écrire des QCM, des questions vrai ou faux, à réponse courte, numériques ou d'appariement. Les questions vont dans la banque de questions, et le quiz peut les tirer au hasard dans une catégorie. Quand il part de vos supports, le scénario garde le quiz masqué jusqu'à votre relecture. L'outil d'annulation ne défait pas la création d'un quiz : s'il ne convient pas, vous le modifiez ou le supprimez.",
+      },
+      {
+        q: "Peut-il dire ce que la classe n'a pas compris à un QCM ?",
+        a: "Oui. Il lit les statistiques de Moodle : la réussite de chaque question, les réponses choisies et leur part. Il peut aussi lister les étudiants qui ont choisi une réponse donnée, puis proposer les notions à reprendre ou un court quiz de remédiation réservé à ces étudiants. L'administrateur doit avoir ouvert la famille des notes. Un taux d'échec ne dit pas pourquoi : la question est peut-être mal posée. À vous de trancher.",
       },
       {
         q: "Peut-il créer un jeu SCORM noté ?",

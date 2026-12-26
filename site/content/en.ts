@@ -39,7 +39,7 @@ const en: Dict = {
     title: 'MagicMood, MCP server for Moodle',
     titleAccent: 'MCP server for Moodle',
     lead:
-      'Ask your AI assistant to create a course, turn it into a graded game, or find out who has not handed in their work and prepare the reminders. It acts with **your** Moodle rights, then checks. If something is missing, it asks you.',
+      'Ask your AI assistant to create a course, a quiz or a graded game, to tell you what the class has not understood, or to find out who has not handed in their work and prepare the reminders. It acts with **your** Moodle rights, then checks. If something is missing, it asks you.',
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
@@ -51,12 +51,14 @@ const en: Dict = {
     doors: [
       {
         title: 'You teach',
-        text: 'Create a course, turn it into a game, see who has done the work and remind the others: what you can ask for, and what waits for your approval.',
+        text: 'Create a course, a quiz or a game, see what is not understood and who has done the work, remind the others: what you can ask for, and what waits for your approval.',
         cta: 'See examples',
         to: ['examples', 'illustratifs'],
         links: [
           { label: 'A course in one request, on video', to: ['demos', 'cours-une-demande'] },
+          { label: 'A quiz written from the course, as an example', to: ['examples', 'qcm'] },
           { label: 'A graded game, played on a phone, on video', to: ['demos', 'jeu-mobile'] },
+          { label: 'The questions to look at after an exam, on video', to: ['demos', 'bilan-examen'] },
           { label: 'Spot who is dropping out, then follow up, on video', to: ['demos', 'croiser-relancer'] },
           { label: 'What waits for your click in Moodle', to: ['approval'] },
         ],
@@ -77,23 +79,33 @@ const en: Dict = {
     benefitsTitle: 'What you can hand over',
     benefits: [
       {
-        tag: 'Create a course',
-        title: "I plan the course, you work through the list.",
-        text: "You can ask for four weeks of pages and assignments, with a final quiz, in one sentence. Say which layout you want: boxes, tables and diagrams can still be edited in the Moodle editor. You review the result.",
+        tag: "Create a course",
+        title: "Pages, assignments and a final quiz",
+        text: "You can ask for four weeks of teaching in one sentence. Say which layout you want: boxes, tables and diagrams can still be edited in the Moodle editor. You review the result.",
       },
       {
-        tag: 'Turn it into a SCORM game',
-        title: "It's revision. Just don't tell them.",
-        text: "A branching story, a management game, an escape game or a timed quiz: the server builds the SCORM game and checks it. It can be played on a phone and graded. In competition mode, students see their own rank, never the name or score of another student.",
+        tag: "Create a quiz",
+        title: "Questions drawn from your own material",
+        text: "The assistant writes the questions, with feedback on each answer, and stores them in the question bank. The quiz can draw them at random, so that they vary from one student to the next. You review it before you open it.",
       },
       {
-        tag: 'Follow and remind',
-        title: 'Who has really done the work? And who has dropped out?',
+        tag: "Create a SCORM game",
+        title: "A revision game, graded if you wish",
+        text: "A branching story, a management game, an escape game or a timed quiz: the server builds the game and checks it. It can be played on a phone. In competition mode, students see their own rank, never the name or score of another student.",
+      },
+      {
+        tag: "Analyse a quiz",
+        title: "The questions missed and the points to teach again",
+        text: "The assistant reads in Moodle the success rate of each question, the wrong answer chosen most and who chose it. It suggests points to teach again; you judge whether that reading is right.",
+      },
+      {
+        tag: "Follow and remind",
+        title: "Work handed in, work missing, absences",
         text: "The assistant cross-checks submissions, last visits, attempts and results, then gives you the list. It prepares the reminder messages. By default, nothing is sent before your click in Moodle.",
       },
       {
-        tag: 'Stay in control',
-        title: 'Actually… you know what? I changed my mind.',
+        tag: "Stay in control",
+        title: "Your Moodle rights, and undo where it exists",
         text: "The assistant acts with your Moodle permissions, never more. Nearly half of the write tools (156 of 332) can be undone if you ask it. Before a wide change, it can take a snapshot of the course.",
       },
     ],
@@ -134,7 +146,7 @@ const en: Dict = {
     ],
     scenariosTitle: '66 scenarios for recurring tasks',
     scenariosText:
-      'Build a course, create a game, follow a class, send reminders, assess, grade, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
+      'Build a course, write a quiz, create a game, analyse results, follow a class, send reminders, grade, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
     scenariosCta: 'See the 66 scenarios',
     trustTitle: "What limits the assistant",
     trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
@@ -192,6 +204,7 @@ const en: Dict = {
       moreTitle: "The other new features",
       itemsTitle: "In 2.9.1",
       items: [
+        "After a quiz, the assistant can read in one call which students chose each answer to a question.",
         "“Read only” or “Read and change”: you choose when you authorise the assistant (OAuth). Read only is selected first.",
         "A “First set-up” page: the administrator sees the settings to make, in order, and where the site stands.",
         "SCORM games written in English now have their buttons and messages in English.",
@@ -231,7 +244,7 @@ const en: Dict = {
       'Seven short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
       'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A course in one request” and “Cross-check, then follow up” date from 26 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
-    homeTitle: 'Watch a session',
+    homeTitle: 'A real session, on video',
     homeLead:
       "A teacher asks, in French, to fill an empty course with a careful layout. The assistant builds four weeks of pages and assignments, a final quiz, then a revision game.",
     examplesTitle: 'Spot who is dropping out, then follow up, on video',
@@ -269,7 +282,7 @@ const en: Dict = {
   examples: {
     title: 'Example requests',
     lead:
-      "Create courses, follow a class, send reminders: first, four requests run and measured on a test Moodle. Then twelve requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
+      "Create courses and quizzes, analyse answers, follow a class, send reminders: first, four requests run and measured on a test Moodle. Then fourteen requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
     disclaimer:
       'Illustrative examples: courses, people and figures are made up. Real answers depend on your site, your rights and your assistant.',
     request: 'Request',
@@ -563,13 +576,13 @@ const en: Dict = {
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
       'moodle-build-course-content': 'Build a course, a revision escape game, a lesson, H5P, SCORM, a glossary, a wiki, a database, publish resources.',
-      'moodle-create-assessment': 'Secure exam, practice quiz, quiz written from the course material, spaced retrieval series, assignment and gradebook.',
+      'moodle-create-assessment': 'Quiz written from the course material, practice quiz, secure exam with questions drawn at random, spaced retrieval series, assignment and gradebook.',
       'moodle-grade-student-work': 'Grade assignments, the open questions of a quiz, a peer workshop; enter and export the grades of an oral.',
       'moodle-follow-class': 'Activity of each student, missing submissions, re-engaging inactive students, results, SCORM, remediation after a quiz, attendance, class council, reports, logs, plans, certificates, evidence of competencies.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
       'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, accessibility, storage.',
       'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity, graded or not: a branching story, a management simulation or mini-games.',
-      'moodle-review-exam': 'Write the review of a quiz for its teacher from its statistics and flags, read-only.',
+      'moodle-review-exam': 'Write the review of a quiz for its teacher from its statistics: questions missed, answers chosen, points to teach again. Read-only.',
     },
   },
   tests: {
@@ -723,11 +736,19 @@ const en: Dict = {
     items: [
       {
         q: 'What is MagicMood?',
-        a: 'MagicMood is an MCP server for Moodle: a free, open-source plugin (`local_mcpcourse`, GNU GPL v3), installed in your Moodle 4.1 to 5.3. It lets an AI assistant such as Claude, ChatGPT or Mistral Le Chat create courses and games, follow the work of students and prepare reminders, at your request and with your Moodle rights.',
+        a: 'MagicMood is an MCP server for Moodle: a free, open-source plugin (`local_mcpcourse`, GNU GPL v3), installed in your Moodle 4.1 to 5.3. It lets an AI assistant such as Claude, ChatGPT or Mistral Le Chat create courses, quizzes and games, analyse the answers, follow the work of students and prepare reminders, at your request and with your Moodle rights.',
       },
       {
         q: "Can it create a complete course?",
         a: "Yes. From one request, the assistant creates the sections, the pages, the assignments and a quiz with its questions, in a course that you have opened. Say which layout you want: headings, boxes, tables and diagrams can still be edited in the Moodle editor. Review the content before you show it to students.",
+      },
+      {
+        q: "Can I create a Moodle quiz with AI?",
+        a: "Yes. The assistant reads the course material, writes the questions with feedback on each answer, then creates the quiz. It can write multiple choice, true/false, short answer, numerical and matching questions. The questions go into the question bank, and the quiz can draw them at random from a category. When it starts from your material, the scenario keeps the quiz hidden until you have reviewed it. The undo tool does not reverse the creation of a quiz: if it does not suit you, edit it or delete it.",
+      },
+      {
+        q: "Can it tell what the class has not understood in a quiz?",
+        a: "Yes. It reads the statistics of Moodle: the success rate of each question, the answers chosen and their share. It can also list the students who chose a given answer, then suggest points to teach again or a short remedial quiz open only to those students. The administrator must have opened the grades family. A failure rate does not say why: the question may be badly worded. That is for you to decide.",
       },
       {
         q: "Can it create a graded SCORM game?",

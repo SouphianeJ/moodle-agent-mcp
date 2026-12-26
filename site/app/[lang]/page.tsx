@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMeta(asLocale((await params).lang), '');
 }
 
-const benefitIcons = ['build', 'game', 'follow', 'undo'];
+const benefitIcons = ['build', 'assess', 'game', 'follow', 'rights', 'undo'];
 
 /** The title with its accent words in orange. */
 function HeroTitle({ title, accent }: { title: string; accent: string }) {
@@ -29,28 +29,6 @@ function HeroTitle({ title, accent }: { title: string; accent: string }) {
       <span className="hl">{accent}</span>
       {title.slice(at + accent.length)}
     </h1>
-  );
-}
-
-/** A card in two voices: the plain name of the feature, what one says to oneself, then the exact explanation. */
-function VoiceCard({ tag, title, text, icon }: { tag?: string; title: string; text: string; icon?: string }) {
-  return (
-    <article className="card voice">
-      {icon ? (
-        <span className="ico">
-          <FamilyIcon name={icon} />
-        </span>
-      ) : null}
-      {tag ? (
-        <p className="card-tag">
-          <Rich text={tag} />
-        </p>
-      ) : null}
-      <h3>{title}</h3>
-      <p className="card-muted">
-        <Rich text={text} />
-      </p>
-    </article>
   );
 }
 
@@ -92,6 +70,28 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="demo">
+        <div className="container demo-section">
+          <div className="section-head">
+            <h2 id="demo">{d.homeTitle}</h2>
+            <p className="lead">{d.homeLead}</p>
+          </div>
+          <div className="demo-stage">
+            <DemoVideo id="cours-une-demande" lang={lang} t={d} />
+            <div className="demo-side">
+              <DemoThumb id="jeu-mobile" lang={lang} />
+              <DemoThumb id="bilan-examen" lang={lang} />
+              <DemoThumb id="croiser-relancer" lang={lang} />
+            </div>
+          </div>
+          <div className="actions">
+            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
+              {d.all} <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="start">
         <div className="container">
           <div className="section-head">
@@ -124,32 +124,17 @@ export default async function Home({ params }: Props) {
           <div className="section-head">
             <h2 id="benefits">{t.benefitsTitle}</h2>
           </div>
-          <div className="grid grid-4">
+          <div className="grid grid-3">
             {t.benefits.map((b, i) => (
-              <VoiceCard key={b.title} icon={benefitIcons[i] ?? 'plan'} {...b} />
+              <article className="card" key={b.title}>
+                <span className="ico">
+                  <FamilyIcon name={benefitIcons[i] ?? 'plan'} />
+                </span>
+                {b.tag ? <p className="card-tag">{b.tag}</p> : null}
+                <h3>{b.title}</h3>
+                <p className="card-muted">{b.text}</p>
+              </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="demo">
-        <div className="container demo-section">
-          <div className="section-head">
-            <h2 id="demo">{d.homeTitle}</h2>
-            <p className="lead">{d.homeLead}</p>
-          </div>
-          <div className="demo-stage">
-            <DemoVideo id="cours-une-demande" lang={lang} t={d} />
-            <div className="demo-side">
-              <DemoThumb id="jeu-mobile" lang={lang} />
-              <DemoThumb id="croiser-relancer" lang={lang} />
-              <DemoThumb id="bilan-examen" lang={lang} />
-            </div>
-          </div>
-          <div className="actions">
-            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
-              {d.all} <Arrow />
-            </Link>
           </div>
         </div>
       </section>

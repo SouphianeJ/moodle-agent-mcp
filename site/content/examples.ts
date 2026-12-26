@@ -25,6 +25,21 @@ export const examples: Record<Locale, Example[]> = {
       guard: 'Dans un cours qui contient déjà des activités, l’assistant demande confirmation avant d’écrire.',
     },
     {
+      id: 'qcm',
+      persona: 'Enseignante, collège',
+      scenario: 'quiz_from_course_material',
+      request: 'Écris un QCM de 10 questions sur la photosynthèse à partir des pages du chapitre 2, avec une explication pour chaque réponse.',
+      plan: [
+        'Cherche la notion dans le cours et lit les pages du chapitre.',
+        'Écrit les questions à partir de ces pages seulement, et vous les montre avec leur source.',
+        'Crée le quiz masqué avec ses questions, puis relit la liste dans Moodle.',
+      ],
+      result: [
+        '« Le QCM est en section 2, masqué : 10 questions, quatre réponses chacune, une explication par réponse. Chaque question indique la page dont elle vient. Relisez-le ; je l’afficherai quand vous me le direz. »',
+      ],
+      guard: 'Le quiz reste masqué jusqu’à votre accord. L’annulation ne défait pas sa création : relisez les questions avant.',
+    },
+    {
       id: 'game',
       persona: 'Formatrice, sécurité au travail',
       scenario: 'scorm_build',
@@ -38,6 +53,36 @@ export const examples: Record<Locale, Example[]> = {
         '« Le jeu est en section 2 : une histoire à choix, trois fins, deux questions, une note sur 100 et un seuil de réussite à 70. Chaque stagiaire verra son rang. Jouez-le une fois vous-même, sur un téléphone aussi, avant de l’annoncer. »',
       ],
       guard: 'Un jeu incohérent est refusé avec les raisons : l’assistant le corrige avant de créer l’activité.',
+    },
+    {
+      id: 'quiz',
+      persona: 'Enseignant, première année de licence',
+      scenario: 'quiz_results_analysis',
+      request: 'Comment s’est passé le quiz du chapitre 3 ? Qu’est-ce que je dois reprendre en cours ?',
+      plan: [
+        'Lit les statistiques du quiz : facilité et discrimination de chaque question.',
+        'Lit les réponses des questions ratées pour repérer les erreurs fréquentes.',
+        'Regarde qui n’a pas passé le quiz, sans contacter personne.',
+      ],
+      result: [
+        '« Moyenne 11,8/20. Les questions 4 et 7 ont un taux de réussite sous 30 % : la plupart confondent actif et passif. Je vous propose de reprendre ce point avec un exemple. 5 étudiants sont sous 8/20 ; 3 n’ont pas passé le quiz. »',
+      ],
+      guard: 'Lecture seule : aucune écriture, et les résultats nominatifs restent entre vous et l’assistant.',
+    },
+    {
+      id: 'remedy',
+      persona: 'Enseignante, lycée',
+      scenario: 'quiz_misconception_remediation',
+      request: 'Qui s’est trompé de la même façon à la question 4 ? Prépare un court exercice pour ces élèves seulement.',
+      plan: [
+        'Repère la mauvaise réponse la plus choisie, puis les élèves qui l’ont choisie.',
+        'Vous montre la liste et trois à cinq questions sur ce point, et attend votre accord.',
+        'Crée le petit quiz, réservé à un groupe au nom neutre, et prépare le message d’invitation.',
+      ],
+      result: [
+        '« À la question 4, 9 élèves sur 28 ont confondu vitesse et accélération. Le quiz “Atelier B”, 4 questions, n’est visible que d’eux. Le message d’invitation attend votre approbation dans Moodle. »',
+      ],
+      guard: 'Ni le nom du groupe ni le message ne parlent d’erreur ou de note.',
     },
     {
       id: 'activity',
@@ -85,32 +130,17 @@ export const examples: Record<Locale, Example[]> = {
       guard: 'Un message envoyé ne peut pas être rappelé : vous relisez la liste et le texte dans Moodle, puis vous approuvez d’un clic.',
     },
     {
-      id: 'quiz',
-      persona: 'Enseignant, première année de licence',
-      scenario: 'quiz_results_analysis',
-      request: 'Comment s’est passé le quiz du chapitre 3 ? Qu’est-ce que je dois reprendre en cours ?',
-      plan: [
-        'Lit les statistiques du quiz : facilité et discrimination de chaque question.',
-        'Lit les réponses des questions ratées pour repérer les erreurs fréquentes.',
-        'Regarde qui n’a pas passé le quiz, sans contacter personne.',
-      ],
-      result: [
-        '« Moyenne 11,8/20. Les questions 4 et 7 ont un taux de réussite sous 30 % : la plupart confondent actif et passif. Je vous propose de reprendre ce point avec un exemple. 5 étudiants sont sous 8/20 ; 3 n’ont pas passé le quiz. »',
-      ],
-      guard: 'Lecture seule : aucune écriture, et les résultats nominatifs restent entre vous et l’assistant.',
-    },
-    {
       id: 'exam',
       persona: 'Enseignante, classe préparatoire',
       scenario: 'exam_setup_secure',
-      request: 'Crée l’examen de mi-semestre : 20 questions, 1 h 30, une seule tentative. Le groupe “Tiers-temps” a 30 minutes de plus.',
+      request: 'Crée l’examen de mi-semestre : 20 questions tirées au hasard parmi les 60 de ma banque, 1 h 30, une seule tentative. Le groupe “Tiers-temps” a 30 minutes de plus.',
       plan: [
-        'Crée une catégorie de questions dédiée à l’examen et y place les questions.',
+        'Vérifie que la catégorie de la banque contient assez de questions pour le tirage.',
         'Crée le quiz avec des réglages verrouillés : une tentative, envoi automatique à l’échéance, correction différée.',
-        'Ajoute la dérogation de temps du groupe, puis relit les questions et les réglages.',
+        'Ajoute les 20 questions au hasard et la dérogation de temps du groupe, puis relit les questions et les réglages.',
       ],
       result: [
-        '« L’examen est prêt, masqué, avec 20 questions et une durée de 1 h 30. Le groupe “Tiers-temps” a 2 h. Prévisualisez-le avant de l’ouvrir aux étudiants. »',
+        '« L’examen est prêt, masqué, avec 20 questions tirées au hasard pour chaque étudiant et une durée de 1 h 30. Le groupe “Tiers-temps” a 2 h. Prévisualisez-le avant de l’ouvrir aux étudiants. »',
       ],
       guard: 'Les réglages d’examen (relecture fermée pendant l’épreuve, une seule tentative) ne changent que sur votre demande expresse.',
     },
@@ -208,6 +238,21 @@ export const examples: Record<Locale, Example[]> = {
       guard: 'In a course that already has activities, the assistant asks for confirmation before writing.',
     },
     {
+      id: 'qcm',
+      persona: 'Teacher, lower secondary school',
+      scenario: 'quiz_from_course_material',
+      request: 'Write a 10-question multiple choice quiz on photosynthesis from the pages of chapter 2, with an explanation for each answer.',
+      plan: [
+        'Searches the course for the topic and reads the pages of the chapter.',
+        'Writes the questions from these pages only, and shows them to you with their source.',
+        'Creates the quiz, hidden, with its questions, then reads the list back in Moodle.',
+      ],
+      result: [
+        '"The quiz is in section 2, hidden: 10 questions, four answers each, one explanation per answer. Each question names the page it comes from. Review it; I will show it when you tell me to."',
+      ],
+      guard: 'The quiz stays hidden until you agree. Undo does not reverse its creation: review the questions first.',
+    },
+    {
       id: 'game',
       persona: 'Trainer, workplace safety',
       scenario: 'scorm_build',
@@ -221,6 +266,36 @@ export const examples: Record<Locale, Example[]> = {
         '"The game is in section 2: a branching story, three endings, two questions, a grade out of 100 and a pass mark of 70. Each trainee will see their own rank. Play it once yourself, on a phone too, before you announce it."',
       ],
       guard: 'An inconsistent game is refused with the reasons: the assistant corrects it before creating the activity.',
+    },
+    {
+      id: 'quiz',
+      persona: 'Lecturer, first year',
+      scenario: 'quiz_results_analysis',
+      request: 'How did the chapter 3 quiz go? What should I teach again?',
+      plan: [
+        'Reads the quiz statistics: facility and discrimination of each question.',
+        'Reads the answers to the questions most students got wrong to find the common mistakes.',
+        'Checks who did not take the quiz, without contacting anyone.',
+      ],
+      result: [
+        '"Average 11.8/20. Questions 4 and 7 have a success rate under 30%: most students mix up assets and liabilities. I suggest going over this with an example. 5 students are under 8/20; 3 did not take the quiz."',
+      ],
+      guard: 'Read-only: no write, and the named results stay between you and the assistant.',
+    },
+    {
+      id: 'remedy',
+      persona: 'Teacher, upper secondary school',
+      scenario: 'quiz_misconception_remediation',
+      request: 'Who made the same mistake in question 4? Prepare a short exercise for those students only.',
+      plan: [
+        'Finds the wrong answer chosen most, then the students who chose it.',
+        'Shows you the list and three to five questions on this point, and waits for your agreement.',
+        'Creates the short quiz, open only to a group with a neutral name, and prepares the invitation message.',
+      ],
+      result: [
+        '"In question 4, 9 students out of 28 mixed up speed and acceleration. The quiz ‘Workshop B’, 4 questions, is visible only to them. The invitation message is waiting for your approval in Moodle."',
+      ],
+      guard: 'Neither the name of the group nor the message mentions a mistake or a grade.',
     },
     {
       id: 'activity',
@@ -268,32 +343,17 @@ export const examples: Record<Locale, Example[]> = {
       guard: 'A sent message cannot be recalled: you read the list and the text in Moodle, then approve with a click.',
     },
     {
-      id: 'quiz',
-      persona: 'Lecturer, first year',
-      scenario: 'quiz_results_analysis',
-      request: 'How did the chapter 3 quiz go? What should I teach again?',
-      plan: [
-        'Reads the quiz statistics: facility and discrimination of each question.',
-        'Reads the answers to the questions most students got wrong to find the common mistakes.',
-        'Checks who did not take the quiz, without contacting anyone.',
-      ],
-      result: [
-        '"Average 11.8/20. Questions 4 and 7 have a success rate under 30%: most students mix up assets and liabilities. I suggest going over this with an example. 5 students are under 8/20; 3 did not take the quiz."',
-      ],
-      guard: 'Read-only: no write, and the named results stay between you and the assistant.',
-    },
-    {
       id: 'exam',
       persona: 'Teacher, preparatory class',
       scenario: 'exam_setup_secure',
-      request: 'Create the mid-term exam: 20 questions, 90 minutes, one attempt. The "Extra time" group gets 30 more minutes.',
+      request: 'Create the mid-term exam: 20 questions drawn at random from the 60 in my bank, 90 minutes, one attempt. The "Extra time" group gets 30 more minutes.',
       plan: [
-        'Creates a question category for the exam and puts the questions in it.',
+        'Checks that the category of the bank holds enough questions for the draw.',
         'Creates the quiz with locked settings: one attempt, automatic submission at the deadline, deferred feedback.',
-        'Adds the time override of the group, then reads the questions and the settings back.',
+        'Adds the 20 random questions and the time override of the group, then reads the questions and the settings back.',
       ],
       result: [
-        '"The exam is ready and hidden, with 20 questions and 90 minutes. The ‘Extra time’ group has 2 hours. Preview it before you open it to students."',
+        '"The exam is ready and hidden, with 20 questions drawn at random for each student and 90 minutes. The ‘Extra time’ group has 2 hours. Preview it before you open it to students."',
       ],
       guard: 'Exam settings (review closed during the attempt, a single attempt) change only on your explicit request.',
     },
