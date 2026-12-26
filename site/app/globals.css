@@ -3811,3 +3811,12 @@ h3 {
     border: 1px solid;
   }
 }
+
+/* Installation: who does what. */
+.role-steps {
+  padding-left: 1.3em;
+}
+
+.role-steps li {
+  padding: 4px 0;
+}

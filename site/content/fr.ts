@@ -391,6 +391,30 @@ const fr: Dict = {
     lead:
       "Pour l'administrateur Moodle : installer le plugin, choisir le mode d'authentification, ouvrir la porte d'accès, puis connecter les assistants. Le plugin s'installe fermé : rien ne se passe tant que ces étapes ne sont pas faites.",
     toc: 'Sur cette page',
+    rolesTitle: 'Qui fait quoi',
+    roles: [
+      {
+        when: "Une fois, pour l'établissement",
+        who: 'La personne qui administre Moodle',
+        steps: [
+          { label: 'Installe le plugin', to: ['install', 'plugin'] },
+          { label: "Choisit le mode d'authentification", to: ['install', 'mode'] },
+          { label: "Ouvre la porte d'accès", to: ['install', 'gate'] },
+          { label: "Ouvre les familles d'outils utiles", to: ['install', 'families'] },
+        ],
+        end: 'La page « Première mise en service » du plugin dit où en est le site.',
+      },
+      {
+        when: 'Ensuite, chaque personne autorisée',
+        who: "L'enseignant ou l'enseignante",
+        steps: [
+          { label: "Colle l'adresse du connecteur dans son assistant", to: ['install', 'connect'] },
+          { label: "Autorise l'assistant dans Moodle", to: ['install', 'connect'] },
+          { label: "Ouvre un premier cours à l'assistant", to: ['security', 'editable'] },
+        ],
+        end: 'Premier essai : « Que peux-tu faire sur ce site Moodle ? »',
+      },
+    ],
     adminTitle: 'Installer le plugin',
     adminSteps: [
       {

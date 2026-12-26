@@ -388,6 +388,30 @@ const en: Dict = {
     lead:
       'For the Moodle administrator: install the plugin, choose the authentication mode, open the access gate, then connect the assistants. The plugin installs closed: nothing happens until these steps are done.',
     toc: 'On this page',
+    rolesTitle: 'Who does what',
+    roles: [
+      {
+        when: 'Once, for the institution',
+        who: 'The person who runs Moodle',
+        steps: [
+          { label: 'Installs the plugin', to: ['install', 'plugin'] },
+          { label: 'Chooses the authentication mode', to: ['install', 'mode'] },
+          { label: 'Opens the access gate', to: ['install', 'gate'] },
+          { label: 'Opens the useful tool families', to: ['install', 'families'] },
+        ],
+        end: 'The “First set-up” page of the plugin says where the site stands.',
+      },
+      {
+        when: 'Then, each authorised person',
+        who: 'The teacher',
+        steps: [
+          { label: 'Pastes the connector address into their assistant', to: ['install', 'connect'] },
+          { label: 'Authorises the assistant in Moodle', to: ['install', 'connect'] },
+          { label: 'Opens a first course to the assistant', to: ['security', 'editable'] },
+        ],
+        end: 'First try: “What can you do on this Moodle site?”',
+      },
+    ],
     adminTitle: 'Install the plugin',
     adminSteps: [
       {

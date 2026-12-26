@@ -159,6 +159,9 @@ export type Dict = {
     title: string;
     lead: string;
     toc: string;
+    /** Who does what: once for the institution, then each person. */
+    rolesTitle: string;
+    roles: { when: string; who: string; steps: { label: string; to: [page: PageKey, hash?: string] }[]; end: string }[];
     adminTitle: string;
     adminSteps: Step[];
     download: string;

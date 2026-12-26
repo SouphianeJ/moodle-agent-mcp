@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { Arrow, External, Info } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import type { Dict } from '@/content/types';
 import { getDict } from '@/lib/dict';
-import { asLocale } from '@/lib/i18n';
+import { asLocale, href } from '@/lib/i18n';
 import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { site } from '@/lib/site';
@@ -88,6 +89,26 @@ export default async function InstallPage({ params }: Props) {
         </PageHead>
       </section>
       <div className="container" style={{ paddingBottom: 72 }}>
+        <section className="block" aria-labelledby="h-roles">
+          <h2 id="h-roles">{t.rolesTitle}</h2>
+          <div className="grid grid-2">
+            {t.roles.map((r) => (
+              <article className="card" key={r.who}>
+                <p className="card-tag">{r.when}</p>
+                <h3>{r.who}</h3>
+                <ol className="role-steps">
+                  {r.steps.map((x) => (
+                    <li key={x.label}>
+                      <Link href={href(lang, ...x.to)}>{x.label}</Link>
+                    </li>
+                  ))}
+                </ol>
+                <p className="card-muted">{r.end}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="block" id="plugin" aria-labelledby="h-plugin">
           <h2 id="h-plugin">{t.adminTitle}</h2>
           <ol className="steps" style={{ maxWidth: 820 }}>
