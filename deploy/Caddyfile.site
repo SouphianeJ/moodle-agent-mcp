@@ -33,6 +33,10 @@ moodle-mcp.petits-detours.fr {
 	@pages not path /_next/static/*
 	header @pages Cache-Control "public, max-age=0, must-revalidate"
 
+	# The demos are videos: the MIME table of Caddy gives .webm as audio/webm.
+	@webm path *.webm
+	header @webm Content-Type "video/webm"
+
 	# The site lives under /fr/ and /en/.
 	redir / /fr/ 302
 
