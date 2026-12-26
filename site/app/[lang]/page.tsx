@@ -19,26 +19,15 @@ export async function generateMetadata({ params }: Props) {
 
 const benefitIcons = ['time', 'plan', 'rights', 'undo'];
 
-/** The title with its accent words wrapped, underlined by a hand-drawn stroke. */
+/** The title with its accent words in orange. */
 function HeroTitle({ title, accent }: { title: string; accent: string }) {
   const at = title.indexOf(accent);
   if (at < 0) return <h1>{title}</h1>;
-  // Keep the closing punctuation with the accent words, so that it never wraps alone.
-  const end = at + accent.length;
-  const tail = /^[.!?…]+/.exec(title.slice(end))?.[0] ?? '';
   return (
     <h1>
       {title.slice(0, at)}
-      <span className="hl-wrap">
-        <span className="hl">
-          {accent}
-          <svg className="hl-stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M3 12C60 5 120 4 180 7s90 4 114-1" />
-          </svg>
-        </span>
-        {tail}
-      </span>
-      {title.slice(end + tail.length)}
+      <span className="hl">{accent}</span>
+      {title.slice(at + accent.length)}
     </h1>
   );
 }

@@ -87,7 +87,6 @@
   --focus: #793aff;
   --shadow: 0 1px 2px rgb(49 16 95 / 0.05), 0 12px 32px -14px rgb(49 16 95 / 0.2);
   --shadow-lift: 0 2px 4px rgb(49 16 95 / 0.06), 0 24px 44px -18px rgb(121 58 255 / 0.38);
-  --hl: #ff8a00;
   --blob-a: #c49aff;
   --blob-b: #ffc27a;
   --dot: rgb(36 18 71 / 0.08);
@@ -129,7 +128,6 @@
     --focus: #ffc043;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -14px rgb(0 0 0 / 0.65);
     --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 44px -18px rgb(167 123 255 / 0.3);
-    --hl: #ff8a00;
     --blob-a: #4b1d9f;
     --blob-b: #6b3a10;
     --dot: rgb(244 238 255 / 0.07);
@@ -163,7 +161,6 @@
   --focus: #ffc043;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -14px rgb(0 0 0 / 0.65);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 44px -18px rgb(167 123 255 / 0.3);
-  --hl: #ff8a00;
   --blob-a: #4b1d9f;
   --blob-b: #6b3a10;
   --dot: rgb(244 238 255 / 0.07);
@@ -1410,53 +1407,6 @@ a.tag:hover {
   padding-top: clamp(40px, 8vw, 104px);
 }
 
-/* The accent words of the title, on a marker stroke drawn once. */
-.hl-wrap {
-  white-space: nowrap;
-}
-
-.hl {
-  position: relative;
-  display: inline-block;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  color: var(--accent-text);
-  white-space: nowrap;
-}
-
-.hl-stroke {
-  position: absolute;
-  left: -2%;
-  bottom: -0.08em;
-  width: 104%;
-  height: 0.34em;
-  z-index: -1;
-  overflow: visible;
-}
-
-.hl-stroke path {
-  fill: none;
-  stroke: var(--hl);
-  stroke-width: 12;
-  stroke-linecap: round;
-  stroke-dasharray: 320;
-  stroke-dashoffset: 0;
-  animation: draw 1.1s 0.3s cubic-bezier(0.6, 0, 0.3, 1) backwards;
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 320;
-  }
-}
-
-@media (max-width: 520px) {
-  .hl,
-  .hl-wrap {
-    white-space: normal;
-  }
-}
-
 .facts {
   gap: 0;
 }
@@ -1819,9 +1769,6 @@ ol.trust .card-muted {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hl-stroke path {
-    animation: none;
-  }
   .card,
   .voice .ico,
   .card-arrow,
@@ -2577,8 +2524,7 @@ h3 {
 .flow-step h3,
 .chat-aside,
 .family-voice,
-.missing h1,
-.hl {
+.missing h1 {
   font-family: var(--font-display);
   font-style: normal;
   font-variation-settings: normal;
@@ -2861,16 +2807,6 @@ h3 {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* On a phone the accent words wrap like the rest of the title, the full stop with them. */
-@media (max-width: 520px) {
-  .hero .hl {
-    display: inline;
-  }
-  .hero .hl-stroke {
-    display: none;
-  }
-}
-
 .hero .eyebrow {
   background: rgb(255 255 255 / 0.1);
   color: var(--mm-warm);
@@ -2879,7 +2815,7 @@ h3 {
 
 .hero h1 {
   color: #ffffff;
-  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -2887,10 +2823,6 @@ h3 {
 .hero .hl {
   color: var(--mm-orange);
   letter-spacing: -0.02em;
-}
-
-.hero .hl-stroke path {
-  stroke: rgb(196 154 255 / 0.4);
 }
 
 .hero .lead {
@@ -3079,7 +3011,7 @@ h3 {
   }
 }
 
-/* The night colour of the hero stops 2 px above its bottom edge, already under the fade: at a fractional height it showed as a thin line. */
+/* The night colour and the scene of the hero stop 2 px above its bottom edge, already under the fade: at a fractional height they showed as a thin line. */
 .hero {
   background-color: var(--bg);
 }
@@ -3097,7 +3029,7 @@ h3 {
       url('/brand/magicmood/hero-book-desktop-v6-2560.avif'),
       linear-gradient(var(--hero-night), var(--hero-night));
     background-size: 100% 100%, 100% 100%, 100% calc(100% - 2px), 100% auto, 100% calc(100% - 2px);
-    background-position: center, center, center top, right bottom, center top;
+    background-position: center, center, center top, right bottom 2px, center top;
   }
 }
 
@@ -3113,7 +3045,7 @@ h3 {
       url('/brand/magicmood/hero-book-mobile-v6-1080.avif'),
       linear-gradient(var(--hero-night), var(--hero-night));
     background-size: 100% 100%, 100% 100%, 100% auto, 100% calc(100% - 2px);
-    background-position: center, center, center bottom, center top;
+    background-position: center, center, center bottom 2px, center top;
   }
 }
 
@@ -3142,9 +3074,6 @@ h3 {
   }
   .hero .btn {
     padding: 11px 18px;
-  }
-  .hero-copy {
-    position: relative;
   }
   .hero .facts {
     position: absolute;
