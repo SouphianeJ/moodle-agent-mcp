@@ -3,6 +3,7 @@ import { Conversation } from '@/components/Conversation';
 import { DemoLink, DemoThumb, DemoVideo } from '@/components/DemoVideo';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
+import { Proofs } from '@/components/Proofs';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
@@ -163,6 +164,8 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <Proofs lang={lang} />
+
       <section className="section alt" aria-labelledby="benefits">
         <div className="container">
           <div className="section-head">
@@ -306,23 +309,6 @@ export default async function Home({ params }: Props) {
           </p>
         </div>
       </section>
-
-      <section className="section tests-teaser" aria-label={t.testsCta}>
-        <div className="container">
-          <div className="callout">
-            <p className="teaser-line">{t.testsLine}</p>
-            <div className="actions" style={{ marginTop: 0 }}>
-              <Link className="btn btn-primary" href={href(lang, 'examples', 'mesures')}>
-                {t.measuredCta} <Arrow />
-              </Link>
-              <Link className="btn btn-ghost" href={href(lang, 'model-tests')}>
-                {t.testsCta} <Arrow />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </>
   );
 }

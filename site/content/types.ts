@@ -99,7 +99,19 @@ export type Dict = {
     trustCta: string;
     /** What the last versions added, one short line each: the current one, then the one before. */
     news: { title: string; items: string[]; beforeTitle: string; before: string[] };
-    testsLine: string;
+    /** The measured figures: the `{...}` are filled in from the measured examples and the study (lib/figures.ts). */
+    proofs: {
+      title: string;
+      lead: string;
+      drafts: string;
+      reminders: string;
+      successes: string;
+      leaks: string;
+      measuredSource: string;
+      studySource: string;
+      limit: string;
+      studyCta: string;
+    };
     testsCta: string;
     measuredCta: string;
     startCta: string;
