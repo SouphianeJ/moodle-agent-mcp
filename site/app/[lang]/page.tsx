@@ -180,6 +180,8 @@ export default async function Home({ params }: Props) {
       </section>
 
       <section className="section band" aria-labelledby="how">
+        <span className="clouds clouds-top" aria-hidden="true" />
+        <span className="clouds clouds-bottom" aria-hidden="true" />
         <div className="container">
           <div className="section-head">
             <h2 id="how">{t.howTitle}</h2>

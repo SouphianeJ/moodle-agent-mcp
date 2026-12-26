@@ -3828,3 +3828,29 @@ h3 {
     margin: -56px 0 -52px;
   }
 }
+
+/* The clouds of the brand guide, still, along the two edges of the night band. */
+.section.band {
+  padding: clamp(90px, 11vw, 140px) 0;
+}
+
+.clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: clamp(34px, 5vw, 62px);
+  background: var(--bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 62' preserveAspectRatio='none'%3E%3Cpath d='M0 62V34c26-22 62-20 80 0 14-34 84-40 104-4 22-18 54-12 64 8 20-40 108-46 130-6 18-20 60-18 74 4 24-32 88-32 106 0 22-24 70-22 84 2 18-22 56-22 78-4v28z'/%3E%3C/svg%3E") bottom / 720px 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 62' preserveAspectRatio='none'%3E%3Cpath d='M0 62V34c26-22 62-20 80 0 14-34 84-40 104-4 22-18 54-12 64 8 20-40 108-46 130-6 18-20 60-18 74 4 24-32 88-32 106 0 22-24 70-22 84 2 18-22 56-22 78-4v28z'/%3E%3C/svg%3E") bottom / 720px 100% repeat-x;
+}
+
+.clouds-top {
+  top: -1px;
+  background: var(--bg-soft);
+  transform: scaleY(-1);
+}
+
+.clouds-bottom {
+  bottom: -1px;
+}
