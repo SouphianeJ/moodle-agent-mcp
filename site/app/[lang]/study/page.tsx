@@ -1,6 +1,7 @@
 import { JsonLd } from '@/components/JsonLd';
 import { Results } from '@/components/Results';
 import { Rich } from '@/components/Rich';
+import { StudyCharts } from '@/components/StudyCharts';
 import { study } from '@/content/study';
 import type { StudyBlock } from '@/content/study';
 import { asLocale } from '@/lib/i18n';
@@ -59,13 +60,21 @@ export default async function StudyPage({ params }: Props) {
           </p>
         </div>
       </section>
+      <StudyCharts lang={lang} />
       {t.sections.map((s, i) => (
         <section className={i % 2 ? 'section alt' : 'section'} key={s.id} id={s.id} aria-labelledby={`h-${s.id}`}>
           <div className="container">
             <h2 id={`h-${s.id}`}>{s.title}</h2>
-            {s.blocks.map((b, j) => (
-              <Block b={b} key={j} />
-            ))}
+            {s.id === 'petit-lexique' ? (
+              <details className="fold">
+                <summary>{t.glossary.replace('{n}', String(s.blocks.reduce((n, b) => n + (b.t === 'ul' ? b.items.length : 0), 0)))}</summary>
+                {s.blocks.map((b, j) => (
+                  <Block b={b} key={j} />
+                ))}
+              </details>
+            ) : (
+              s.blocks.map((b, j) => <Block b={b} key={j} />)
+            )}
           </div>
         </section>
       ))}

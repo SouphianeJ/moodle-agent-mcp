@@ -15,6 +15,10 @@ export type StudyBlock =
 export type Study = {
   title: string;
   lead: string;
+  /** The two charts at the top of the page; their values are read from the overview table (lib/figures.ts). */
+  charts: { title: string; lead: string; series: [string, string]; successes: string; tokens: string; note: string };
+  /** The line that opens the glossary; `{n}` is the count of its terms. */
+  glossary: string;
   sections: { id: string; title: string; blocks: StudyBlock[] }[];
   data: {
     id: string;
@@ -40,6 +44,15 @@ export type Study = {
 const fr: Study = {
   "title": "Aider les modèles d'IA à travailler dans Moodle : une étude",
   "lead": "Une étude du serveur MCP `local_mcpcourse` 2.9.0 (615 outils déclarés, dont 587 servis au compte de test), de son profil « meta », de son moteur d'enchaînement `py_run` et de ce que coûte sa pseudonymisation des étudiants.",
+  "charts": {
+    "title": "L'effet du moteur en deux graphiques",
+    "lead": "Mêmes demandes, mêmes modèles, profil meta : sans, puis avec le moteur `py_run`, qui enchaîne plusieurs actions en une fois.",
+    "series": ["Sans le moteur", "Avec le moteur"],
+    "successes": "Réussites sur {n} passages (plus haut, c'est mieux)",
+    "tokens": "Milliers de tokens traités par passage (plus bas, moins de travail)",
+    "note": "Écarts de réussite démontrés pour Haiku 4.5 et Mistral medium seulement ; écarts de tokens démontrés pour les quatre modèles Claude, de justesse pour Haiku 4.5. Comparez les tokens d'un même modèle, jamais ceux de Claude et de Mistral : les deux fournisseurs ne découpent pas le texte de la même façon. Tous les chiffres sont dans [le tableau d'ensemble]."
+  },
+  "glossary": "Ouvrir le lexique ({n} termes)",
   "sections": [
     {
       "id": "en-bref",
@@ -945,6 +958,15 @@ const fr: Study = {
 const en: Study = {
   "title": "Helping AI models work in Moodle: a study",
   "lead": "A study of the MCP server `local_mcpcourse` 2.9.0 (615 tools declared, 587 of them served to the test account), of its \"meta\" profile, of its chaining engine `py_run` and of what its pseudonymisation of students costs.",
+  "charts": {
+    "title": "The effect of the engine in two charts",
+    "lead": "Same requests, same models, meta profile: without, then with the `py_run` engine, which chains several actions in one go.",
+    "series": ["Without the engine", "With the engine"],
+    "successes": "Successes out of {n} runs (higher is better)",
+    "tokens": "Thousands of tokens processed per run (lower is less work)",
+    "note": "Success gaps are demonstrated for Haiku 4.5 and Mistral medium only; token gaps for the four Claude models, narrowly for Haiku 4.5. Compare the tokens of one model, never those of Claude and Mistral: the two providers do not split text the same way. Every figure is in [the overview table]."
+  },
+  "glossary": "Open the glossary ({n} terms)",
   "sections": [
     {
       "id": "en-bref",

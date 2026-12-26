@@ -3706,3 +3706,108 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Study: plain bars, without and with the engine. The two colours keep 3:1 on the card and stay apart for colour-blind readers. */
+:root {
+  --serie-0: #d97400;
+  --serie-1: #793aff;
+}
+
+:root[data-theme='dark'] {
+  --serie-1: #9a6bff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --serie-1: #9a6bff;
+  }
+}
+
+.study-charts {
+  padding-top: 0;
+}
+
+.bars-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.bars-legend li::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+.bars {
+  margin: 0;
+}
+
+.bars figcaption {
+  margin-bottom: 16px;
+  font-weight: 650;
+}
+
+.bars dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.bars dl > div {
+  display: grid;
+  grid-template-columns: 8.2em minmax(0, 1fr);
+  gap: 2px 10px;
+}
+
+.bars dt {
+  grid-row: span 2;
+  align-self: center;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+
+.bars dd {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars dd i {
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.bars-legend .serie-0::before,
+.bars .serie-0 i {
+  background: var(--serie-0);
+}
+
+.bars-legend .serie-1::before,
+.bars .serie-1 i {
+  background: var(--serie-1);
+}
+
+.bars-note {
+  max-width: 820px;
+  margin: 16px 0 0;
+  font-size: 0.94rem;
+}
+
+@media (forced-colors: active) {
+  .bars dd i {
+    border: 1px solid;
+  }
+}

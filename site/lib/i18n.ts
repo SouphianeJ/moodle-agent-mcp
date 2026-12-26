@@ -27,7 +27,7 @@ export const updated: Record<PageKey, string> = {
   install: '2026-12-26',
   skills: '2026-12-26',
   'model-tests': '2026-12-25',
-  study: '2026-12-25',
+  study: '2026-12-26',
   faq: '2026-12-26',
   plugins: '2026-12-25',
   legal: '2026-12-25',
