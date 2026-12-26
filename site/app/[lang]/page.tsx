@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMeta(asLocale((await params).lang), '');
 }
 
-const benefitIcons = ['time', 'plan', 'rights', 'undo'];
+const benefitIcons = ['build', 'game', 'follow', 'undo'];
 
 /** The title with its accent words in orange. */
 function HeroTitle({ title, accent }: { title: string; accent: string }) {
@@ -119,6 +119,19 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <section className="section alt" aria-labelledby="benefits">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="benefits">{t.benefitsTitle}</h2>
+          </div>
+          <div className="grid grid-4">
+            {t.benefits.map((b, i) => (
+              <VoiceCard key={b.title} icon={benefitIcons[i] ?? 'plan'} {...b} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="demo">
         <div className="container demo-section">
           <div className="section-head">
@@ -154,19 +167,6 @@ export default async function Home({ params }: Props) {
       </section>
 
       <Proofs lang={lang} />
-
-      <section className="section alt" aria-labelledby="benefits">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="benefits">{t.benefitsTitle}</h2>
-          </div>
-          <div className="grid grid-4">
-            {t.benefits.map((b, i) => (
-              <VoiceCard key={b.title} icon={benefitIcons[i] ?? 'plan'} {...b} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section band" aria-labelledby="how">
         <span className="clouds clouds-top" aria-hidden="true" />

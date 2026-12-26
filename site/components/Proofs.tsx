@@ -11,7 +11,7 @@ export function Proofs({ lang }: { lang: Locale }) {
   const f = homeFigures(lang);
   const fill = (s: string, values: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(values[k]));
   const items = [
-    { figure: f.drafts.n, label: t.drafts, source: fill(t.measuredSource, { wins: f.drafts.wins, plugin: f.measuredPlugin }), to: href(lang, 'examples', 'm-grade') },
+    { figure: f.courses.n, label: t.courses, source: fill(t.measuredSource, { wins: f.courses.wins, plugin: f.measuredPlugin }), to: href(lang, 'examples', 'm-mockup') },
     { figure: f.reminders.n, label: fill(t.reminders, { n: f.reminders.n }), source: fill(t.measuredSource, { wins: f.reminders.wins, plugin: f.measuredPlugin }), to: href(lang, 'examples', 'm-remind') },
     { figure: `${f.best.min} / ${f.best.runs}`, label: t.successes, source: fill(t.studySource, { plugin: f.studyPlugin }), to: href(lang, 'study', 'resultats') },
     { figure: `${f.leaks.n} / ${f.leaks.runs}`, label: t.leaks, source: fill(t.studySource, { plugin: f.studyPlugin }), to: href(lang, 'study', 'pseudonymisation-fuites-d-identite') },

@@ -39,7 +39,7 @@ const en: Dict = {
     title: 'MagicMood, MCP server for Moodle',
     titleAccent: 'MCP server for Moodle',
     lead:
-      'Ask your AI assistant to build a course, grade submissions or remind a group. It acts with **your** Moodle rights, then checks. If something is missing, it asks you.',
+      'Ask your AI assistant to create a course, turn it into a graded game, or find out who has not handed in their work and prepare the reminders. It acts with **your** Moodle rights, then checks. If something is missing, it asks you.',
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
@@ -51,12 +51,13 @@ const en: Dict = {
     doors: [
       {
         title: 'You teach',
-        text: 'What you can ask for, in which words, and what waits for your approval.',
+        text: 'Create a course, turn it into a game, see who has done the work and remind the others: what you can ask for, and what waits for your approval.',
         cta: 'See examples',
         to: ['examples', 'illustratifs'],
         links: [
-          { label: 'Grading as drafts, on video', to: ['demos', 'correction-brouillon'] },
-          { label: 'The scenarios, by task', to: ['scenarios'] },
+          { label: 'A course in one request, on video', to: ['demos', 'cours-une-demande'] },
+          { label: 'A graded game, played on a phone, on video', to: ['demos', 'jeu-mobile'] },
+          { label: 'Spot who is dropping out, then follow up, on video', to: ['demos', 'croiser-relancer'] },
           { label: 'What waits for your click in Moodle', to: ['approval'] },
         ],
       },
@@ -73,27 +74,27 @@ const en: Dict = {
       },
     ],
     doorsNote: 'You teach and your Moodle does not have the plugin? Pass the installation guide on to the person who runs it.',
-    benefitsTitle: 'What you gain',
+    benefitsTitle: 'What you can hand over',
     benefits: [
       {
-        tag: 'Time for teaching',
+        tag: 'Create a course',
         title: "I plan the course, you work through the list.",
-        text: "Hand over the long, repetitive tasks. You can ask for a four-week course, a quiz with its questions or a weighted gradebook in one sentence, then review the result in Moodle.",
+        text: "You can ask for four weeks of pages and assignments, with a final quiz, in one sentence. Say which layout you want: boxes, tables and diagrams can still be edited in the Moodle editor. You review the result.",
       },
       {
-        tag: 'A plan if you want one, a check where it matters',
-        title: 'Hmm… yes, that looks about right. Go for it.',
-        text: "Ask, and it shows its plan first. For a deletion, a message or a grade, the server returns a preview first, which the assistant compares with your request. By default, your click in Moodle is also required for a message, an announcement, a grade that students can see or a permanent deletion.",
+        tag: 'Turn it into a SCORM game',
+        title: "It's revision. Just don't tell them.",
+        text: "A branching story, a management game, an escape game or a timed quiz: the server builds the SCORM game and checks it. It can be played on a phone and graded. In competition mode, students see their own rank, never the name or score of another student.",
       },
       {
-        tag: 'Your Moodle rights',
-        title: 'Same keys as me. And no, not the master key.',
-        text: 'The assistant acts on behalf of an identified person, with their Moodle permissions. What you cannot do by hand, it cannot do either.',
+        tag: 'Follow and remind',
+        title: 'Who has really done the work? And who has dropped out?',
+        text: "The assistant cross-checks submissions, last visits, attempts and results, then gives you the list. It prepares the reminder messages. By default, nothing is sent before your click in Moodle.",
       },
       {
-        tag: 'A way back',
+        tag: 'Stay in control',
         title: 'Actually… you know what? I changed my mind.',
-        text: "Writes are logged. Nearly half of the write tools (156 of 332) can be undone if you ask the assistant. Before a wide change, it can take a snapshot of the course.",
+        text: "The assistant acts with your Moodle permissions, never more. Nearly half of the write tools (156 of 332) can be undone if you ask it. Before a wide change, it can take a snapshot of the course.",
       },
     ],
     demo: {
@@ -133,7 +134,7 @@ const en: Dict = {
     ],
     scenariosTitle: '66 scenarios for recurring tasks',
     scenariosText:
-      'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
+      'Build a course, create a game, follow a class, send reminders, assess, grade, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
     scenariosCta: 'See the 66 scenarios',
     trustTitle: "What limits the assistant",
     trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
@@ -169,17 +170,17 @@ const en: Dict = {
       title: "What is new in 2.9 and 2.9.1",
       top: [
         {
-          title: "The approval page",
-          text: "In your language, with names and texts in plain words: what reaches people and permanent deletions wait for your click. For quiz answers, it names every student and every question.",
-          cta: "See the approval page",
-          page: 'approval',
+          title: "Revision as a game",
+          text: "Two more scenarios: an escape game made from a chapter, and spaced recall quizzes after a session. In a game in competition mode, students see their own rank and the ranking of the groups, never the name or score of another student.",
+          cta: "See a game played on a phone",
+          page: 'demos',
+          hash: 'jeu-mobile',
         },
         {
-          title: "Grading in a batch",
-          text: "Open quiz answers graded in a batch: up to 100 marks and comments per call, with a single approval.",
-          cta: "See the approval of a batch",
+          title: "Reminders you read before they are sent",
+          text: "The approval page in Moodle is in your language, with names and texts in plain words. For a reminder, you read the recipients and the message there before you click. Permanent deletions wait there for your approval too.",
+          cta: "See the approval page",
           page: 'approval',
-          hash: 'pages',
         },
         {
           title: "Pseudonymisation of students",
@@ -193,23 +194,24 @@ const en: Dict = {
       items: [
         "“Read only” or “Read and change”: you choose when you authorise the assistant (OAuth). Read only is selected first.",
         "A “First set-up” page: the administrator sees the settings to make, in order, and where the site stands.",
-        "Two revision scenarios, 66 in all: a series of spaced recall quizzes after a session, and an escape game made from a chapter.",
         "SCORM games written in English now have their buttons and messages in English.",
         "A more complete GDPR erasure, and a faster one on a large site: from 174 to 30 seconds for a teacher named in some 50 courses, measured with 3 million calls in the log.",
+        "Open quiz answers graded in a batch: up to 100 marks and comments per call, with a single approval.",
       ],
       beforeTitle: "Already in 2.9",
       before: [
+        "Six scenarios added since 2.7: re-engaging inactive students, a quiz written from the course, remediation after a quiz, class council, evidence of competencies, course accessibility.",
+        "Automatic reminders: if the `mod_reengagement` plugin is installed, the assistant can set up a reminder that Moodle then sends by itself.",
         "“AI activity”: in each course, the teacher sees how many calls the assistant made, in figures only.",
         "A daily quota of calls per account, with a cap for each role; off by default.",
         "`py_run`, an experimental option of the reduced tool profile (`mcp_meta.php`), which is closed by default: a small program chains calls on the server. Its sensitive writes wait for a single approval, and the approval page shows each of them.",
-        "Six scenarios added since 2.7: class council, course accessibility, re-engaging inactive students, a quiz written from the course, remediation after a quiz, evidence of competencies.",
       ],
     },
     trustCta: 'Read the security page',
     proofs: {
       title: 'What we measured',
       lead: 'Teacher requests on a test Moodle with fictitious students. The result is read in Moodle, not in the assistant’s own account.',
-      drafts: 'draft grades ready to review, and no grade released',
+      courses: 'courses created from a template, with a cohort of 30 students enrolled and split into groups in two of them',
       reminders: 'reminders sent to the {n} students who had not handed in their assignment, and to nobody else',
       successes: 'successes for Sonnet 5.5, and as many for Opus 5.5, on 20 requests repeated three times',
       leaks: 'runs where the assistant received a student’s name without approval, with pseudonymisation on',
@@ -267,7 +269,7 @@ const en: Dict = {
   examples: {
     title: 'Example requests',
     lead:
-      "First, four requests run and measured on a 200-student course. Then ten requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
+      "Create courses, follow a class, send reminders: first, four requests run and measured on a test Moodle. Then twelve requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
     disclaimer:
       'Illustrative examples: courses, people and figures are made up. Real answers depend on your site, your rights and your assistant.',
     request: 'Request',
@@ -328,7 +330,7 @@ const en: Dict = {
         id: 'families',
         title: 'Tool families',
         text:
-          "Tools are grouped in families (course content, grading, enrolments, site accounts…). Only the course content family is on by default; every other family is opened explicitly. This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools (inactive accounts, account selection, bulk suspension, login report) can be used to monitor staff by name: run a data protection impact assessment before that use.",
+          "Tools are grouped in families (course content, communication, enrolments, grading, site accounts…). Only the course content family is on by default; every other family is opened explicitly. This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions. The Site administration family (off by default, administration rights only) sets the theme, diagnoses the site read-only, manages accounts and, each behind its own setting, bulk operations. Several of its tools (inactive accounts, account selection, bulk suspension, login report) can be used to monitor staff by name: run a data protection impact assessment before that use.",
       },
       {
         id: 'consent',
@@ -483,7 +485,7 @@ const en: Dict = {
     },
     familiesTitle: 'Tool families',
     familiesText:
-      "Only `course_activity_work` (course content) is on by default. Then open, one by one, only the families you need: grading, enrolments, communication… This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions.",
+      "Only `course_activity_work` (course content) is on by default. Then open, one by one, only the families you need: communication, enrolments, grading… This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions.",
     connectTitle: 'Connect the assistants',
     connectText:
       'The address to give is always `https://<your Moodle>/local/mcpcourse/mcp.php`. In OAuth mode the assistant discovers the rest and opens a Moodle page where the person signs in and clicks **Allow**. If the assistant asks to write, they choose between “Read only”, selected first, and “Read and change”. Which plans allow a custom MCP connector depends on the provider and the subscription.',
@@ -560,13 +562,13 @@ const en: Dict = {
       "The skills come from the plugin and are published as they are: six are generated from its scenario catalogue, two are written by hand.",
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
-      'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P, a revision escape game.',
+      'moodle-build-course-content': 'Build a course, a revision escape game, a lesson, H5P, SCORM, a glossary, a wiki, a database, publish resources.',
       'moodle-create-assessment': 'Secure exam, practice quiz, quiz written from the course material, spaced retrieval series, assignment and gradebook.',
       'moodle-grade-student-work': 'Grade assignments, the open questions of a quiz, a peer workshop; enter and export the grades of an oral.',
-      'moodle-follow-class': 'Activity, missing submissions, results, SCORM, plans, attendance, reports, logs, certificates, class council, remediation after a quiz, re-engaging inactive students, evidence of competencies.',
+      'moodle-follow-class': 'Activity of each student, missing submissions, re-engaging inactive students, results, SCORM, remediation after a quiz, attendance, class council, reports, logs, plans, certificates, evidence of competencies.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
       'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, accessibility, storage.',
-      'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity: a branching story or a management simulation.',
+      'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity, graded or not: a branching story, a management simulation or mini-games.',
       'moodle-review-exam': 'Write the review of a quiz for its teacher from its statistics and flags, read-only.',
     },
   },
@@ -721,7 +723,19 @@ const en: Dict = {
     items: [
       {
         q: 'What is MagicMood?',
-        a: 'MagicMood is an MCP server for Moodle: a free, open-source plugin (`local_mcpcourse`, GNU GPL v3), installed in your Moodle 4.1 to 5.3. It lets an AI assistant such as Claude, ChatGPT or Mistral Le Chat read and change your courses at your request, with your Moodle rights.',
+        a: 'MagicMood is an MCP server for Moodle: a free, open-source plugin (`local_mcpcourse`, GNU GPL v3), installed in your Moodle 4.1 to 5.3. It lets an AI assistant such as Claude, ChatGPT or Mistral Le Chat create courses and games, follow the work of students and prepare reminders, at your request and with your Moodle rights.',
+      },
+      {
+        q: "Can it create a complete course?",
+        a: "Yes. From one request, the assistant creates the sections, the pages, the assignments and a quiz with its questions, in a course that you have opened. Say which layout you want: headings, boxes, tables and diagrams can still be edited in the Moodle editor. Review the content before you show it to students.",
+      },
+      {
+        q: "Can it create a graded SCORM game?",
+        a: "Yes. The server builds and checks branching stories, management games, escape games and mini-games (pairs, steps to put in order, a timed quiz, a text with gaps…). The game becomes a SCORM activity of the course: it can be played on a phone and graded. In competition mode, students see their own rank and the ranking of the groups, never the name or score of another student. In our tests, large models write much better games than small ones.",
+      },
+      {
+        q: "Can it spot students who are dropping out and remind them?",
+        a: "Yes. The assistant cross-checks missing assignments, the last visit to the course, attempts and results, then gives you the list. It writes one message per situation, or one per person. By default, you read the recipients and the text in Moodle, and nothing is sent before your click. The administrator must have opened the matching tool families (people, grades, reports, communication). A missing login does not say why: the list helps you notice, not judge.",
       },
       {
         q: "Can the assistant set up my whole programme: categories, courses and enrolments?",

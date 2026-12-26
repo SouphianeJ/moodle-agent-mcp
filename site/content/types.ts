@@ -108,7 +108,7 @@ export type Dict = {
     proofs: {
       title: string;
       lead: string;
-      drafts: string;
+      courses: string;
       reminders: string;
       successes: string;
       leaks: string;

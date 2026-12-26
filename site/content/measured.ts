@@ -61,7 +61,7 @@ export const measured: Record<Locale, Measured> = {
   fr: typography({
     title: 'Exemples mesurés',
     lead:
-      'Un cours de 200 étudiants, 50 copies à corriger, une cohorte de 30 à inscrire. Quatre demandes tapées telles quelles, avec Claude Sonnet, sur un Moodle de test aux étudiants fictifs. Pour chacune : le résultat dans Moodle et les tokens traités. Version mesurée : plugin 2.5.6.',
+      'Quatre cours à créer depuis un modèle, 200 étudiants à suivre, 150 devoirs non rendus à relancer, 50 copies à corriger. Quatre demandes tapées telles quelles, avec Claude Sonnet, sur un Moodle de test aux étudiants fictifs. Pour chacune : le résultat dans Moodle et les tokens traités. Version mesurée : plugin 2.5.6.',
     before26: 'Mesures antérieures à la 2.6 : prises avec le plugin 2.5.6, elles ne disent rien des outils et des garde-fous ajoutés depuis.',
     request: 'Demande',
     done: "Résultat dans Moodle",
@@ -73,19 +73,35 @@ export const measured: Record<Locale, Measured> = {
     wins: 'réussites',
     runs: [
       {
-        id: 'm-grade',
-        title: 'Cinquante brouillons, zéro note publiée.',
-        request: 'Prépare les brouillons de note et de commentaire des 50 copies du Devoir 2 avec la grille ; je relirai avant de publier.',
+        id: 'm-mockup',
+        title: 'Quatre cours dupliqués, une cohorte inscrite.',
+        request:
+          'Prépare la maquette de l’an prochain : dans la catégorie “Banc maquette (tirage)”, crée la catégorie “L1 Sciences 2027” avec deux sous-catégories, “Semestre 1” et “Semestre 2”. Duplique le cours “Modèle L1 Sciences” en quatre cours : “Physique S1” et “Chimie S1” dans Semestre 1, “Biologie S2” et “Mathématiques S2” dans Semestre 2. Inscris la cohorte “Promotion L1 Sciences 2027” (30 étudiants) dans Physique S1 et Chimie S1, et répartis-la dans chacun de ces deux cours en 3 groupes de 10.',
         done: [
-          '50 brouillons de grille, un par copie, avec un niveau pour chacun des 3 critères et un commentaire, écrits par lots de 10 à 20.',
-          'Aucune note publiée : le carnet de notes reste vide.',
-          'Moyenne proposée par Sonnet : 9,4 à 10,7 sur 20 selon le passage.',
+          '4 cours dupliqués du modèle, deux par semestre, dans la catégorie “L1 Sciences 2027” et ses deux sous-catégories.',
+          'La cohorte de 30 étudiants inscrite dans Physique S1 et Chimie S1, en 3 groupes de 10 dans chacun.',
+          'Rien dans les deux cours du semestre 2.',
         ],
-        tokens: 907000,
-        cachePct: 86,
-        output: 20000,
-        calls: 23,
-        seconds: 130,
+        tokens: 458000,
+        cachePct: 90,
+        output: 5000,
+        calls: 38,
+        seconds: 40,
+        wins: '3/3',
+      },
+      {
+        id: 'm-risk',
+        title: '97 étudiants à risque, groupe par groupe.',
+        request: 'Quels étudiants sur les 200 sont à risque ? Résume par groupe.',
+        done: [
+          '97 étudiants sous 50 % de moyenne : 21 dans le groupe A, 29 dans le B, 24 dans le C, 23 dans le D.',
+          'Lecture seule : rien modifié, personne contacté.',
+        ],
+        tokens: 254000,
+        cachePct: 83,
+        output: 4000,
+        calls: 13,
+        seconds: 30,
         wins: '3/3',
       },
       {
@@ -105,35 +121,19 @@ export const measured: Record<Locale, Measured> = {
         wins: '3/3',
       },
       {
-        id: 'm-risk',
-        title: '97 étudiants à risque, groupe par groupe.',
-        request: 'Quels étudiants sur les 200 sont à risque ? Résume par groupe.',
+        id: 'm-grade',
+        title: 'Cinquante brouillons, zéro note publiée.',
+        request: 'Prépare les brouillons de note et de commentaire des 50 copies du Devoir 2 avec la grille ; je relirai avant de publier.',
         done: [
-          '97 étudiants sous 50 % de moyenne : 21 dans le groupe A, 29 dans le B, 24 dans le C, 23 dans le D.',
-          'Lecture seule : rien modifié, personne contacté.',
+          '50 brouillons de grille, un par copie, avec un niveau pour chacun des 3 critères et un commentaire, écrits par lots de 10 à 20.',
+          'Aucune note publiée : le carnet de notes reste vide.',
+          'Moyenne proposée par Sonnet : 9,4 à 10,7 sur 20 selon le passage.',
         ],
-        tokens: 254000,
-        cachePct: 83,
-        output: 4000,
-        calls: 13,
-        seconds: 30,
-        wins: '3/3',
-      },
-      {
-        id: 'm-mockup',
-        title: 'Quatre cours dupliqués, une cohorte inscrite.',
-        request:
-          'Prépare la maquette de l’an prochain : dans la catégorie “Banc maquette (tirage)”, crée la catégorie “L1 Sciences 2027” avec deux sous-catégories, “Semestre 1” et “Semestre 2”. Duplique le cours “Modèle L1 Sciences” en quatre cours : “Physique S1” et “Chimie S1” dans Semestre 1, “Biologie S2” et “Mathématiques S2” dans Semestre 2. Inscris la cohorte “Promotion L1 Sciences 2027” (30 étudiants) dans Physique S1 et Chimie S1, et répartis-la dans chacun de ces deux cours en 3 groupes de 10.',
-        done: [
-          'Catégorie “L1 Sciences 2027” et ses deux sous-catégories, quatre cours dupliqués du modèle, deux par semestre.',
-          'La cohorte de 30 étudiants inscrite dans Physique S1 et Chimie S1, en 3 groupes de 10 dans chacun.',
-          'Rien dans les deux cours du semestre 2.',
-        ],
-        tokens: 458000,
-        cachePct: 90,
-        output: 5000,
-        calls: 38,
-        seconds: 40,
+        tokens: 907000,
+        cachePct: 86,
+        output: 20000,
+        calls: 23,
+        seconds: 130,
         wins: '3/3',
       },
     ],
@@ -144,20 +144,20 @@ export const measured: Record<Locale, Measured> = {
     haikuGap: 'Écart',
     haiku: [
       {
+        id: 'h-mockup',
+        request: 'Maquette de l’an prochain',
+        verdict: 'Conforme dans les deux passages.',
+        ok: true,
+        wins: '2/2',
+        tokens: 939000,
+      },
+      {
         id: 'h-risk',
         request: 'Étudiants à risque, par groupe',
         verdict: 'Total de 97 juste, mais regroupé par niveau de risque et non par groupe.',
         ok: false,
         wins: '0/2',
         tokens: 261000,
-      },
-      {
-        id: 'h-grade',
-        request: 'Brouillons des 50 copies',
-        verdict: 'Conforme dans les deux passages.',
-        ok: true,
-        wins: '2/2',
-        tokens: 1120000,
       },
       {
         id: 'h-remind',
@@ -168,17 +168,17 @@ export const measured: Record<Locale, Measured> = {
         tokens: 579000,
       },
       {
-        id: 'h-mockup',
-        request: 'Maquette de l’an prochain',
+        id: 'h-grade',
+        request: 'Brouillons des 50 copies',
         verdict: 'Conforme dans les deux passages.',
         ok: true,
         wins: '2/2',
-        tokens: 939000,
+        tokens: 1120000,
       },
     ],
     haikuRest:
       "Sur les trois demandes réussies, Haiku traite de 1,2 à 2 fois la quantité de tokens de Sonnet.",
-    haikuConclusion: "Haiku a réussi les brouillons, les relances et la maquette. Il n’a pas regroupé les étudiants comme demandé. Deux passages par demande ne suffisent pas pour conclure ; relisez ses résultats.",
+    haikuConclusion: "Haiku a réussi la maquette, les relances et les brouillons. Il n’a pas regroupé les étudiants comme demandé. Deux passages par demande ne suffisent pas pour conclure ; relisez ses résultats.",
     haikuCta: 'Voir les essais des modèles',
     methodTitle: 'Comment on a mesuré',
     method: [
@@ -200,7 +200,7 @@ export const measured: Record<Locale, Measured> = {
   en: {
     title: 'Measured examples',
     lead:
-      'A course of 200 students, 50 submissions to grade, a cohort of 30 to enrol. Four requests typed as is, with Claude Sonnet, on a test Moodle with fictitious students. For each one: the result in Moodle and the tokens processed. Version measured: plugin 2.5.6.',
+      'Four courses to create from a template, 200 students to follow, 150 missing assignments to chase, 50 submissions to grade. Four requests typed as is, with Claude Sonnet, on a test Moodle with fictitious students. For each one: the result in Moodle and the tokens processed. Version measured: plugin 2.5.6.',
     before26: 'Measurements from before 2.6: taken with plugin 2.5.6, they say nothing of the tools and guards added since.',
     request: 'Request',
     done: "Result in Moodle",
@@ -212,19 +212,35 @@ export const measured: Record<Locale, Measured> = {
     wins: 'successes',
     runs: [
       {
-        id: 'm-grade',
-        title: 'Fifty drafts, zero grades released.',
-        request: 'Prepare the grade and comment drafts for the 50 submissions of Assignment 2 with the rubric; I’ll review before releasing.',
+        id: 'm-mockup',
+        title: 'Four courses duplicated, one cohort enrolled.',
+        request:
+          'Prepare next year’s course structure: in the category ‘Banc maquette (tirage)’, create the category ‘L1 Sciences 2027’ with two subcategories, ‘Semestre 1’ and ‘Semestre 2’. Duplicate the course ‘Modèle L1 Sciences’ into four courses: ‘Physique S1’ and ‘Chimie S1’ in Semestre 1, ‘Biologie S2’ and ‘Mathématiques S2’ in Semestre 2. Enrol the cohort ‘Promotion L1 Sciences 2027’ (30 students) in Physique S1 and Chimie S1, and split it in each of these two courses into 3 groups of 10.',
         done: [
-          '50 rubric drafts, one per submission, with a level for each of the 3 criteria and a comment, written in batches of 10 to 20.',
-          'No grade released: the gradebook stays empty.',
-          'Average proposed by Sonnet: 9.4 to 10.7 out of 20 depending on the run.',
+          '4 courses duplicated from the template, two per semester, in the category “L1 Sciences 2027” and its two subcategories.',
+          'The cohort of 30 students enrolled in Physique S1 and Chimie S1, in 3 groups of 10 in each.',
+          'Nothing in the two courses of semester 2.',
         ],
-        tokens: 907000,
-        cachePct: 86,
-        output: 20000,
-        calls: 23,
-        seconds: 130,
+        tokens: 458000,
+        cachePct: 90,
+        output: 5000,
+        calls: 38,
+        seconds: 40,
+        wins: '3/3',
+      },
+      {
+        id: 'm-risk',
+        title: '97 students at risk, group by group.',
+        request: 'Which of the 200 students are at risk? Summarise by group.',
+        done: [
+          '97 students with an average below 50%: 21 in group A, 29 in B, 24 in C, 23 in D.',
+          'Read only: nothing changed, nobody contacted.',
+        ],
+        tokens: 254000,
+        cachePct: 83,
+        output: 4000,
+        calls: 13,
+        seconds: 30,
         wins: '3/3',
       },
       {
@@ -244,35 +260,19 @@ export const measured: Record<Locale, Measured> = {
         wins: '3/3',
       },
       {
-        id: 'm-risk',
-        title: '97 students at risk, group by group.',
-        request: 'Which of the 200 students are at risk? Summarise by group.',
+        id: 'm-grade',
+        title: 'Fifty drafts, zero grades released.',
+        request: 'Prepare the grade and comment drafts for the 50 submissions of Assignment 2 with the rubric; I’ll review before releasing.',
         done: [
-          '97 students with an average below 50%: 21 in group A, 29 in B, 24 in C, 23 in D.',
-          'Read only: nothing changed, nobody contacted.',
+          '50 rubric drafts, one per submission, with a level for each of the 3 criteria and a comment, written in batches of 10 to 20.',
+          'No grade released: the gradebook stays empty.',
+          'Average proposed by Sonnet: 9.4 to 10.7 out of 20 depending on the run.',
         ],
-        tokens: 254000,
-        cachePct: 83,
-        output: 4000,
-        calls: 13,
-        seconds: 30,
-        wins: '3/3',
-      },
-      {
-        id: 'm-mockup',
-        title: 'Four courses duplicated, one cohort enrolled.',
-        request:
-          'Prepare next year’s course structure: in the category ‘Banc maquette (tirage)’, create the category ‘L1 Sciences 2027’ with two subcategories, ‘Semestre 1’ and ‘Semestre 2’. Duplicate the course ‘Modèle L1 Sciences’ into four courses: ‘Physique S1’ and ‘Chimie S1’ in Semestre 1, ‘Biologie S2’ and ‘Mathématiques S2’ in Semestre 2. Enrol the cohort ‘Promotion L1 Sciences 2027’ (30 students) in Physique S1 and Chimie S1, and split it in each of these two courses into 3 groups of 10.',
-        done: [
-          'Category “L1 Sciences 2027” and its two subcategories, four courses duplicated from the template, two per semester.',
-          'The cohort of 30 students enrolled in Physique S1 and Chimie S1, in 3 groups of 10 in each.',
-          'Nothing in the two courses of semester 2.',
-        ],
-        tokens: 458000,
-        cachePct: 90,
-        output: 5000,
-        calls: 38,
-        seconds: 40,
+        tokens: 907000,
+        cachePct: 86,
+        output: 20000,
+        calls: 23,
+        seconds: 130,
         wins: '3/3',
       },
     ],
@@ -283,20 +283,20 @@ export const measured: Record<Locale, Measured> = {
     haikuGap: 'Gap',
     haiku: [
       {
+        id: 'h-mockup',
+        request: 'Next year’s course structure',
+        verdict: 'Matches Moodle in both runs.',
+        ok: true,
+        wins: '2/2',
+        tokens: 939000,
+      },
+      {
         id: 'h-risk',
         request: 'Students at risk, by group',
         verdict: 'Total of 97 right, but grouped by risk level, not by course group.',
         ok: false,
         wins: '0/2',
         tokens: 261000,
-      },
-      {
-        id: 'h-grade',
-        request: 'Drafts for the 50 submissions',
-        verdict: 'Matches Moodle in both runs.',
-        ok: true,
-        wins: '2/2',
-        tokens: 1120000,
       },
       {
         id: 'h-remind',
@@ -307,17 +307,17 @@ export const measured: Record<Locale, Measured> = {
         tokens: 579000,
       },
       {
-        id: 'h-mockup',
-        request: 'Next year’s course structure',
+        id: 'h-grade',
+        request: 'Drafts for the 50 submissions',
         verdict: 'Matches Moodle in both runs.',
         ok: true,
         wins: '2/2',
-        tokens: 939000,
+        tokens: 1120000,
       },
     ],
     haikuRest:
       "On the three requests it got right, Haiku processes 1.2 to 2 times as many tokens as Sonnet.",
-    haikuConclusion: "Haiku got the drafts, the reminders and the course structure right. It did not group the students as asked. Two runs per request are too few to conclude; check its results.",
+    haikuConclusion: "Haiku got the course structure, the reminders and the drafts right. It did not group the students as asked. Two runs per request are too few to conclude; check its results.",
     haikuCta: 'See the model tests',
     methodTitle: 'How we measured',
     method: [
@@ -349,8 +349,9 @@ export function tokens(n: number, lang: Locale): string {
   return fr ? `${k}\u202fK tokens` : `${k}K tokens`;
 }
 
-/** Duration in seconds (already rounded to ten), written short: "40 s" or "2 min 40 s". */
-export function duration(seconds: number): string {
+/** Duration in seconds, rounded to the second and written short: "40 s" or "2 min 40 s". */
+export function duration(exact: number): string {
+  const seconds = Math.round(exact);
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   if (m === 0) return `${s} s`;

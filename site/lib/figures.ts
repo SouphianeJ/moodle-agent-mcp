@@ -53,7 +53,7 @@ export function homeFigures(lang: Locale) {
   const leaks = blocks[blocks.findIndex((b) => b.t === 'h3' && b.id === 'pseudonymisation-fuites-d-identite') + 1];
   const [leaked, leakRuns] = read(leaks?.t === 'p' ? leaks.text : '', /\*\*(\d+) \D+ (\d+) \D+\*\*/, 'leaks');
   return {
-    drafts: run('m-grade'),
+    courses: run('m-mockup'),
     reminders: run('m-remind'),
     best: sonnet,
     haiku: model('Haiku 4.5'),
