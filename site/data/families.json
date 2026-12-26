@@ -13,6 +13,20 @@
       "lesson_build"
     ]
   },
+  "moodle-create-assessment": {
+    "fr": "Créer un QCM, un examen, un devoir",
+    "en": "Create a quiz, an exam, an assignment",
+    "icon": "assess",
+    "quip": {
+      "fr": "Un quiz surprise. Surprise pour eux, pas pour moi.",
+      "en": "A pop quiz. A surprise for them, not for me."
+    },
+    "first": [
+      "quiz_from_course_material",
+      "formative_quiz_practice",
+      "exam_setup_secure"
+    ]
+  },
   "moodle-create-game": {
     "fr": "Créer un jeu",
     "en": "Create a game",
@@ -21,6 +35,18 @@
       "fr": "Et si mon cours devenait un jeu ?",
       "en": "What if my course became a game?"
     }
+  },
+  "moodle-review-exam": {
+    "fr": "Analyser les résultats d'un QCM",
+    "en": "Analyse the results of a quiz",
+    "icon": "follow",
+    "quip": {
+      "fr": "Qui a compris quoi ? Les chiffres, puis l'avis.",
+      "en": "Who understood what? The figures, then the reading."
+    },
+    "first": [
+      "quiz_results_analysis"
+    ]
   },
   "moodle-follow-class": {
     "fr": "Suivre une classe",
@@ -43,24 +69,6 @@
     "quip": {
       "fr": "Un mot au groupe B. Oui, toi aussi, au fond.",
       "en": "A word to group B. Yes, you too, at the back."
-    }
-  },
-  "moodle-create-assessment": {
-    "fr": "Créer une évaluation",
-    "en": "Create an assessment",
-    "icon": "assess",
-    "quip": {
-      "fr": "Un quiz surprise. Surprise pour eux, pas pour moi.",
-      "en": "A pop quiz. A surprise for them, not for me."
-    }
-  },
-  "moodle-review-exam": {
-    "fr": "Faire le bilan d'un examen",
-    "en": "Review an exam",
-    "icon": "follow",
-    "quip": {
-      "fr": "Qui a compris quoi ? Les chiffres, puis l'avis.",
-      "en": "Who understood what? The figures, then the reading."
     }
   },
   "moodle-grade-student-work": {
