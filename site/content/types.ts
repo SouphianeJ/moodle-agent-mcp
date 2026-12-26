@@ -50,6 +50,11 @@ export type Dict = {
     faq: string;
     plugins: string;
     legal: string;
+    /** The groups of the menu and of the footer (lib/nav.ts). */
+    discover: string;
+    trust: string;
+    measures: string;
+    setup: string;
     otherLang: string;
     otherLangLabel: string;
     theme: string;
