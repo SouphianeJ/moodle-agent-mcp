@@ -121,6 +121,74 @@
    }
   },
   {
+   "id": "bilan-examen",
+   "lang": "fr",
+   "title": {
+    "fr": "Le bilan d'un examen",
+    "en": "Reviewing an exam"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "session_plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T08:58:34Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 86,
+   "measures": {
+    "tokens_processed": 604987,
+    "tokens_by_turn": [
+     {
+      "cache_read": 125812,
+      "cache_write_5m": 0,
+      "cache_write_1h": 25844,
+      "cache_write": 25844,
+      "input": 14,
+      "output": 3274
+     },
+     {
+      "cache_read": 105372,
+      "cache_write_5m": 0,
+      "cache_write_1h": 16212,
+      "cache_write": 16212,
+      "input": 6,
+      "output": 2131
+     },
+     {
+      "cache_read": 309098,
+      "cache_write_5m": 0,
+      "cache_write_1h": 14280,
+      "cache_write": 14280,
+      "input": 12,
+      "output": 2932
+     }
+    ],
+    "tool_calls": 22,
+    "duration_s": 71,
+    "runs_ok": 2,
+    "runs": 2
+   },
+   "files": {
+    "mp4": "bilan-examen-2.6.5-dev.mp4",
+    "webm": "bilan-examen-2.6.5-dev.webm",
+    "poster": "bilan-examen-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "bilan-examen-2.6.5-dev.en.vtt",
+     "fr": "bilan-examen-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2668930,
+    "webm": 2861567,
+    "poster": 60040
+   },
+   "sha256": {
+    "mp4": "2af15b7c987fdc884d1ef417e2b41b2ba2674706ba9f10ec89bf4ce6c32e238c",
+    "webm": "f7e636ad04e3fb8ab6db218485ab6cdb1c5546a7baede0121829e03186f29528",
+    "poster": "5f56ad4253d65754f41196101583286389b0ddd6e84471e7a3b9435b9af2c190"
+   }
+  },
+  {
    "id": "croiser-relancer",
    "lang": "fr",
    "title": {
@@ -246,74 +314,6 @@
     "mp4": "9ca3319f72d3a31e079e2626cd95607a252dc7c0859ebadb670dcc01a7378b48",
     "webm": "e73d5250dfdeedc41ecd9b374a6ac9695e23a2ba3fa899683a5f9312e2be4f52",
     "poster": "b856162a24fe4d8a8c00ad3ad1fcca93bc3253790da8141a21ba6ec9decc38fb"
-   }
-  },
-  {
-   "id": "bilan-examen",
-   "lang": "fr",
-   "title": {
-    "fr": "Le bilan d'un examen",
-    "en": "Reviewing an exam"
-   },
-   "kind": "real session replayed",
-   "plugin": "2.6.5-dev",
-   "plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
-   "session_plugin_commit": "501eba5234481e343c6937e695f6bce2e7548589",
-   "moodle": "5.3+ (Build: 20261021)",
-   "session_date": "2026-12-10T08:58:34Z",
-   "model": "claude-sonnet-5-5",
-   "duration_s": 86,
-   "measures": {
-    "tokens_processed": 604987,
-    "tokens_by_turn": [
-     {
-      "cache_read": 125812,
-      "cache_write_5m": 0,
-      "cache_write_1h": 25844,
-      "cache_write": 25844,
-      "input": 14,
-      "output": 3274
-     },
-     {
-      "cache_read": 105372,
-      "cache_write_5m": 0,
-      "cache_write_1h": 16212,
-      "cache_write": 16212,
-      "input": 6,
-      "output": 2131
-     },
-     {
-      "cache_read": 309098,
-      "cache_write_5m": 0,
-      "cache_write_1h": 14280,
-      "cache_write": 14280,
-      "input": 12,
-      "output": 2932
-     }
-    ],
-    "tool_calls": 22,
-    "duration_s": 71,
-    "runs_ok": 2,
-    "runs": 2
-   },
-   "files": {
-    "mp4": "bilan-examen-2.6.5-dev.mp4",
-    "webm": "bilan-examen-2.6.5-dev.webm",
-    "poster": "bilan-examen-2.6.5-dev.poster.webp",
-    "captions": {
-     "en": "bilan-examen-2.6.5-dev.en.vtt",
-     "fr": "bilan-examen-2.6.5-dev.fr.vtt"
-    }
-   },
-   "bytes": {
-    "mp4": 2668930,
-    "webm": 2861567,
-    "poster": 60040
-   },
-   "sha256": {
-    "mp4": "2af15b7c987fdc884d1ef417e2b41b2ba2674706ba9f10ec89bf4ce6c32e238c",
-    "webm": "f7e636ad04e3fb8ab6db218485ab6cdb1c5546a7baede0121829e03186f29528",
-    "poster": "5f56ad4253d65754f41196101583286389b0ddd6e84471e7a3b9435b9af2c190"
    }
   },
   {
