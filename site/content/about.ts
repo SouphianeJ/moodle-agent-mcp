@@ -18,7 +18,7 @@ export type About = {
 const fr: About = {
   title: "Qu'est-ce que MagicMood ?",
   lead:
-    "MagicMood est un serveur MCP pour Moodle : un plugin libre, installé dans votre Moodle, qui permet à un assistant IA (Claude, ChatGPT, Mistral Le Chat…) de lire et de modifier vos cours à votre demande, avec vos droits Moodle.",
+    "MagicMood est un serveur MCP pour Moodle : un plugin libre, installé dans votre Moodle, qui permet à un assistant IA (Claude, ChatGPT, Mistral Le Chat…) de créer des cours et des jeux, de repérer le travail rendu ou manquant et de préparer les relances, à votre demande et avec vos droits Moodle.",
   factsTitle: `En bref (version ${site.pluginVersion}, décembre 2026)`,
   facts: {
     head: ['Point', 'Réponse'],
@@ -39,15 +39,16 @@ const fr: About = {
       id: 'mcp',
       title: "Qu'est-ce qu'un serveur MCP pour Moodle ?",
       text:
-        "MCP (Model Context Protocol) est un protocole ouvert qui relie un assistant IA à un logiciel. Un serveur MCP pour Moodle propose à l'assistant une liste d'actions : lire un cours, créer un quiz, préparer une note. L'assistant choisit l'action, et Moodle l'exécute si la personne en a le droit.",
+        "MCP (Model Context Protocol) est un protocole ouvert qui relie un assistant IA à un logiciel. Un serveur MCP pour Moodle propose à l'assistant une liste d'actions : lire un cours, créer un quiz, préparer une relance. L'assistant choisit l'action, et Moodle l'exécute si la personne en a le droit.",
     },
     {
       id: 'fait',
       title: 'Ce que MagicMood fait',
       points: [
-        'Construire : sections, pages, quiz, devoirs, contenus H5P, jeux SCORM, badges.',
+        'Construire un cours : sections, pages mises en forme, quiz, devoirs, contenus H5P, badges.',
+        'Créer des jeux SCORM : histoires à choix, jeux de gestion, escape games ; joués sur mobile, notés si vous le voulez, avec un classement en compétition.',
+        'Suivre et relancer : devoirs non rendus, dernières visites, tentatives, résultats ; puis des messages que vous approuvez dans Moodle.',
         'Corriger : lire les copies et préparer des notes en brouillon, que vous relisez.',
-        'Suivre : achèvement, retards, résultats de quiz, étudiants à relancer.',
         'Administrer : catégories, inscriptions, cohortes, groupes, si l’administrateur ouvre ces familles.',
       ],
     },
@@ -80,7 +81,7 @@ const fr: About = {
 const en: About = {
   title: 'What is MagicMood?',
   lead:
-    'MagicMood is an MCP server for Moodle: a free, open-source plugin, installed in your Moodle, that lets an AI assistant (Claude, ChatGPT, Mistral Le Chat…) read and change your courses at your request, with your Moodle rights.',
+    'MagicMood is an MCP server for Moodle: a free, open-source plugin, installed in your Moodle, that lets an AI assistant (Claude, ChatGPT, Mistral Le Chat…) create courses and games, find out which work is handed in or missing, and prepare reminders, at your request and with your Moodle rights.',
   factsTitle: `In short (version ${site.pluginVersion}, December 2026)`,
   facts: {
     head: ['Point', 'Answer'],
@@ -101,15 +102,16 @@ const en: About = {
       id: 'mcp',
       title: 'What is an MCP server for Moodle?',
       text:
-        'MCP (Model Context Protocol) is an open protocol that connects an AI assistant to a piece of software. An MCP server for Moodle offers the assistant a list of actions: read a course, create a quiz, prepare a grade. The assistant picks the action, and Moodle runs it if the person is allowed to.',
+        'MCP (Model Context Protocol) is an open protocol that connects an AI assistant to a piece of software. An MCP server for Moodle offers the assistant a list of actions: read a course, create a quiz, prepare a reminder. The assistant picks the action, and Moodle runs it if the person is allowed to.',
     },
     {
       id: 'fait',
       title: 'What MagicMood does',
       points: [
-        'Build: sections, pages, quizzes, assignments, H5P content, SCORM games, badges.',
+        'Build a course: sections, formatted pages, quizzes, assignments, H5P content, badges.',
+        'Create SCORM games: branching stories, management games, escape games; played on a phone, graded if you wish, with a ranking in competition mode.',
+        'Follow and remind: missing assignments, last visits, attempts, results; then messages that you approve in Moodle.',
         'Grade: read submissions and prepare draft grades, which you review.',
-        'Follow: completion, late work, quiz results, students to remind.',
         'Administer: categories, enrolments, cohorts, groups, if the administrator opens these families.',
       ],
     },
