@@ -226,15 +226,15 @@ const en: Dict = {
   demos: {
     title: 'Demos: real sessions, replayed',
     lead:
-      'Six short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
+      'Seven short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
-      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. These sessions date from 9 and 10 December 2026, before 2.7: they do not show the approval page or pseudonymisation.',
+      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A course in one request” and “Cross-check, then follow up” date from 26 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
     homeTitle: 'Watch a session',
     homeLead:
-      "A teacher asks, in French, to fill an empty course. The assistant reads the course and the teacher’s rights, then builds the weeks.",
-    examplesTitle: 'Grading as drafts, on video',
+      "A teacher asks, in French, to fill an empty course with a careful layout. The assistant builds four weeks of pages and assignments, a final quiz, then a revision game.",
+    examplesTitle: 'Spot who is dropping out, then follow up, on video',
     examplesLead:
-      'Fifty submissions handed in, one request and a clear limit: nothing is published. The drafts wait for the teacher’s review.',
+      'A course of 24 students. The assistant cross-checks grades, missing assignments and absences, then prepares a personal message for each student to remind. Nothing is sent before the teacher approves.',
     all: 'All the demos',
     see: 'Watch the demo: {title}',
     play: 'Play the video: {title}',
@@ -245,9 +245,11 @@ const en: Dict = {
     captionLabel: { fr: 'Français', en: 'English' },
     items: {
       'cours-une-demande':
-        'An empty course that the teacher has opened to the assistant. One request; it reads the course and its rights, then writes a title, a goal box and an illustration for each week.',
+        'An empty course that the teacher has opened to the assistant. From one request, it creates four weeks, each with a course page and an assignment, then a final quiz. The diagrams are coloured blocks that can be edited in the Moodle editor. At the second request, it adds a revision game as a lesson. It says what is left to correct and what it has not checked.',
       'jeu-mobile':
         "A chapter on phishing becomes a graded game. The assistant asks questions and suggests an answer to each, the server's game engine checks the game before it is published, then the game is played on a phone.",
+      'croiser-relancer':
+        'A course of 24 students. The assistant cross-checks three signals (a low grade, an assignment not handed in, more than ten days without a visit) and shows a table, without sending anything. It then prepares a personal message for each of the six students who have not handed in the assignment. The teacher reads the six messages on a single Moodle page and approves them; only then are they sent.',
       'badge-dessine':
         'A training course and its final quiz, with no badge. The assistant draws the badge, creates it and sets its criterion; it leaves it inactive, says that the quiz has no pass grade and asks before activating.',
       'correction-brouillon':
@@ -256,6 +258,10 @@ const en: Dict = {
         'Forty students sat the quiz. The assistant reads the results without writing anything and picks out three questions to look at: a trap, a question changed along the way, one that separates the levels poorly. At the teacher’s request, it then sorts five questions by difficulty.',
       'maquette-rentree':
         'A programme director prepares the new year. The assistant creates the categories and semesters, copies the template course, enrols the cohort of thirty and splits it into three groups.',
+    },
+    notes: {
+      'croiser-relancer':
+        'This demo uses `py_run`, an experimental feature of the “meta” tool profile. It is off by default: the site administrator has to turn it on.',
     },
   },
   examples: {

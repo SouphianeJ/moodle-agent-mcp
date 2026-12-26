@@ -8,56 +8,56 @@
     "en": "A course in one request"
    },
    "kind": "real session replayed",
-   "plugin": "2.6.4",
-   "plugin_commit": "2e690eb6455fdd093f81ae94f7e535d9362dd3ab",
-   "session_plugin_commit": "97ef6f455d15a6053b37304cd58130f86270b20e",
+   "plugin": "2.9.1",
+   "plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "session_plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
    "moodle": "5.3+ (Build: 20261021)",
-   "session_date": "2026-12-09T22:32:09Z",
+   "session_date": "2026-12-26T20:45:19Z",
    "model": "claude-sonnet-5-5",
-   "duration_s": 124,
+   "duration_s": 98.5,
    "measures": {
-    "tokens_processed": 1346541,
+    "tokens_processed": 509746,
     "tokens_by_turn": [
      {
-      "cache_read": 437335,
+      "cache_read": 228738,
       "cache_write_5m": 0,
-      "cache_write_1h": 82807,
-      "cache_write": 82807,
-      "input": 22,
-      "output": 17973
+      "cache_write_1h": 40900,
+      "cache_write": 40900,
+      "input": 20,
+      "output": 12950
      },
      {
-      "cache_read": 752253,
+      "cache_read": 210355,
       "cache_write_5m": 0,
-      "cache_write_1h": 42593,
-      "cache_write": 42593,
-      "input": 14,
-      "output": 13544
+      "cache_write_1h": 13382,
+      "cache_write": 13382,
+      "input": 8,
+      "output": 3393
      }
     ],
-    "tool_calls": 38,
-    "duration_s": 194,
+    "tool_calls": 16,
+    "duration_s": 110,
     "runs_ok": 3,
     "runs": 3
    },
    "files": {
-    "mp4": "cours-une-demande-2.6.4.mp4",
-    "webm": "cours-une-demande-2.6.4.webm",
-    "poster": "cours-une-demande-2.6.4.poster.webp",
+    "mp4": "cours-une-demande-2.9.1.mp4",
+    "webm": "cours-une-demande-2.9.1.webm",
+    "poster": "cours-une-demande-2.9.1.poster.webp",
     "captions": {
-     "en": "cours-une-demande-2.6.4.en.vtt",
-     "fr": "cours-une-demande-2.6.4.fr.vtt"
+     "en": "cours-une-demande-2.9.1.en.vtt",
+     "fr": "cours-une-demande-2.9.1.fr.vtt"
     }
    },
    "bytes": {
-    "mp4": 4086040,
-    "webm": 4265498,
-    "poster": 54106
+    "mp4": 2944795,
+    "webm": 3097762,
+    "poster": 58888
    },
    "sha256": {
-    "mp4": "5f1c39de3a2bd8f9fcfb4cb87d8a0efe0d58d67c04d230d2cf554dbb2febfbc1",
-    "webm": "41934b41a8cf321f8086dd593d0b069346781ad0a538e1146e65e936e495557f",
-    "poster": "3564438edabfb09b5bead0ba608f41db75681e1dcb48416e80dbc3723e1a487d"
+    "mp4": "b2b07f33dd06b41cb8f6e15fa3bb5a79b98bddb02e0e882be70cac44a9ea43f6",
+    "webm": "f3476a967ff705f790534e70be45c744ea6fa44140be8d517ab2bd1e4b9b5b1d",
+    "poster": "f9eb9c04d2b56259d7c76d095d1c81f498bb80fb8bfd370f89f09949785b4776"
    }
   },
   {
@@ -121,6 +121,74 @@
    }
   },
   {
+   "id": "croiser-relancer",
+   "lang": "fr",
+   "title": {
+    "fr": "Croiser, puis relancer",
+    "en": "Cross-check, then follow up"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.9.1",
+   "plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "session_plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-26T20:35:20Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 88.5,
+   "measures": {
+    "tokens_processed": 209423,
+    "tokens_by_turn": [
+     {
+      "cache_read": 66792,
+      "cache_write_5m": 0,
+      "cache_write_1h": 11514,
+      "cache_write": 11514,
+      "input": 12,
+      "output": 1574
+     },
+     {
+      "cache_read": 64362,
+      "cache_write_5m": 0,
+      "cache_write_1h": 6814,
+      "cache_write": 6814,
+      "input": 6,
+      "output": 1477
+     },
+     {
+      "cache_read": 54686,
+      "cache_write_5m": 0,
+      "cache_write_1h": 1941,
+      "cache_write": 1941,
+      "input": 4,
+      "output": 241
+     }
+    ],
+    "tool_calls": 10,
+    "duration_s": 29,
+    "runs_ok": 7,
+    "runs": 7
+   },
+   "files": {
+    "mp4": "croiser-relancer-2.9.1.mp4",
+    "webm": "croiser-relancer-2.9.1.webm",
+    "poster": "croiser-relancer-2.9.1.poster.webp",
+    "captions": {
+     "en": "croiser-relancer-2.9.1.en.vtt",
+     "fr": "croiser-relancer-2.9.1.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2488564,
+    "webm": 2795799,
+    "poster": 55334
+   },
+   "sha256": {
+    "mp4": "ea8d31e1bb4f6725a42f475913c4003406fd815645f4eb45b744002075401334",
+    "webm": "04cb36760daf8ef33a497ec0d4e79077f28ee3778951f0989367d505bc7cab52",
+    "poster": "bab0e1c92396d33223c3db1c23fdcb3409baab01e5bdbc0e946bbe978712483e"
+   }
+  },
+  {
    "id": "badge-dessine",
    "lang": "fr",
    "title": {
@@ -178,58 +246,6 @@
     "mp4": "9ca3319f72d3a31e079e2626cd95607a252dc7c0859ebadb670dcc01a7378b48",
     "webm": "e73d5250dfdeedc41ecd9b374a6ac9695e23a2ba3fa899683a5f9312e2be4f52",
     "poster": "b856162a24fe4d8a8c00ad3ad1fcca93bc3253790da8141a21ba6ec9decc38fb"
-   }
-  },
-  {
-   "id": "correction-brouillon",
-   "lang": "fr",
-   "title": {
-    "fr": "Correction en brouillon",
-    "en": "Grading as drafts"
-   },
-   "kind": "real session replayed",
-   "plugin": "2.6.5-dev",
-   "plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
-   "session_plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
-   "moodle": "5.3+ (Build: 20261021)",
-   "session_date": "2026-12-10T03:49:01Z",
-   "model": "claude-sonnet-5-5",
-   "duration_s": 80,
-   "measures": {
-    "tokens_processed": 639570,
-    "tokens_by_turn": [
-     {
-      "cache_read": 507353,
-      "cache_write_5m": 0,
-      "cache_write_1h": 109205,
-      "cache_write": 109205,
-      "input": 26,
-      "output": 22986
-     }
-    ],
-    "tool_calls": 18,
-    "duration_s": 145,
-    "runs_ok": 1,
-    "runs": 1
-   },
-   "files": {
-    "mp4": "correction-brouillon-2.6.5-dev.mp4",
-    "webm": "correction-brouillon-2.6.5-dev.webm",
-    "poster": "correction-brouillon-2.6.5-dev.poster.webp",
-    "captions": {
-     "en": "correction-brouillon-2.6.5-dev.en.vtt",
-     "fr": "correction-brouillon-2.6.5-dev.fr.vtt"
-    }
-   },
-   "bytes": {
-    "mp4": 2096443,
-    "webm": 2293268,
-    "poster": 59946
-   },
-   "sha256": {
-    "mp4": "703d63667eea752d8f7c914c8be7505de1ecda5b9f8fa371c6563e1a2e12aee9",
-    "webm": "20e040a1c115a251bb9ef599d308986819815516061f89c1d764f70096d7ab09",
-    "poster": "e246880ad0e77d74cad7d92bb0aa6f0ef9bedd9ae7bb999ca4bc931f0991fc11"
    }
   },
   {
@@ -350,6 +366,58 @@
     "mp4": "ea86e44f8a7a22c447a4345e530f798f9f665908dcc6c0234055b2da715e4ef4",
     "webm": "46539f5a3aeb25ef162386455fd8b0eb7e7464e090ed85141f40b9408b993667",
     "poster": "32ca54a07a6daeeebb27f0953387e5c71cf532fb1f583acbca882f45efb2c778"
+   }
+  },
+  {
+   "id": "correction-brouillon",
+   "lang": "fr",
+   "title": {
+    "fr": "Correction en brouillon",
+    "en": "Grading as drafts"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.6.5-dev",
+   "plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "session_plugin_commit": "a881917ef1dbe1361124b8ed2ca03d711bc13c48",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-10T03:49:01Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 80,
+   "measures": {
+    "tokens_processed": 639570,
+    "tokens_by_turn": [
+     {
+      "cache_read": 507353,
+      "cache_write_5m": 0,
+      "cache_write_1h": 109205,
+      "cache_write": 109205,
+      "input": 26,
+      "output": 22986
+     }
+    ],
+    "tool_calls": 18,
+    "duration_s": 145,
+    "runs_ok": 1,
+    "runs": 1
+   },
+   "files": {
+    "mp4": "correction-brouillon-2.6.5-dev.mp4",
+    "webm": "correction-brouillon-2.6.5-dev.webm",
+    "poster": "correction-brouillon-2.6.5-dev.poster.webp",
+    "captions": {
+     "en": "correction-brouillon-2.6.5-dev.en.vtt",
+     "fr": "correction-brouillon-2.6.5-dev.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2096443,
+    "webm": 2293268,
+    "poster": 59946
+   },
+   "sha256": {
+    "mp4": "703d63667eea752d8f7c914c8be7505de1ecda5b9f8fa371c6563e1a2e12aee9",
+    "webm": "20e040a1c115a251bb9ef599d308986819815516061f89c1d764f70096d7ab09",
+    "poster": "e246880ad0e77d74cad7d92bb0aa6f0ef9bedd9ae7bb999ca4bc931f0991fc11"
    }
   }
  ]

@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:04.000 --> 00:00:08.500
+A course of 24 students, with invented names.
+
+2
+00:00:08.500 --> 00:00:17.000
+Three signals to cross-check: a grade, a missing submission, an absence.
+
+3
+00:00:17.000 --> 00:00:23.500
+Small programs read several lists in one call, without writing anything.
+
+4
+00:00:23.500 --> 00:00:31.000
+Three students combine the three signals. Nothing is sent.
+
+5
+00:00:31.000 --> 00:00:39.500
+Second request: a personal message to each student who has not handed in the assignment.
+
+6
+00:00:39.500 --> 00:00:51.500
+It reads the submissions again, keeps the six students concerned and prepares a message for each.
+
+7
+00:00:51.500 --> 00:00:55.500
+Nothing has been sent: Moodle asks for the teacher's approval.
+
+8
+00:00:55.500 --> 00:01:08.000
+One approval page: the six messages, each with its recipient and its text.
+
+9
+00:01:08.000 --> 00:01:10.500
+Approval is given: the page suggests the sentence to paste.
+
+10
+00:01:10.500 --> 00:01:16.500
+The assistant then sends the six messages, once.
+
+11
+00:01:16.500 --> 00:01:22.000
+The message received, in Moodle's messaging.

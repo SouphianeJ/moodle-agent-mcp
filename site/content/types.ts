@@ -142,6 +142,8 @@ export type Dict = {
     captionLabel: Record<'fr' | 'en', string>;
     /** What each demo shows, by demo id. */
     items: Record<string, string>;
+    /** What to know before trying what a demo shows (an option that is off by default), by demo id. */
+    notes: Record<string, string>;
   };
   examples: { title: string; lead: string; disclaimer: string; request: string; plan: string; result: string; guard: string; scenario: string };
   scenarios: {

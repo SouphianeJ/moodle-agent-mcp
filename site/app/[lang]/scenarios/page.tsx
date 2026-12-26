@@ -10,7 +10,9 @@ import { scenarioCount, scenarioFamilies, scenarioSource } from '@/lib/scenarios
 
 /** The video that shows a family of scenarios: a link to the /demos page, never a player (one video at most per page). */
 const familyDemos: Record<string, string> = {
+  'moodle-build-course-content': 'cours-une-demande',
   'moodle-create-game': 'jeu-mobile',
+  'moodle-follow-class': 'croiser-relancer',
   'moodle-grade-student-work': 'correction-brouillon',
   'moodle-review-exam': 'bilan-examen',
   'moodle-maintain-course': 'maquette-rentree',

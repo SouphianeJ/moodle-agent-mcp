@@ -148,7 +148,10 @@ export default async function ExamplesPage({ params }: Props) {
             <h2 id="video">{d.examplesTitle}</h2>
             <p className="lead">{d.examplesLead}</p>
           </div>
-          <DemoVideo id="correction-brouillon" lang={lang} t={d} />
+          <DemoVideo id="croiser-relancer" lang={lang} t={d} />
+          <p className="card-muted">
+            <Rich text={d.notes['croiser-relancer']} />
+          </p>
           <div className="actions">
             <Link className="btn btn-ghost" href={href(lang, 'demos')}>
               {d.all} <Arrow />

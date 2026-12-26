@@ -228,15 +228,15 @@ const fr: Dict = {
   demos: {
     title: 'Démos : des sessions réelles, rejouées',
     lead:
-      "Six courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
+      "Sept courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
     note:
-      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. Ces sessions datent des 9 et 10 décembre 2026, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
+      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un cours en une demande » et « Croiser, puis relancer » datent du 26 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
     homeTitle: 'Voir une session',
     homeLead:
-      "Une enseignante demande, en français, de remplir un cours vide. L'assistant lit le cours et les droits de l'enseignante, puis construit les semaines.",
-    examplesTitle: 'Une correction en brouillon, en vidéo',
+      "Une enseignante demande, en français, de remplir un cours vide avec une mise en page soignée. L'assistant construit quatre semaines de pages et de devoirs, un quiz de synthèse, puis un jeu de révision.",
+    examplesTitle: 'Repérer qui décroche, puis relancer, en vidéo',
     examplesLead:
-      "Cinquante copies remises, une demande et une limite claire : rien n'est publié. Les brouillons attendent la relecture de l'enseignante.",
+      "Un cours de 24 élèves. L'assistant croise les notes, les devoirs non rendus et les absences, puis prépare un message personnel pour chaque élève à relancer. Rien ne part avant l'accord de l'enseignante.",
     all: 'Toutes les démos',
     see: 'Voir la démo : {title}',
     play: 'Lire la vidéo : {title}',
@@ -247,9 +247,11 @@ const fr: Dict = {
     captionLabel: { fr: 'Français', en: 'English' },
     items: {
       'cours-une-demande':
-        "Un cours vide que l'enseignante a ouvert à l'assistant. Une demande ; il lit le cours et ses droits, puis écrit un titre, un encadré d'objectif et une illustration par semaine.",
+        "Un cours vide que l'enseignante a ouvert à l'assistant. En une demande, il crée quatre semaines avec une page de cours et un devoir chacune, puis un quiz de synthèse. Les schémas sont des blocs de couleur, modifiables dans l'éditeur de Moodle. À la seconde demande, il ajoute un jeu de révision sous forme de leçon. Il signale ce qui reste à corriger et ce qu'il n'a pas vérifié.",
       'jeu-mobile':
         "Un chapitre sur l'hameçonnage devient un jeu noté. L'assistant pose des questions et propose une réponse à chacune, le moteur du serveur contrôle le jeu avant publication, puis le jeu se joue sur un téléphone.",
+      'croiser-relancer':
+        "Un cours de 24 élèves. L'assistant croise trois signaux (une note basse, un devoir non rendu, une absence de plus de dix jours) et affiche un tableau, sans rien envoyer. Il prépare ensuite un message personnel pour chacun des six élèves qui n'ont pas rendu le devoir. L'enseignante lit les six messages sur une seule page de Moodle et les approuve ; ils partent alors.",
       'badge-dessine':
         "Un cours de formation et son quiz final, sans badge. L'assistant dessine le badge, le crée et pose son critère ; il le laisse inactif, signale que le quiz n'a pas de note de réussite et demande avant d'activer.",
       'correction-brouillon':
@@ -258,6 +260,10 @@ const fr: Dict = {
         "Quarante étudiants ont passé le quiz. L'assistant lit les résultats sans rien écrire et repère trois questions à regarder : un piège, une question modifiée en cours de route, une qui sépare mal les niveaux. À la demande de l'enseignante, il range ensuite cinq questions par difficulté.",
       'maquette-rentree':
         "Une responsable de formation prépare la rentrée. L'assistant crée les catégories et les semestres, copie le cours modèle, inscrit la cohorte de trente et la répartit en trois groupes.",
+    },
+    notes: {
+      'croiser-relancer':
+        "Cette démo utilise `py_run`, une fonction expérimentale du profil d'outils « meta ». Elle est fermée par défaut : l'administrateur du site doit l'activer.",
     },
   },
   examples: {

@@ -2,6 +2,7 @@ import { DemoVideo } from '@/components/DemoVideo';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Info } from '@/components/Icons';
+import { Rich } from '@/components/Rich';
 import { demos } from '@/lib/demos';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
@@ -37,6 +38,11 @@ export default async function DemosPage({ params }: Props) {
               <article key={d.id} className="demo-card">
                 <DemoVideo id={d.id} lang={lang} t={t} heading="h2" />
                 <p className="card-muted">{t.items[d.id]}</p>
+                {t.notes[d.id] ? (
+                  <p className="card-muted">
+                    <Rich text={t.notes[d.id]} />
+                  </p>
+                ) : null}
               </article>
             ))}
           </div>

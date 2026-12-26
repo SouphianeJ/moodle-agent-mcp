@@ -17,15 +17,15 @@ export const prices: Price[] = [
 ];
 
 /**
- * The session of the demo « Un cours en une demande » (Claude Sonnet 5.5, plugin 2.6.4-dev, 9 December 2026), summed over
- * its two turns: demos/cours-une-demande/MESURES.json, tokens_by_turn. Nothing else on the site carries a price.
+ * The session of the demo « Un cours en une demande » (Claude Sonnet 5.5, plugin 2.9.1, 26 December 2026), summed over
+ * its two turns: public/demos/demos.json, tokens_by_turn. Nothing else on the site carries a price.
  */
 export const demoSession = {
   model: 'Claude Sonnet 5.5',
-  cacheRead: 437335 + 752253,
-  cacheWrite: 82807 + 42593,
-  input: 22 + 14,
-  output: 17973 + 13544,
+  cacheRead: 228738 + 210355,
+  cacheWrite: 40900 + 13382,
+  input: 20 + 8,
+  output: 12950 + 3393,
 };
 
 /** The cost of a session, in dollars, with the cache written at the 5-minute rate and at the 1-hour rate. */

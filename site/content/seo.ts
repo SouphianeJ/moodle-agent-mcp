@@ -26,7 +26,7 @@ const fr: Seo = {
   demos: {
     title: 'Démos vidéo : un assistant IA dans Moodle · MagicMood',
     description:
-      'Six courtes vidéos tirées de sessions réelles : créer un cours Moodle, un jeu noté ou un badge, corriger en brouillon, faire le bilan d’un examen.',
+      'Sept courtes vidéos de sessions réelles : créer un cours Moodle en une demande, un jeu SCORM noté sur mobile, repérer les décrocheurs et les relancer.',
   },
   scenarios: {
     title: "{scenarios} scénarios d'IA pour Moodle · MagicMood",
@@ -104,7 +104,7 @@ const en: Seo = {
   demos: {
     title: 'Video demos: an AI assistant in Moodle · MagicMood',
     description:
-      'Six short videos from real sessions: build a Moodle course, a graded game or a badge, grade as drafts, review an exam.',
+      'Seven short videos from real sessions: a Moodle course from one request, a graded SCORM game on a phone, spotting students who drop out and reminding them.',
   },
   scenarios: {
     title: '{scenarios} AI scenarios for Moodle teachers · MagicMood',

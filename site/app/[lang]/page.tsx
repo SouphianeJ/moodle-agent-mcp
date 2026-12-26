@@ -128,8 +128,8 @@ export default async function Home({ params }: Props) {
           <div className="demo-stage">
             <DemoVideo id="cours-une-demande" lang={lang} t={d} />
             <div className="demo-side">
-              <DemoThumb id="correction-brouillon" lang={lang} />
               <DemoThumb id="jeu-mobile" lang={lang} />
+              <DemoThumb id="croiser-relancer" lang={lang} />
               <DemoThumb id="bilan-examen" lang={lang} />
             </div>
           </div>
