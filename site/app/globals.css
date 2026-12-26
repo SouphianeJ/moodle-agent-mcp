@@ -448,7 +448,7 @@ p {
   background: var(--bg-soft);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav {
     display: none;
   }

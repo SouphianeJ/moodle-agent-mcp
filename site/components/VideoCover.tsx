@@ -22,7 +22,8 @@ export function VideoCover({ label, time, children }: { label: string; time: str
     <div className="demo-frame" ref={frame} onPlay={() => setPlayed(true)}>
       {children}
       {ready && !played ? (
-        <button type="button" className="cover" onClick={play} aria-label={label}>
+        <button type="button" className="cover" onClick={play}>
+          <span className="visually-hidden">{label} </span>
           <span className="cover-play">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5z" fill="currentColor" />

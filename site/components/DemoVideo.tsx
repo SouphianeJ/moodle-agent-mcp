@@ -24,7 +24,7 @@ export function DemoVideo({ id, lang, t, heading = 'h3' }: { id: string; lang: L
       <Heading id={`demo-${id}`} className="demo-title">
         {title}
       </Heading>
-      <VideoCover label={`${t.play.replace('{title}', title)} (${duration(demo.duration_s)})`} time={duration(demo.duration_s)}>
+      <VideoCover label={t.play.replace('{title}', title)} time={duration(demo.duration_s)}>
         <video controls playsInline preload="none" poster={demoFile(demo.files.poster)} aria-labelledby={`demo-${id}`}>
           <source src={demoFile(demo.files.webm)} type="video/webm" />
           <source src={demoFile(demo.files.mp4)} type="video/mp4" />
