@@ -102,8 +102,8 @@ export type Dict = {
     /** One line after the five locks: what else limits the assistant. */
     trustMore: string;
     trustCta: string;
-    /** What the last versions added, one short line each: the current one, then the one before. */
-    news: { title: string; items: string[]; beforeTitle: string; before: string[] };
+    /** What the last versions added: three cards, then folded, one short line each, the current version and the one before. */
+    news: { title: string; top: { title: string; text: string; cta: string; page: PageKey; hash?: string }[]; moreTitle: string; itemsTitle: string; items: string[]; beforeTitle: string; before: string[] };
     /** The measured figures: the `{...}` are filled in from the measured examples and the study (lib/figures.ts). */
     proofs: {
       title: string;

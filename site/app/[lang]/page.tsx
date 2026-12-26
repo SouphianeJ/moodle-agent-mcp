@@ -283,27 +283,36 @@ export default async function Home({ params }: Props) {
           <div className="section-head">
             <h2 id="news">{t.news.title}</h2>
           </div>
-          <ul className="done news-list">
-            {t.news.items.map((item) => (
-              <li key={item}>
-                <Check />
-                <span>
-                  <Rich text={item} />
-                </span>
-              </li>
+          <div className="grid grid-3">
+            {t.news.top.map((n) => (
+              <article className="card" key={n.title}>
+                <h3>{n.title}</h3>
+                <p className="card-muted">{n.text}</p>
+                <Link href={href(lang, n.page, n.hash)}>{n.cta}</Link>
+              </article>
             ))}
-          </ul>
-          <h3 style={{ marginTop: 28 }}>{t.news.beforeTitle}</h3>
-          <ul className="done news-list">
-            {t.news.before.map((item) => (
-              <li key={item}>
-                <Check />
-                <span>
-                  <Rich text={item} />
-                </span>
-              </li>
+          </div>
+          <details className="fold">
+            <summary>{t.news.moreTitle}</summary>
+            {[
+              { title: t.news.itemsTitle, items: t.news.items },
+              { title: t.news.beforeTitle, items: t.news.before },
+            ].map((g) => (
+              <div key={g.title}>
+                <h3>{g.title}</h3>
+                <ul className="done news-list">
+                  {g.items.map((item) => (
+                    <li key={item}>
+                      <Check />
+                      <span>
+                        <Rich text={item} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </details>
           <p className="demo-links">
             <DemoLink id="badge-dessine" lang={lang} t={d} />
           </p>
