@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'MagicMood',
     short_name: 'MagicMood',
-    description: 'MagicMood, le serveur MCP de Moodle · the MCP server for Moodle (local_mcpcourse).',
+    description: 'MagicMood, serveur MCP pour Moodle · MCP server for Moodle (local_mcpcourse).',
     start_url: '/fr/',
     display: 'browser',
     background_color: '#210846',

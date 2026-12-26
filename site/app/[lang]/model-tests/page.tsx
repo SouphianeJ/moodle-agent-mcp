@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Info } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
@@ -6,14 +7,13 @@ import { Results } from '@/components/Results';
 import { getDict } from '@/lib/dict';
 import { getPricing, PRICES_URL } from '@/content/pricing';
 import { asLocale, href } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).tests;
-  return pageMeta(lang, 'model-tests', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'model-tests');
 }
 
 export default async function ModelTests({ params }: Props) {
@@ -22,6 +22,7 @@ export default async function ModelTests({ params }: Props) {
   const p = getPricing(lang);
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'model-tests', t.title)]} />
       <section className="page-head">
         <PageHead art="essais-modeles">
           <h1>{t.title}</h1>

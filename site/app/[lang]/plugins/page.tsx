@@ -1,16 +1,16 @@
+import { JsonLd } from '@/components/JsonLd';
 import { Rich } from '@/components/Rich';
 import { PageHead } from '@/components/PageHead';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).plugins;
-  return pageMeta(lang, 'plugins', t.title, t.description);
+  return pageMeta(asLocale((await params).lang), 'plugins');
 }
 
 export default async function PluginsPage({ params }: Props) {
@@ -18,6 +18,7 @@ export default async function PluginsPage({ params }: Props) {
   const t = getDict(lang).plugins;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'plugins', t.title)]} />
       <section className="page-head">
         <PageHead art="editeurs-plugins">
           <h1>{t.title}</h1>

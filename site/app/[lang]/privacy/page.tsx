@@ -1,18 +1,18 @@
 import Link from 'next/link';
 import { Info } from '@/components/Icons';
+import { JsonLd } from '@/components/JsonLd';
 import { Results } from '@/components/Results';
 import { Rich } from '@/components/Rich';
 import { privacy } from '@/content/privacy';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = privacy[lang];
-  return pageMeta(lang, 'privacy', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'privacy');
 }
 
 export default async function PrivacyPage({ params }: Props) {
@@ -21,6 +21,7 @@ export default async function PrivacyPage({ params }: Props) {
   const nav = getDict(lang).nav;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'privacy', t.title)]} />
       <section className="page-head">
         <div className="container">
           <h1>{t.title}</h1>

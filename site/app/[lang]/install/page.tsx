@@ -1,18 +1,18 @@
 import { Arrow, External, Info } from '@/components/Icons';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import type { Dict } from '@/content/types';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).install;
-  return pageMeta(lang, 'install', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'install');
 }
 
 /**
@@ -71,6 +71,7 @@ export default async function InstallPage({ params }: Props) {
   ];
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'install', t.title)]} />
       <section className="page-head">
         <PageHead art="installer">
           <h1>{t.title}</h1>

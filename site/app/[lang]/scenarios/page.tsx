@@ -1,8 +1,10 @@
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { ScenarioBrowser } from '@/components/ScenarioBrowser';
 import { getDict } from '@/lib/dict';
 import { demoById } from '@/lib/demos';
 import { asLocale, href } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { scenarioCount, scenarioFamilies, scenarioSource } from '@/lib/scenarios';
 
@@ -17,9 +19,7 @@ const familyDemos: Record<string, string> = {
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).scenarios;
-  return pageMeta(lang, 'scenarios', t.title.replace(/\d+/, String(scenarioCount)), t.lead);
+  return pageMeta(asLocale((await params).lang), 'scenarios');
 }
 
 export default async function ScenariosPage({ params }: Props) {
@@ -28,6 +28,7 @@ export default async function ScenariosPage({ params }: Props) {
   const d = getDict(lang).demos;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'scenarios', t.title.replace(/\d+/, String(scenarioCount)))]} />
       <section className="page-head">
         <PageHead mascot="reflechit">
           <h1>{t.title.replace(/\d+/, String(scenarioCount))}</h1>

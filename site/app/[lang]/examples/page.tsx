@@ -1,20 +1,20 @@
 import Link from 'next/link';
 import { DemoVideo } from '@/components/DemoVideo';
+import { JsonLd } from '@/components/JsonLd';
 import { examples } from '@/content/examples';
 import { duration, measured, tokens } from '@/content/measured';
 import { Arrow, Check, Info, Shield } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { scenarioFamilies } from '@/lib/scenarios';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).examples;
-  return pageMeta(lang, 'examples', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'examples');
 }
 
 export default async function ExamplesPage({ params }: Props) {
@@ -28,6 +28,7 @@ export default async function ExamplesPage({ params }: Props) {
   const titles = new Map(scenarioFamilies(lang).flatMap((f) => f.scenarios.map((s) => [s.slug, s.title] as const)));
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'examples', t.title)]} />
       <section className="page-head">
         <div className="container">
           <h1>{t.title}</h1>

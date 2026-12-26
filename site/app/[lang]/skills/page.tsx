@@ -1,9 +1,11 @@
+import { JsonLd } from '@/components/JsonLd';
 import { platforms } from '@/content/platforms';
 import { PageHead } from '@/components/PageHead';
 import { Download, FamilyIcon } from '@/components/Icons';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { scenarioFamilies } from '@/lib/scenarios';
 import { skillZip } from '@/lib/site';
@@ -11,9 +13,7 @@ import { skillZip } from '@/lib/site';
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).skills;
-  return pageMeta(lang, 'skills', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'skills');
 }
 
 export default async function SkillsPage({ params }: Props) {
@@ -22,6 +22,7 @@ export default async function SkillsPage({ params }: Props) {
   const families = scenarioFamilies(lang);
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'skills', t.title)]} />
       <section className="page-head">
         <PageHead art="skills">
           <h1>{t.title}</h1>

@@ -1,17 +1,17 @@
 import { DemoVideo } from '@/components/DemoVideo';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Info } from '@/components/Icons';
 import { demos } from '@/lib/demos';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).demos;
-  return pageMeta(lang, 'demos', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'demos');
 }
 
 export default async function DemosPage({ params }: Props) {
@@ -19,6 +19,7 @@ export default async function DemosPage({ params }: Props) {
   const t = getDict(lang).demos;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'demos', t.title)]} />
       <section className="page-head">
         <PageHead mascot="salue">
           <h1>{t.title}</h1>

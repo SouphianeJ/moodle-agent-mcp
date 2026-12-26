@@ -1,16 +1,16 @@
 import { FamilyIcon, Info } from '@/components/Icons';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).security;
-  return pageMeta(lang, 'security', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'security');
 }
 
 /** The five locks, from the outside in: a diagram of what a request goes through. */
@@ -48,6 +48,7 @@ export default async function SecurityPage({ params }: Props) {
   const t = getDict(lang).security;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'security', t.title)]} />
       <section className="page-head">
         <PageHead mascot="securite">
           <h1>{t.title}</h1>

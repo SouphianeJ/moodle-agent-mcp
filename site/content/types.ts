@@ -28,12 +28,13 @@ export type SkillPlatform = {
 };
 
 export type Dict = {
-  meta: { title: string; description: string };
+  meta: { title: string };
   nav: {
     skip: string;
     menu: string;
     close: string;
     home: string;
+    about: string;
     examples: string;
     demos: string;
     scenarios: string;

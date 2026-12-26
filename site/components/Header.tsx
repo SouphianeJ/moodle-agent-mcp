@@ -20,8 +20,8 @@ export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
     { href: href(lang, 'study'), label: t.study },
     { href: href(lang, 'faq'), label: t.faq },
   ];
-  // The bar has no room for this one: it stays in the menu of small screens and in the footer.
-  const more: NavItem[] = [{ href: href(lang, 'plugins'), label: t.plugins }];
+  // The bar has no room for these two: they stay in the menu of small screens and in the footer.
+  const more: NavItem[] = [{ href: href(lang, 'about'), label: t.about }, { href: href(lang, 'plugins'), label: t.plugins }];
   return (
     <header className="site-header">
       <div className="container header-inner">

@@ -1,16 +1,16 @@
+import { JsonLd } from '@/components/JsonLd';
 import { Results } from '@/components/Results';
 import { Rich } from '@/components/Rich';
 import { study } from '@/content/study';
 import type { StudyBlock } from '@/content/study';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb, studyDataset } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = study[lang];
-  return pageMeta(lang, 'study', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'study');
 }
 
 function Block({ b }: { b: StudyBlock }) {
@@ -50,6 +50,7 @@ export default async function StudyPage({ params }: Props) {
   const base = `/etude/${d.file}`;
   return (
     <>
+      <JsonLd data={[studyDataset(lang), breadcrumb(lang, 'study', t.title)]} />
       <section className="page-head">
         <div className="container">
           <h1>{t.title}</h1>

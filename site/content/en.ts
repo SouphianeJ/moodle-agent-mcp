@@ -2,15 +2,14 @@ import type { Dict } from './types';
 
 const en: Dict = {
   meta: {
-    title: 'MagicMood, the MCP server for Moodle',
-    description:
-      "MagicMood, the MCP server for Moodle: a free plugin that lets your AI assistant (Claude, ChatGPT, Mistral…) build, grade and follow your courses, with the teacher's rights.",
+    title: 'MagicMood, MCP server for Moodle',
   },
   nav: {
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close the menu',
     home: 'Home',
+    about: 'What is MagicMood?',
     examples: 'Examples',
     demos: 'Demos',
     scenarios: 'Scenarios',
@@ -31,8 +30,8 @@ const en: Dict = {
     themeDark: 'Dark theme',
   },
   home: {
-    eyebrow: 'MagicMood · the MCP server for Moodle',
-    brandLine: 'MagicMood is the free Moodle plugin `local_mcpcourse` (GPL v3), shown in Moodle as “Moodle Agent MCP”.',
+    eyebrow: 'MagicMood · MCP server for Moodle',
+    brandLine: 'MagicMood is an MCP server for Moodle: it connects Claude, ChatGPT, Mistral or another MCP client to your courses. It is the free, open-source plugin `local_mcpcourse` (GPL v3), shown in Moodle as “Moodle Agent MCP”.',
     title: "An AI assistant for your Moodle courses.",
     titleAccent: 'your Moodle courses',
     lead:
@@ -166,7 +165,7 @@ const en: Dict = {
   demos: {
     title: 'Demos: real sessions, replayed',
     lead:
-      'Six short videos: a request to the assistant, the calls it makes to the MCP server of Moodle, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
+      'Six short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
       'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. These sessions date from 9 and 10 December 2026, before 2.7: they do not show the approval page or pseudonymisation.',
     homeTitle: 'Watch a session',
@@ -398,15 +397,15 @@ const en: Dict = {
       'The address to give is always `https://<your Moodle>/local/mcpcourse/mcp.php`. In OAuth mode the assistant discovers the rest and opens a Moodle page where the person signs in and clicks **Allow**. If the assistant asks to write, they choose between “Read only”, selected first, and “Read and change”. Which plans allow a custom MCP connector depends on the provider and the subscription.',
     assistants: [
       {
-        name: 'Claude (web and desktop)',
+        name: 'Connect Claude to Moodle (web and desktop)',
         steps: ['Connector settings: add a custom connector.', 'Paste the connector address, then sign in to Moodle and allow.'],
       },
       {
-        name: 'ChatGPT',
+        name: 'Connect ChatGPT to Moodle',
         steps: ['Add a custom MCP connector (depending on your plan, in developer mode).', 'Paste the address, choose OAuth, then allow in Moodle.'],
       },
       {
-        name: 'Mistral Le Chat',
+        name: 'Connect Mistral Le Chat to Moodle',
         steps: ['Connectors: add a custom MCP connector with the address and OAuth authentication.', 'Allow in Moodle.'],
         note: 'If the client uses dynamic client registration (DCR), the administrator ticks "Accept dynamic client registration".',
       },
@@ -621,6 +620,10 @@ const en: Dict = {
     lead: 'The ones people ask before letting an AI into their course. The answers are short; the guides supplied with the plugin give the details.',
     items: [
       {
+        q: 'What is MagicMood?',
+        a: 'MagicMood is an MCP server for Moodle: a free, open-source plugin (`local_mcpcourse`, GNU GPL v3), installed in your Moodle 4.1 to 5.3. It lets an AI assistant such as Claude, ChatGPT or Mistral Le Chat read and change your courses at your request, with your Moodle rights.',
+      },
+      {
         q: "Can the assistant set up my whole programme: categories, courses and enrolments?",
         a: "Yes. In one request, the assistant creates or reorganises the categories, creates new courses or duplicates them from a template course (for a new session, with shifted dates), then enrols the participants: by cohort, by list or in groups. It does so with your Moodle rights to create courses and enrol, once the administrator has turned on the matching tool families. Enrolments made in a batch are undone in one call.",
       },
@@ -831,7 +834,7 @@ const en: Dict = {
     source: 'Source code',
     label: 'Footer',
     noCookies: 'No cookies, no analytics.',
-    product: 'The MCP server for Moodle · plugin local_mcpcourse',
+    product: 'MagicMood, MCP server for Moodle · plugin local_mcpcourse',
   },
 };
 

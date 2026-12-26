@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { Conversation } from '@/components/Conversation';
 import { DemoLink, DemoVideo } from '@/components/DemoVideo';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
+import { JsonLd } from '@/components/JsonLd';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
+import { software, website } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { scenarioCount, scenarioFamilies, toolCount } from '@/lib/scenarios';
 
@@ -69,6 +71,7 @@ export default async function Home({ params }: Props) {
   const d = getDict(lang).demos;
   return (
     <>
+      <JsonLd data={[website(lang), software(lang)]} />
       <section className="hero">
         {/* The scene of the MagicMood kit v2 (the mascot on the open book, in the clouds) is a background of the section
             (globals.css): purely decorative, so it has no alternative text; title, text and buttons stay in the page. */}

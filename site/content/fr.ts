@@ -2,15 +2,14 @@ import type { Dict } from './types';
 
 const fr: Dict = {
   meta: {
-    title: 'MagicMood, le serveur MCP de Moodle',
-    description:
-      "MagicMood, le serveur MCP de Moodle : un plugin libre qui laisse votre assistant IA (Claude, ChatGPT, Mistral…) construire, corriger et suivre vos cours, avec les droits de l'enseignant.",
+    title: 'MagicMood, serveur MCP pour Moodle',
   },
   nav: {
     skip: 'Aller au contenu',
     menu: 'Menu',
     close: 'Fermer le menu',
     home: 'Accueil',
+    about: 'Qu’est-ce que MagicMood ?',
     examples: 'Exemples',
     demos: 'Démos',
     scenarios: 'Scénarios',
@@ -31,9 +30,9 @@ const fr: Dict = {
     themeDark: 'Thème sombre',
   },
   home: {
-    eyebrow: 'MagicMood · le serveur MCP de Moodle',
+    eyebrow: 'MagicMood · serveur MCP pour Moodle',
     brandLine:
-      'MagicMood est le plugin Moodle libre `local_mcpcourse` (GPL v3), affiché dans Moodle sous le nom « Moodle Agent MCP ».',
+      'MagicMood est un serveur MCP pour Moodle : il relie Claude, ChatGPT, Mistral ou un autre client MCP à vos cours. C’est le plugin libre `local_mcpcourse` (GPL v3), affiché dans Moodle sous le nom « Moodle Agent MCP ».',
     title: "Un assistant IA pour vos cours Moodle.",
     titleAccent: 'vos cours Moodle',
     lead:
@@ -168,7 +167,7 @@ const fr: Dict = {
   demos: {
     title: 'Démos : des sessions réelles, rejouées',
     lead:
-      "Six courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP de Moodle, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
+      "Six courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
     note:
       "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. Ces sessions datent des 9 et 10 décembre 2026, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
     homeTitle: 'Voir une session',
@@ -403,15 +402,15 @@ const fr: Dict = {
       "L'adresse à donner est toujours `https://<votre Moodle>/local/mcpcourse/mcp.php`. En mode OAuth, l'assistant découvre le reste et ouvre une page Moodle où la personne se connecte puis clique sur **Autoriser**. Si l'assistant demande à écrire, elle choisit entre « Lire seulement », coché d'abord, et « Lire et modifier ». Les offres qui permettent un connecteur MCP personnalisé dépendent du fournisseur et de l'abonnement.",
     assistants: [
       {
-        name: 'Claude (web et bureau)',
+        name: 'Connecter Claude à Moodle (web et bureau)',
         steps: ["Réglages des connecteurs : ajouter un connecteur personnalisé.", "Coller l'adresse du connecteur, puis se connecter à Moodle et autoriser."],
       },
       {
-        name: 'ChatGPT',
+        name: 'Connecter ChatGPT à Moodle',
         steps: ['Ajouter un connecteur MCP personnalisé (selon votre offre, en mode développeur).', "Coller l'adresse, choisir OAuth, puis autoriser dans Moodle."],
       },
       {
-        name: 'Mistral Le Chat',
+        name: 'Connecter Mistral Le Chat à Moodle',
         steps: ["Connecteurs : ajouter un connecteur MCP personnalisé avec l'adresse et l'authentification OAuth.", 'Autoriser dans Moodle.'],
         note:
           "Si le client utilise l'enregistrement dynamique (DCR), l'administrateur coche « Accepter l'enregistrement dynamique de clients ».",
@@ -629,6 +628,10 @@ const fr: Dict = {
     lead: "Celles qu'on se pose avant de laisser une IA entrer dans son cours. Les réponses sont courtes ; les guides fournis avec le plugin donnent le détail.",
     items: [
       {
+        q: 'Qu’est-ce que MagicMood ?',
+        a: 'MagicMood est un serveur MCP pour Moodle : un plugin libre (`local_mcpcourse`, GNU GPL v3), installé dans votre Moodle 4.1 à 5.3. Il permet à un assistant IA comme Claude, ChatGPT ou Mistral Le Chat de lire et de modifier vos cours à votre demande, avec vos droits Moodle.',
+      },
+      {
         q: "L'assistant peut-il créer toute ma maquette de formation : catégories, cours et inscriptions ?",
         a: "Oui. Dans une même demande, l'assistant crée ou réorganise les catégories, crée les cours neufs ou les duplique depuis un cours modèle (pour une nouvelle session, avec les dates décalées), puis inscrit les participants : par cohorte, par liste ou en groupes. Il le fait avec vos droits Moodle de création et d'inscription, une fois que l'administrateur a ouvert les familles d'outils correspondantes. Les inscriptions faites par lot s'annulent en un appel.",
       },
@@ -839,7 +842,7 @@ const fr: Dict = {
     source: 'Code source',
     label: 'Pied de page',
     noCookies: 'Aucun cookie, aucune mesure d’audience.',
-    product: 'Le serveur MCP de Moodle · plugin local_mcpcourse',
+    product: 'MagicMood, serveur MCP pour Moodle · plugin local_mcpcourse',
   },
 };
 

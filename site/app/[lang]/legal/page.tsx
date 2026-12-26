@@ -1,15 +1,15 @@
+import { JsonLd } from '@/components/JsonLd';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale } from '@/lib/i18n';
+import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).legal;
-  return pageMeta(lang, 'legal', t.title, t.description);
+  return pageMeta(asLocale((await params).lang), 'legal');
 }
 
 export default async function LegalPage({ params }: Props) {
@@ -17,6 +17,7 @@ export default async function LegalPage({ params }: Props) {
   const t = getDict(lang).legal;
   return (
     <>
+      <JsonLd data={[breadcrumb(lang, 'legal', t.title)]} />
       <section className="page-head">
         <div className="container">
           <h1>{t.title}</h1>

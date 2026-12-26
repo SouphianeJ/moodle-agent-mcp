@@ -1,16 +1,16 @@
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
+import { breadcrumb, faqPage } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  const lang = asLocale((await params).lang);
-  const t = getDict(lang).faq;
-  return pageMeta(lang, 'faq', t.title, t.lead);
+  return pageMeta(asLocale((await params).lang), 'faq');
 }
 
 export default async function FaqPage({ params }: Props) {
@@ -18,6 +18,7 @@ export default async function FaqPage({ params }: Props) {
   const t = getDict(lang).faq;
   return (
     <>
+      <JsonLd data={[faqPage(lang, t.items), breadcrumb(lang, 'faq', t.title)]} />
       <section className="page-head">
         <PageHead mascot="loupe">
           <h1>{t.title}</h1>
