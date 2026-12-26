@@ -16,6 +16,7 @@ const en: Dict = {
     scenarios: 'Scenarios',
     security: 'Security',
     approval: 'Approval',
+    privacy: 'Privacy',
     install: 'Install',
     skills: 'Skills',
     tests: 'Model tests',
@@ -39,8 +40,8 @@ const en: Dict = {
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
-      { value: '64', count: 'scenarios', label: 'guided scenarios' },
-      { value: '615', count: 'tools', label: 'Moodle tools' },
+      { value: '66', count: 'scenarios', label: 'guided scenarios' },
+      { value: '616', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
     benefitsTitle: 'What you gain',
@@ -63,7 +64,7 @@ const en: Dict = {
       {
         tag: 'A way back',
         title: 'Actually… you know what? I changed my mind.',
-        text: "Writes are logged. Nearly half of the write tools (156 of 331) can be undone if you ask the assistant. Before a wide change, it can take a snapshot of the course.",
+        text: "Writes are logged. Nearly half of the write tools (156 of 332) can be undone if you ask the assistant. Before a wide change, it can take a snapshot of the course.",
       },
     ],
     demo: {
@@ -101,10 +102,10 @@ const en: Dict = {
         text: 'The assistant picks the right scenario. When everything is specified, it acts step by step, then checks and quotes what Moodle returns. When something is missing (the course, the date, the group…), it asks you one short question. It shows its plan first if you ask for it.',
       },
     ],
-    scenariosTitle: '64 scenarios for recurring tasks',
+    scenariosTitle: '66 scenarios for recurring tasks',
     scenariosText:
       'Build, assess, grade, follow, communicate, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
-    scenariosCta: 'See the 64 scenarios',
+    scenariosCta: 'See the 66 scenarios',
     trustTitle: "What limits the assistant",
     trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
     trust: [
@@ -136,14 +137,24 @@ const en: Dict = {
     ],
     trustMore: "There is also approval before any irreversible action, a log of writes, undo where possible and an emergency cut-off.",
     news: {
-      title: "What is new in 2.9",
+      title: "What is new in 2.9.1",
       items: [
+        "Open quiz answers graded in a batch: up to 100 marks and comments per call, with a single approval. The approval page names every student and every question.",
+        "“Read only” or “Read and change”: you choose when you authorise the assistant (OAuth). Read only is selected first.",
+        "A “First set-up” page: the administrator sees the settings to make, in order, and where the site stands.",
+        "Two revision scenarios, 66 in all: a series of spaced recall quizzes after a session, and an escape game made from a chapter.",
+        "SCORM games written in English now have their buttons and messages in English.",
+        "Pseudonymisation: no list of people follows the order of the names any more, which could help guess who is who.",
+        "A more complete GDPR erasure, and a faster one on a large site: from 174 to 30 seconds for a teacher named in some 50 courses, measured with 3 million calls in the log.",
+      ],
+      beforeTitle: "Already in 2.9",
+      before: [
         "Pseudonymisation of students, off by default: the assistant receives labels instead of names, and you read the real names in Moodle.",
         "An approval page in your language, with names and texts in plain words. A permanent deletion now waits for your click.",
         "“AI activity”: in each course, the teacher sees how many calls the assistant made, in figures only.",
         "A daily quota of calls per account, with a cap for each role; off by default.",
         "`py_run`, an experimental option of the reduced tool profile (`mcp_meta.php`), which is closed by default: a small program chains calls on the server. Its sensitive writes wait for a single approval, and the approval page shows each of them.",
-        "64 scenarios, six of them added since 2.7: class council, course accessibility, re-engaging inactive students, a quiz written from the course, remediation after a quiz, evidence of competencies.",
+        "Six scenarios added since 2.7: class council, course accessibility, re-engaging inactive students, a quiz written from the course, remediation after a quiz, evidence of competencies.",
       ],
     },
     trustCta: 'Read the security page',
@@ -199,7 +210,7 @@ const en: Dict = {
     scenario: 'Scenario',
   },
   scenarios: {
-    title: 'The 64 scenarios',
+    title: 'The 66 scenarios',
     lead:
       'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the safeguards and the success criterion. The assistant picks the right scenario from your request.',
     generated: 'List generated from the catalogue of the plugin ({source}).',
@@ -262,7 +273,7 @@ const en: Dict = {
         id: 'journal',
         title: 'Log and undo',
         text:
-          'Every write is logged (secrets and tokens masked), 90 days by default. The log is minimal by default, upgraded sites included: it keeps the identifiers of a write, never its texts, grades or reply. 156 of the 331 write tools record how to go back: the undo tool reverts them with the rights of the person. For an assignment, grades go through drafts first.',
+          'Every write is logged (secrets and tokens masked), 90 days by default. The log is minimal by default, upgraded sites included: it keeps the identifiers of a write, never its texts, grades or reply. 156 of the 332 write tools record how to go back: the undo tool reverts them with the rights of the person. For an assignment, grades go through drafts first.',
       },
       {
         id: 'stop',
@@ -274,7 +285,7 @@ const en: Dict = {
         id: 'gdpr',
         title: 'GDPR',
         text:
-          "The plugin declares its tables and external locations to Moodle's privacy API: Moodle's tool exports and deletes the data of a person. Moodle data stays with your host; what the assistant reads is processed by its provider, under the plan your institution subscribed to.",
+          "The plugin declares its tables and external locations to Moodle's privacy API: Moodle's tool exports and deletes the data of a person. Moodle data stays with your host (see the Privacy page); what the assistant reads is processed by its provider, under the plan your institution subscribed to.",
         points: [
           'Your institution remains the controller; the AI provider is in principle its processor (DPA).',
           'Minimisation settings: closed families, read level, replies not kept, adjustable retention, pseudonymisation of students (off by default).',
@@ -288,6 +299,7 @@ const en: Dict = {
         text:
           "Off by default. At the “Optimal” level, the assistant receives a random label and number instead of each student's name, e-mail address and username; the course staff stay named. At the “Total” level, staff are pseudonymised too.",
         points: [
+          'Lists of people do not follow the order of the names, so that a rank gives nobody away.',
           'You find the real names on your “Pseudonyms” page. Moodle itself writes them into messages and documents.',
           'Enrolling or grouping two people or more then waits for your click, on a page that gives the names.',
           'At the “Optimal” level, you can show names to the assistant for two hours at most, with a click in Moodle.',
@@ -329,6 +341,11 @@ const en: Dict = {
       {
         title: 'Check',
         text: 'The plugin installs closed: gateway mode without secrets, empty access gate, only the course content family on, every course closed to the AI. Its settings are in *Site administration > Plugins > Local plugins > Moodle Agent MCP*.',
+      },
+      {
+        title: 'Follow the “First set-up” page',
+        text:
+          'It lists, in order, the settings without which the connector answers nobody (authentication mode, allowed people, first open course) and says which ones are done. Start with one or two administrators and a trial course without students.',
       },
     ],
     download: 'Get the plugin: coming soon on Moodle Marketplace; until then, on request, with its SHA-256 checksum:',
@@ -378,7 +395,7 @@ const en: Dict = {
       "Only `course_activity_work` (course content) is on by default. Then open, one by one, only the families you need: grading, enrolments, communication… This family also reads student data: lesson and SCORM attempts, survey answers, attendance, wiki contributions, badges earned. Closing a course to the AI blocks writes, not these reads, which follow the person's Moodle permissions.",
     connectTitle: 'Connect the assistants',
     connectText:
-      'The address to give is always `https://<your Moodle>/local/mcpcourse/mcp.php`. In OAuth mode the assistant discovers the rest and opens a Moodle page where the person signs in and clicks **Allow**. Which plans allow a custom MCP connector depends on the provider and the subscription.',
+      'The address to give is always `https://<your Moodle>/local/mcpcourse/mcp.php`. In OAuth mode the assistant discovers the rest and opens a Moodle page where the person signs in and clicks **Allow**. If the assistant asks to write, they choose between “Read only”, selected first, and “Read and change”. Which plans allow a custom MCP connector depends on the provider and the subscription.',
     assistants: [
       {
         name: 'Claude (web and desktop)',
@@ -444,8 +461,8 @@ const en: Dict = {
       "The skills come from the plugin and are published as they are: six are generated from its scenario catalogue, two are written by hand.",
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
     descriptions: {
-      'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P.',
-      'moodle-create-assessment': 'Secure exam, practice quiz, quiz written from the course material, assignment and gradebook.',
+      'moodle-build-course-content': 'Build a course, publish resources, a lesson, a glossary, a wiki, a database, SCORM, H5P, a revision escape game.',
+      'moodle-create-assessment': 'Secure exam, practice quiz, quiz written from the course material, spaced retrieval series, assignment and gradebook.',
       'moodle-grade-student-work': 'Grade assignments, the open questions of a quiz, a peer workshop; enter and export the grades of an oral.',
       'moodle-follow-class': 'Activity, missing submissions, results, SCORM, plans, attendance, reports, logs, certificates, class council, remediation after a quiz, re-engaging inactive students, evidence of competencies.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
@@ -625,11 +642,11 @@ const en: Dict = {
       },
       {
         q: "Can I limit the assistant to read-only?",
-        a: "Yes. There are two levels, read, or read and write, by role, by person or by cohort. There is no write-only level. At the read level, the tools that change data are hidden, and a direct call is refused (403). The widest level that applies wins. One checkbox also makes the whole site read-only, for a pilot phase for example.",
+        a: "Yes. There are two levels, read, or read and write, by role, by person or by cohort. There is no write-only level. At the read level, the tools that change data are hidden, and a direct call is refused (403). The widest level that applies wins. In OAuth mode, each person also chooses, when authorising their assistant, “Read only” (selected first) or “Read and change”, within their level. One checkbox also makes the whole site read-only, for a pilot phase for example.",
       },
       {
         q: "Can I choose which tool families are open?",
-        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. Releasing grades is offered only when the grades family is open too. The Site administration family is off by default. Read the Security page before turning it on: some of its tools can be used to monitor staff.",
+        a: "Yes. Each family has its own checkbox. Only the courses and activities family is checked at the start; grades, enrolments, cohorts, site accounts, certificates and the tools of other plugins stay closed until you decide. The grades family reads and prepares drafts; releasing grades, grading open quiz questions or changing a rubric also requires the grade publishing family. The Site administration family is off by default. Read the Security page before turning it on: some of its tools can be used to monitor staff.",
       },
       {
         q: "Can the assistant download a file from a web address?",
@@ -637,7 +654,7 @@ const en: Dict = {
       },
       {
         q: "Can I decide which courses the assistant may change?",
-        a: "Yes. Every course is closed by default: the assistant reads what you read there and writes nothing. A teacher (the “open the course” right, given by default to teachers and managers) opens their course from the “AI assistant” page of the course. The administrator opens courses, or a category with its subcategories, from the page of courses open to the agent.",
+        a: "Yes. Every course is closed by default: the assistant reads what you read there and writes nothing. A teacher (the “open the course” right, given by default to teachers and managers) opens their course from the “AI assistant” page of the course. The administrator opens courses, or a category with its subcategories, from the page “Courses open to the AI assistant”.",
       },
       {
         q: "Can the assistant open a course itself?",
@@ -681,7 +698,7 @@ const en: Dict = {
       },
       {
         q: "Are grades published automatically?",
-        a: "No. For an assignment, the assistant prepares drafts, which you review before release; releasing them also requires the grade publishing family, opened by the administrator. The mark of an open quiz question is written directly. In both cases, a preview names each person and a consent ticket is required (one for a batch); by default, so is your click in Moodle when the student can see the grade. A simple assignment grade can be undone. A grade given with a rubric, or for an open question, is corrected by grading again.",
+        a: "No. For an assignment, the assistant prepares drafts, which you review before release; releasing them also requires the grade publishing family, opened by the administrator. The mark of an open quiz question is written directly, one at a time or in a batch (up to 100 per call); it requires the same family. In both cases, a preview names each person and a consent ticket is required (one for a batch); by default, so is your click in Moodle when the student can see the grade. A simple assignment grade can be undone. A grade given with a rubric, or for an open question, is corrected by grading again.",
       },
       {
         q: "Can I add instructions specific to my institution?",
@@ -689,7 +706,7 @@ const en: Dict = {
       },
       {
         q: "What if the assistant makes a mistake?",
-        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 331), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. An irreversible action (a sent message, a permanent deletion) first goes through a preview and an approval.",
+        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 332), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. An irreversible action (a sent message, a permanent deletion) first goes through a preview and an approval.",
       },
       {
         q: "Is there a log of what the assistant does?",
@@ -707,7 +724,7 @@ const en: Dict = {
       },
       {
         q: "Can I choose how long the log is kept?",
-        a: "Yes. The default is 90 days; 0 keeps it without limit. It also covers the undo journal and the published drafts: after that, a write is no longer recognised and can no longer be undone. Snapshots (30 days), staged files (14 days), course backups (30 days) and drafts never published (180 days) have their own duration. The administrator can also clear the log in one click, after a confirmation.",
+        a: "Yes. The default is 90 days; 0 keeps it without limit. It also covers the undo journal and the published drafts: after that, a write is no longer recognised and can no longer be undone. Snapshots (30 days), staged files (14 days), course backups (30 days) and drafts never published (90 days, or 180 on a site installed before 2.9.1) have their own duration. The administrator can also clear the log in one click, after a confirmation.",
       },
       {
         q: "Can I cut the assistant off at once?",
@@ -729,8 +746,8 @@ const en: Dict = {
         q: "Is the plugin GDPR-compatible?",
         a: "The plugin provides the necessary tools, but compliance depends on how you use it and on your contract with the assistant's provider. This is not legal advice; ask your data protection officer.",
         points: [
-          "Export and erasure: the privacy tool of Moodle exports or erases a person's data (their calls, undo entries, drafts, staged files).",
-          "Data sent to the provider: what the assistant reads leaves your site; you need to state this in the AI policy of the site and in your record of processing activities. Pseudonymisation, which is optional, replaces student names with labels.",
+          "Export and erasure: the privacy tool of Moodle exports or erases a person's data (their calls, undo entries, drafts, staged files). Erasure also empties the undo entries of others about that person and makes the pending approval requests that name them expire.",
+          "Data sent to the provider: what the assistant reads leaves your site; you need to state this in the AI policy of the site and in your record of processing activities. Pseudonymisation, which is optional, replaces student names with labels. The Privacy page details what leaves and what stays.",
           "GDPR requests: the Site administration family reads them and can approve the export that a person asked for themselves, after the data protection officer clicks in Moodle. It never approves a deletion.",
           "CSV file of accounts: it stays in the private files of the person who asked for it and is deleted after 7 days by default (setting `users_export_retention_days`).",
         ],

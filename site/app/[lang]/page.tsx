@@ -253,6 +253,17 @@ export default async function Home({ params }: Props) {
               </li>
             ))}
           </ul>
+          <h3 style={{ marginTop: 28 }}>{t.news.beforeTitle}</h3>
+          <ul className="done news-list">
+            {t.news.before.map((item) => (
+              <li key={item}>
+                <Check />
+                <span>
+                  <Rich text={item} />
+                </span>
+              </li>
+            ))}
+          </ul>
           <p className="demo-links">
             <DemoLink id="badge-dessine" lang={lang} t={d} />
           </p>

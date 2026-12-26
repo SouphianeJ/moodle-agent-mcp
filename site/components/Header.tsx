@@ -13,13 +13,15 @@ export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
     { href: href(lang, 'scenarios'), label: t.scenarios },
     { href: href(lang, 'security'), label: t.security },
     { href: href(lang, 'approval'), label: t.approval },
+    { href: href(lang, 'privacy'), label: t.privacy },
     { href: href(lang, 'install'), label: t.install },
     { href: href(lang, 'skills'), label: t.skills },
     { href: href(lang, 'model-tests'), label: t.tests },
     { href: href(lang, 'study'), label: t.study },
     { href: href(lang, 'faq'), label: t.faq },
-    { href: href(lang, 'plugins'), label: t.plugins },
   ];
+  // The bar has no room for this one: it stays in the menu of small screens and in the footer.
+  const more: NavItem[] = [{ href: href(lang, 'plugins'), label: t.plugins }];
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -34,7 +36,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict['nav'] }) {
         <div className="tools">
           <LangSwitch lang={lang} text={t.otherLang} label={t.otherLangLabel} />
           <ThemeToggle label={t.theme} />
-          <MobileNav label={t.menu} items={[{ href: href(lang), label: t.home }, ...items]} />
+          <MobileNav label={t.menu} items={[{ href: href(lang), label: t.home }, ...items, ...more]} />
         </div>
       </div>
     </header>

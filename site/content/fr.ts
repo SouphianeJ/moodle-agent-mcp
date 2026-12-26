@@ -16,6 +16,7 @@ const fr: Dict = {
     scenarios: 'Scénarios',
     security: 'Sécurité',
     approval: 'Approbation',
+    privacy: 'Confidentialité',
     install: 'Installer',
     skills: 'Skills',
     tests: 'Essais',
@@ -40,8 +41,8 @@ const fr: Dict = {
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
-      { value: '64', count: 'scenarios', label: 'scénarios guidés' },
-      { value: '615', count: 'tools', label: 'outils Moodle' },
+      { value: '66', count: 'scenarios', label: 'scénarios guidés' },
+      { value: '616', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
     benefitsTitle: 'Ce que vous y gagnez',
@@ -64,7 +65,7 @@ const fr: Dict = {
       {
         tag: 'Un retour en arrière possible',
         title: "Ah non… finalement, j'ai changé d'avis.",
-        text: "Les écritures sont journalisées. Près de la moitié des outils d'écriture (156 sur 331) peuvent être annulés si vous le demandez à l'assistant. Avant un changement large, il peut prendre un instantané du cours.",
+        text: "Les écritures sont journalisées. Près de la moitié des outils d'écriture (156 sur 332) peuvent être annulés si vous le demandez à l'assistant. Avant un changement large, il peut prendre un instantané du cours.",
       },
     ],
     demo: {
@@ -103,10 +104,10 @@ const fr: Dict = {
         text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
-    scenariosTitle: '64 scénarios pour les tâches qui reviennent',
+    scenariosTitle: '66 scénarios pour les tâches qui reviennent',
     scenariosText:
       "Construire, évaluer, corriger, suivre, communiquer, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
-    scenariosCta: 'Voir les 64 scénarios',
+    scenariosCta: 'Voir les 66 scénarios',
     trustTitle: "Ce qui limite l'assistant",
     trustLead: "Cinq contrôles s'appliquent à chaque écriture. Sur un nouveau site, la porte d'accès et tous les cours sont fermés.",
     trust: [
@@ -138,14 +139,24 @@ const fr: Dict = {
     ],
     trustMore: "S'y ajoutent un accord avant toute action irréversible, un journal des écritures, l'annulation quand elle est possible et une coupure d'urgence.",
     news: {
-      title: "Nouveautés de la 2.9",
+      title: "Nouveautés de la 2.9.1",
       items: [
+        "Réponses ouvertes d’un quiz notées en lot : jusqu’à 100 notes et commentaires par appel, avec un seul accord. La page d’approbation nomme chaque étudiant et chaque question.",
+        "« Lire seulement » ou « Lire et modifier » : vous choisissez au moment d’autoriser l’assistant (OAuth). La lecture seule est cochée d’abord.",
+        "Page « Première mise en service » : l’administrateur y voit, dans l’ordre, les réglages à faire et où en est le site.",
+        "Deux scénarios de révision, 66 en tout : une série de quiz de rappel espacés après une séance, et un escape game tiré d’un chapitre.",
+        "Les jeux SCORM écrits en anglais ont maintenant des boutons et des messages en anglais.",
+        "Pseudonymisation : aucune liste de personnes ne suit plus l’ordre des noms, qui pouvait aider à deviner qui est qui.",
+        "Effacement RGPD plus complet, et plus rapide sur un gros site : de 174 à 30 secondes pour une enseignante citée dans une cinquantaine de cours, mesuré avec 3 millions d’appels au journal.",
+      ],
+      beforeTitle: "Déjà dans la 2.9",
+      before: [
         "Pseudonymisation des étudiants, désactivée par défaut : l’assistant reçoit des étiquettes à la place des noms, et vous lisez les vrais noms dans Moodle.",
         "Page d’approbation dans votre langue, avec les noms et les textes en clair. Une suppression sans retour attend désormais votre clic.",
         "« Activité de l’IA » : dans chaque cours, l’enseignant voit combien d’appels l’assistant a faits, en chiffres seulement.",
         "Quota journalier d’appels par compte, avec un plafond par rôle ; désactivé par défaut.",
         "`py_run`, une option expérimentale du profil réduit des outils (`mcp_meta.php`), fermé par défaut : un petit programme enchaîne des appels sur le serveur. Ses écritures sensibles attendent un seul accord, et la page d’approbation montre chacune d’elles.",
-        "64 scénarios, dont six ajoutés depuis la 2.7 : conseil de classe, accessibilité d’un cours, relance des décrocheurs, quiz écrit à partir du cours, remédiation après un quiz, preuves de compétences.",
+        "Six scénarios ajoutés depuis la 2.7 : conseil de classe, accessibilité d’un cours, relance des décrocheurs, quiz écrit à partir du cours, remédiation après un quiz, preuves de compétences.",
       ],
     },
     trustCta: 'Lire la page sécurité',
@@ -201,7 +212,7 @@ const fr: Dict = {
     scenario: 'Scénario',
   },
   scenarios: {
-    title: 'Les 64 scénarios',
+    title: 'Les 66 scénarios',
     lead:
       "Un scénario est un plan que le plugin donne à l'assistant : le but, les informations à demander, les étapes (lire, agir, vérifier), les garde-fous et le critère de réussite. L'assistant choisit le bon scénario à partir de votre demande.",
     generated: 'Liste générée depuis le catalogue du plugin ({source}).',
@@ -265,7 +276,7 @@ const fr: Dict = {
         id: 'journal',
         title: 'Journal et annulation',
         text:
-          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Le journal est minimal par défaut, y compris après la mise à jour : il garde les identifiants d'une écriture, jamais ses textes, ses notes ni sa réponse. 156 des 331 outils d'écriture enregistrent de quoi revenir en arrière : l'outil d'annulation les défait avec les droits de la personne. Pour un devoir, les notes passent d'abord par des brouillons.",
+          "Chaque écriture est journalisée (secrets et jetons masqués), 90 jours par défaut. Le journal est minimal par défaut, y compris après la mise à jour : il garde les identifiants d'une écriture, jamais ses textes, ses notes ni sa réponse. 156 des 332 outils d'écriture enregistrent de quoi revenir en arrière : l'outil d'annulation les défait avec les droits de la personne. Pour un devoir, les notes passent d'abord par des brouillons.",
       },
       {
         id: 'stop',
@@ -277,7 +288,7 @@ const fr: Dict = {
         id: 'gdpr',
         title: 'RGPD',
         text:
-          "Le plugin déclare ses tables et ses lieux externes à l'API de confidentialité de Moodle : l'outil de Moodle exporte et supprime les données d'une personne. Les données Moodle restent chez votre hébergeur ; ce que lit l'assistant est traité chez son fournisseur, selon l'offre que votre établissement a souscrite.",
+          "Le plugin déclare ses tables et ses lieux externes à l'API de confidentialité de Moodle : l'outil de Moodle exporte et supprime les données d'une personne. Les données Moodle restent chez votre hébergeur (voir la page Confidentialité) ; ce que lit l'assistant est traité chez son fournisseur, selon l'offre que votre établissement a souscrite.",
         points: [
           'Votre établissement reste responsable de traitement ; le fournisseur d’IA est en principe son sous-traitant (DPA).',
           'Réglages de minimisation : familles fermées, niveau lecture, réponses non conservées, durée de conservation réglable, pseudonymisation des étudiants (désactivée par défaut).',
@@ -291,6 +302,7 @@ const fr: Dict = {
         text:
           "Désactivée par défaut. Au niveau « Optimale », l'assistant reçoit une étiquette et un numéro tirés au hasard à la place du nom, de l'adresse e-mail et de l'identifiant de chaque étudiant ; l'équipe du cours reste nommée. Au niveau « Totale », elle est pseudonymisée aussi.",
         points: [
+          "Les listes de personnes ne suivent pas l'ordre des noms, pour que le rang ne trahisse personne.",
           "Vous retrouvez les vrais noms sur votre page « Pseudonymes ». Moodle les écrit lui-même dans les messages et les documents.",
           "Inscrire ou grouper deux personnes ou plus attend alors votre clic, sur une page qui donne les noms.",
           "Au niveau « Optimale », vous pouvez montrer des noms à l'assistant pour deux heures au plus, par un clic dans Moodle.",
@@ -333,6 +345,11 @@ const fr: Dict = {
         title: 'Vérifier',
         text:
           "Le plugin s'installe fermé : mode passerelle sans secret, porte d'accès vide, seule la famille du contenu des cours active, tous les cours fermés à l'IA. Ses réglages sont dans *Administration du site > Plugins > Plugins locaux > Moodle Agent MCP*.",
+      },
+      {
+        title: 'Suivre la page « Première mise en service »',
+        text:
+          "Elle liste dans l'ordre les réglages sans lesquels le connecteur ne répond à personne (mode d'authentification, personnes autorisées, premier cours ouvert) et dit lesquels sont faits. Commencez avec un ou deux administrateurs et un cours d'essai sans étudiants.",
       },
     ],
     download: 'Obtenir le plugin : bientôt sur Moodle Marketplace ; en attendant, sur demande, avec son empreinte SHA-256 :',
@@ -383,7 +400,7 @@ const fr: Dict = {
       "Seule `course_activity_work` (le contenu des cours) est active par défaut. Ouvrez ensuite, une à une, seulement les familles utiles : notation, inscriptions, communication… Cette famille lit aussi des données d'étudiants : tentatives de leçon et de SCORM, réponses aux sondages, présences, contributions aux wikis, badges obtenus. Fermer un cours à l'IA bloque les écritures, pas ces lectures, qui suivent les droits Moodle de la personne.",
     connectTitle: 'Connecter les assistants',
     connectText:
-      "L'adresse à donner est toujours `https://<votre Moodle>/local/mcpcourse/mcp.php`. En mode OAuth, l'assistant découvre le reste et ouvre une page Moodle où la personne se connecte puis clique sur **Autoriser**. Les offres qui permettent un connecteur MCP personnalisé dépendent du fournisseur et de l'abonnement.",
+      "L'adresse à donner est toujours `https://<votre Moodle>/local/mcpcourse/mcp.php`. En mode OAuth, l'assistant découvre le reste et ouvre une page Moodle où la personne se connecte puis clique sur **Autoriser**. Si l'assistant demande à écrire, elle choisit entre « Lire seulement », coché d'abord, et « Lire et modifier ». Les offres qui permettent un connecteur MCP personnalisé dépendent du fournisseur et de l'abonnement.",
     assistants: [
       {
         name: 'Claude (web et bureau)',
@@ -452,8 +469,8 @@ const fr: Dict = {
       "Les skills viennent du plugin et sont publiées telles quelles : six sont générées depuis son catalogue de scénarios, deux sont écrites à la main.",
     licence: 'Licence des skills : GNU GPL v3 ou ultérieure, comme le plugin dont elles sont tirées.',
     descriptions: {
-      'moodle-build-course-content': 'Construire un cours, publier des ressources, une leçon, un glossaire, un wiki, une base de données, un SCORM, un H5P.',
-      'moodle-create-assessment': 'Examen sécurisé, quiz d’entraînement, quiz écrit à partir des supports du cours, devoir et carnet de notes.',
+      'moodle-build-course-content': 'Construire un cours, publier des ressources, une leçon, un glossaire, un wiki, une base de données, un SCORM, un H5P, un escape game de révision.',
+      'moodle-create-assessment': 'Examen sécurisé, quiz d’entraînement, quiz écrit à partir des supports du cours, série de révision espacée, devoir et carnet de notes.',
       'moodle-grade-student-work': 'Corriger des devoirs, les questions ouvertes d’un quiz, un atelier entre pairs ; saisir et exporter les notes d’un oral.',
       'moodle-follow-class': 'Activité, remises manquantes, résultats, SCORM, plans, présences, rapports, journaux, certificats, conseil de classe, remédiation après un quiz, relance des décrocheurs, preuves de compétences.',
       'moodle-communicate-and-organize': 'Annonces, réponses au forum, groupes, tiers-temps d’un étudiant, inscriptions, classe virtuelle, ouverture de session.',
@@ -633,11 +650,11 @@ const fr: Dict = {
       },
       {
         q: "Puis-je limiter l'assistant à la lecture seule ?",
-        a: "Oui. Il y a deux niveaux, lecture, ou lecture et écriture, par rôle, par personne ou par cohorte. Il n'y a pas de niveau « écriture seule ». En lecture, les outils qui modifient sont masqués, et un appel direct est refusé (403). Le niveau le plus large qui s'applique l'emporte. Une case met aussi tout le site en lecture seule, par exemple pour une phase pilote.",
+        a: "Oui. Il y a deux niveaux, lecture, ou lecture et écriture, par rôle, par personne ou par cohorte. Il n'y a pas de niveau « écriture seule ». En lecture, les outils qui modifient sont masqués, et un appel direct est refusé (403). Le niveau le plus large qui s'applique l'emporte. En mode OAuth, chaque personne choisit aussi, en autorisant son assistant, « Lire seulement » (coché d'abord) ou « Lire et modifier », dans la limite de son niveau. Une case met aussi tout le site en lecture seule, par exemple pour une phase pilote.",
       },
       {
         q: "Puis-je choisir les familles d'outils ouvertes ?",
-        a: "Oui. Chaque famille a sa case. Seule la famille des cours et des activités est cochée au départ ; les notes, les inscriptions, les cohortes, les comptes du site, les certificats et les outils d'autres plugins restent fermés jusqu'à votre décision. La publication des notes n'est offerte que si la famille des notes est ouverte aussi. La famille Administration du site est fermée par défaut. Avant de l'ouvrir, lisez la page Sécurité : certains outils permettent de suivre le personnel.",
+        a: "Oui. Chaque famille a sa case. Seule la famille des cours et des activités est cochée au départ ; les notes, les inscriptions, les cohortes, les comptes du site, les certificats et les outils d'autres plugins restent fermés jusqu'à votre décision. La famille des notes lit et prépare des brouillons ; publier des notes, noter les questions ouvertes d'un quiz ou modifier une grille demande en plus la famille de publication des notes. La famille Administration du site est fermée par défaut. Avant de l'ouvrir, lisez la page Sécurité : certains outils permettent de suivre le personnel.",
       },
       {
         q: "L'assistant peut-il télécharger un fichier depuis une adresse web ?",
@@ -645,7 +662,7 @@ const fr: Dict = {
       },
       {
         q: "Puis-je décider quels cours l'assistant peut modifier ?",
-        a: "Oui. Tout cours est fermé par défaut : l'assistant y lit ce que vous lisez, sans rien écrire. Un enseignant (droit « ouvrir le cours », donné par défaut aux enseignants et aux gestionnaires) ouvre son cours depuis la page « Assistant IA » du cours. L'administrateur ouvre des cours, ou une catégorie avec ses sous-catégories, depuis la page des cours ouverts à l'agent.",
+        a: "Oui. Tout cours est fermé par défaut : l'assistant y lit ce que vous lisez, sans rien écrire. Un enseignant (droit « ouvrir le cours », donné par défaut aux enseignants et aux gestionnaires) ouvre son cours depuis la page « Assistant IA » du cours. L'administrateur ouvre des cours, ou une catégorie avec ses sous-catégories, depuis la page « Cours ouverts à l'assistant IA ».",
       },
       {
         q: "L'assistant peut-il ouvrir un cours lui-même ?",
@@ -689,7 +706,7 @@ const fr: Dict = {
       },
       {
         q: "Les notes sont-elles publiées automatiquement ?",
-        a: "Non. Pour un devoir, l'assistant prépare des brouillons, que vous relisez avant publication ; publier demande aussi que l'administrateur ait ouvert la famille de publication des notes. La note d'une question ouverte de quiz s'écrit directement. Dans les deux cas, un aperçu nomme chaque personne et un jeton d'accord est exigé (un seul pour un lot) ; par défaut, votre clic dans Moodle l'est aussi si l'étudiant voit la note. Une note simple de devoir peut être annulée. Une note donnée avec une grille ou à une question ouverte se corrige en notant de nouveau.",
+        a: "Non. Pour un devoir, l'assistant prépare des brouillons, que vous relisez avant publication ; publier demande aussi que l'administrateur ait ouvert la famille de publication des notes. La note d'une question ouverte de quiz s'écrit directement, une par une ou en lot (jusqu'à 100 par appel) ; elle demande la même famille. Dans les deux cas, un aperçu nomme chaque personne et un jeton d'accord est exigé (un seul pour un lot) ; par défaut, votre clic dans Moodle l'est aussi si l'étudiant voit la note. Une note simple de devoir peut être annulée. Une note donnée avec une grille ou à une question ouverte se corrige en notant de nouveau.",
       },
       {
         q: "Puis-je ajouter des consignes propres à mon établissement ?",
@@ -697,7 +714,7 @@ const fr: Dict = {
       },
       {
         q: "Et si l'assistant se trompe ?",
-        a: "Demandez-lui d'annuler : l'outil d'annulation défait près de la moitié des types d'écriture (156 sur 331), avec vos droits. Il est activé par défaut, et l'administrateur peut le retirer. Pour un changement large, un instantané de cours pris avant permet de revenir en arrière. Une action irréversible (message envoyé, suppression définitive) passe d'abord par un aperçu et un accord.",
+        a: "Demandez-lui d'annuler : l'outil d'annulation défait près de la moitié des types d'écriture (156 sur 332), avec vos droits. Il est activé par défaut, et l'administrateur peut le retirer. Pour un changement large, un instantané de cours pris avant permet de revenir en arrière. Une action irréversible (message envoyé, suppression définitive) passe d'abord par un aperçu et un accord.",
       },
       {
         q: "Y a-t-il un journal de ce que fait l'assistant ?",
@@ -715,7 +732,7 @@ const fr: Dict = {
       },
       {
         q: "Puis-je choisir la durée de conservation du journal ?",
-        a: "Oui. La durée est de 90 jours par défaut ; 0 garde sans limite. Elle vaut aussi pour le journal d'annulation et les brouillons publiés : passé ce délai, un envoi n'est plus reconnu et ne peut plus être annulé. Les instantanés (30 jours), les fichiers préparés (14 jours), les sauvegardes de cours (30 jours) et les brouillons jamais publiés (180 jours) ont leur propre durée. L'administrateur peut aussi vider le journal d'un clic, après confirmation.",
+        a: "Oui. La durée est de 90 jours par défaut ; 0 garde sans limite. Elle vaut aussi pour le journal d'annulation et les brouillons publiés : passé ce délai, un envoi n'est plus reconnu et ne peut plus être annulé. Les instantanés (30 jours), les fichiers préparés (14 jours), les sauvegardes de cours (30 jours) et les brouillons jamais publiés (90 jours, ou 180 sur un site installé avant la 2.9.1) ont leur propre durée. L'administrateur peut aussi vider le journal d'un clic, après confirmation.",
       },
       {
         q: "Puis-je couper l'assistant d'un geste ?",
@@ -737,8 +754,8 @@ const fr: Dict = {
         q: "Le plugin est-il compatible avec le RGPD ?",
         a: "Le plugin fournit les outils nécessaires, mais la conformité dépend de votre usage et du contrat avec le fournisseur de l'assistant. Ce n'est pas un avis juridique ; demandez à votre délégué à la protection des données.",
         points: [
-          "Export et effacement : l'outil de confidentialité de Moodle exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés).",
-          "Données envoyées au fournisseur : ce que l'assistant lit sort de votre site ; à vous de l'indiquer dans la politique IA du site et dans votre registre. La pseudonymisation, facultative, remplace les noms des étudiants par des étiquettes.",
+          "Export et effacement : l'outil de confidentialité de Moodle exporte ou efface les données d'une personne (ses appels, ses entrées d'annulation, ses brouillons, ses fichiers préparés). L'effacement vide aussi les entrées d'annulation des autres qui la concernent et fait expirer les demandes d'accord qui la nomment.",
+          "Données envoyées au fournisseur : ce que l'assistant lit sort de votre site ; à vous de l'indiquer dans la politique IA du site et dans votre registre. La pseudonymisation, facultative, remplace les noms des étudiants par des étiquettes. La page Confidentialité détaille ce qui part et ce qui reste.",
           "Demandes RGPD : la famille Administration du site les lit et peut approuver l'export qu'une personne a demandé pour elle-même, après le clic du délégué à la protection des données dans Moodle. Elle n'approuve jamais une suppression.",
           "Fichier CSV de comptes : il reste dans les fichiers privés de la personne qui l'a demandé et s'efface au bout de 7 jours par défaut (réglage `users_export_retention_days`).",
         ],

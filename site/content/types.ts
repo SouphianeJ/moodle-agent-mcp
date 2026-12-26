@@ -39,6 +39,7 @@ export type Dict = {
     scenarios: string;
     security: string;
     approval: string;
+    privacy: string;
     install: string;
     skills: string;
     tests: string;
@@ -89,8 +90,8 @@ export type Dict = {
     /** One line after the five locks: what else limits the assistant. */
     trustMore: string;
     trustCta: string;
-    /** What 2.6 added: one short line each. */
-    news: { title: string; items: string[] };
+    /** What the last versions added, one short line each: the current one, then the one before. */
+    news: { title: string; items: string[]; beforeTitle: string; before: string[] };
     testsLine: string;
     testsCta: string;
     measuredCta: string;
