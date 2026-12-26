@@ -44,6 +44,32 @@ const fr: Dict = {
       { value: '616', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
+    doorsTitle: 'Par où commencer',
+    doors: [
+      {
+        title: 'Vous enseignez',
+        text: "Ce que vous pouvez demander, avec quels mots, et ce qui attend votre accord.",
+        cta: 'Voir des exemples',
+        to: ['examples', 'illustratifs'],
+        links: [
+          { label: 'Une correction en brouillon, en vidéo', to: ['demos', 'correction-brouillon'] },
+          { label: 'Les scénarios, par tâche', to: ['scenarios'] },
+          { label: 'Ce qui attend votre clic dans Moodle', to: ['approval'] },
+        ],
+      },
+      {
+        title: 'Vous administrez Moodle',
+        text: "Tout est fermé à l'installation. Vous choisissez qui entre, dans quels cours et pour quoi faire.",
+        cta: "Suivre le guide d'installation",
+        to: ['install'],
+        links: [
+          { label: "Ouvrir la porte d'accès, rôle par rôle", to: ['install', 'gate'] },
+          { label: 'Où vont les données', to: ['privacy'] },
+          { label: "Couper l'accès en urgence", to: ['security', 'stop'] },
+        ],
+      },
+    ],
+    doorsNote: "Vous enseignez et le plugin n'est pas installé chez vous ? Transmettez le guide d'installation à la personne qui administre votre Moodle.",
     benefitsTitle: 'Ce que vous y gagnez',
     benefits: [
       {

@@ -3232,3 +3232,36 @@ h3 {
     background: rgb(33 8 70 / 0.88);
   }
 }
+
+/* Home: the two ways in, those who teach and those who run Moodle. */
+.door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.door h3 {
+  font-size: 1.4rem;
+}
+
+.door ul {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.door li a {
+  display: block;
+  padding: 7px 0;
+  font-weight: 600;
+}
+
+.door .btn {
+  margin-top: auto;
+}
+
+.doors-note {
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+}

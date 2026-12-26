@@ -1,3 +1,5 @@
+import type { PageKey } from '@/lib/i18n';
+
 /**
  * The text of the site, one object per language. Inline markup in strings: `code` and **bold** (see components/Rich).
  */
@@ -64,6 +66,10 @@ export type Dict = {
     ctaSecondary: string;
     /** `count` names the figure read from the generated catalog (the value is then ignored). */
     facts: { value: string; label: string; count?: 'scenarios' | 'tools' }[];
+    /** The two ways into the site, right after the first screen. */
+    doorsTitle: string;
+    doors: { title: string; text: string; cta: string; to: [page: PageKey, hash?: string]; links: { label: string; to: [page: PageKey, hash?: string] }[] }[];
+    doorsNote: string;
     benefitsTitle: string;
     benefits: Step[];
     titleAccent: string;

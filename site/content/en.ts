@@ -43,6 +43,32 @@ const en: Dict = {
       { value: '616', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
+    doorsTitle: 'Where to start',
+    doors: [
+      {
+        title: 'You teach',
+        text: 'What you can ask for, in which words, and what waits for your approval.',
+        cta: 'See examples',
+        to: ['examples', 'illustratifs'],
+        links: [
+          { label: 'Grading as drafts, on video', to: ['demos', 'correction-brouillon'] },
+          { label: 'The scenarios, by task', to: ['scenarios'] },
+          { label: 'What waits for your click in Moodle', to: ['approval'] },
+        ],
+      },
+      {
+        title: 'You run Moodle',
+        text: 'Everything is closed at installation. You choose who gets in, in which courses and for what.',
+        cta: 'Follow the installation guide',
+        to: ['install'],
+        links: [
+          { label: 'Open the access gate, role by role', to: ['install', 'gate'] },
+          { label: 'Where the data goes', to: ['privacy'] },
+          { label: 'Cut access in an emergency', to: ['security', 'stop'] },
+        ],
+      },
+    ],
+    doorsNote: 'You teach and your Moodle does not have the plugin? Pass the installation guide on to the person who runs it.',
     benefitsTitle: 'What you gain',
     benefits: [
       {

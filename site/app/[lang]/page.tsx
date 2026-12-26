@@ -102,6 +102,33 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="start">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="start">{t.doorsTitle}</h2>
+          </div>
+          <div className="grid grid-2">
+            {t.doors.map((door) => (
+              <article className="card door" key={door.title}>
+                <h3>{door.title}</h3>
+                <p className="card-muted">{door.text}</p>
+                <ul>
+                  {door.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={href(lang, ...l.to)}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link className="btn btn-ghost" href={href(lang, ...door.to)}>
+                  {door.cta} <Arrow />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="card-muted doors-note">{t.doorsNote}</p>
+        </div>
+      </section>
+
       <section className="section chat-section" aria-labelledby="chat">
         <div className="container chat-grid">
           <div className="section-head">
