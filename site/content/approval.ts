@@ -12,7 +12,8 @@ export type Approval = {
   title: string;
   lead: string;
   blocks: ApprovalBlock[];
-  figures: { src: string; alt: string; caption: string; width: number; height: number }[];
+  /** `small`: the same page captured at 390 px, shown on a narrow screen. */
+  figures: { src: string; alt: string; caption: string; width: number; height: number; small: { src: string; width: number; height: number } }[];
   figuresTitle: string;
   /** The link under a capture to its full size. */
   enlarge: string;
@@ -52,9 +53,10 @@ const fr: Approval = {
       title: "Ce que la page montre",
       lead: 'La page de Moodle est écrite dans la langue de la personne qui approuve, avec les mots de Moodle.',
       points: [
-        "**L'action, en clair** : « Envoyer un message personnel », « Supprimer un cours », et le type de changement (ajout, modification, suppression, remplacement avec suppression du contenu actuel).",
+        "**L'action, en clair**, dès le titre : « Envoyer un message personnel », « Supprimer un cours », et le type de changement (ajout, modification, suppression, remplacement avec suppression du contenu actuel).",
         "**Ce qui est visé, par son nom** : le cours, les personnes, le groupe, l'activité, plutôt que des numéros. Si l'assistant ne connaissait les étudiants que sous des pseudonymes, la page donne leurs vrais noms : ce sont eux que le changement atteint.",
         "**Les valeurs, en mots** : les réglages portent le nom qu'ils ont dans Moodle, et leurs valeurs sont dites en mots (« Moyenne pondérée des notes », « Publié », « Arrondis ») plutôt qu'en codes.",
+        "**Les notes, une par une** : jusqu'à 100 par page, chacune avec l'étudiant, la question ou l'activité, la note avant et après, et le commentaire.",
         "**Les textes tels qu'ils seront reçus** : le sujet et le corps d'un message ou d'une annonce. Quand l'assistant a écrit un texte sans les noms, la page montre ce que verront les premiers lecteurs, avec leur nom écrit par Moodle.",
         "**Ce que Moodle ajoute** : les chiffres que seul le serveur connaît (le nombre de personnes atteintes), ce que le changement fait perdre, et une bannière rouge quand il est irréversible, par exemple une réinitialisation sans sauvegarde.",
         "**Si l'annulation existe** : la page dit si le changement peut être annulé en le demandant à l'assistant, annulé en partie, ou pas du tout.",
@@ -81,17 +83,27 @@ const fr: Approval = {
   figures: [
     {
       src: '/approval/message-fr.png',
-      alt: "La page d'approbation d'un message personnel : action, type de changement, cours et personne visés, valeurs demandées, ce que Moodle précise, date de validité, détails techniques repliés, bouton « Approuver ce changement ».",
-      caption: "Un message personnel : tout ce qui sera envoyé est lisible avant le clic. Compte et cours fictifs d'un laboratoire de test.",
+      alt: "La page « À approuver : Envoyer un message personnel » : type de changement, cours et trois personnes visées, sujet et message demandés, ce que Moodle précise, date de validité, détails techniques repliés, bouton « Approuver ce changement ».",
+      caption: "Un message à trois étudiants : les destinataires, le sujet et le texte se lisent avant le clic. Personnes et cours fictifs d'un site de test.",
       width: 1280,
-      height: 900,
+      height: 841,
+      small: { src: '/approval/message-fr-390.png', width: 780, height: 1740 },
+    },
+    {
+      src: '/approval/grades-fr.png',
+      alt: "La page « À approuver : Noter plusieurs réponses de composition d'un test » : le cours, le test, puis six lignes, une par note, avec l'étudiant, la question, la note avant et après et le commentaire.",
+      caption: "Six notes d'un quiz, données en un seul appel : chaque ligne nomme l'étudiant, la question, la note et le commentaire. Personnes et cours fictifs d'un site de test.",
+      width: 1280,
+      height: 999,
+      small: { src: '/approval/grades-fr-390.png', width: 780, height: 2374 },
     },
     {
       src: '/approval/program-fr.png',
-      alt: "La page d'approbation d'un programme de l'assistant : deux écritures, un message personnel et une annonce, présentées ensemble avec leurs textes, sous une bannière.",
-      caption: "Un lot : un message et une annonce, approuvés d'un seul clic, avec leurs textes. Compte et cours fictifs d'un laboratoire de test.",
+      alt: "La page d'approbation d'un programme de l'assistant : sous une bannière « 2 écritures d'un programme, approuvées ensemble », un message personnel et une annonce, avec leurs textes et leurs destinataires.",
+      caption: "Un lot : un message et une annonce, approuvés d'un seul clic, avec leurs textes. Personnes et cours fictifs d'un site de test.",
       width: 1280,
-      height: 1147,
+      height: 1289,
+      small: { src: '/approval/program-fr-390.png', width: 780, height: 3002 },
     },
   ],
   note: "Les écritures qui ne figurent pas dans ces listes (créer un devoir, inscrire un étudiant, accorder un délai) ne demandent pas de clic : elles passent par les droits de Moodle de la personne, le journal et l'annulation décrits sur la page",
@@ -130,9 +142,10 @@ const en: Approval = {
       title: 'What the page shows',
       lead: 'The Moodle page is written in the language of the person who approves, with the words of Moodle.',
       points: [
-        '**The action, in plain words**: "Send a personal message", "Delete a course", and the kind of change (addition, change, deletion, replacement that deletes the current content first).',
+        '**The action, in plain words**, from the title on: "Send a personal message", "Delete a course", and the kind of change (addition, change, deletion, replacement that deletes the current content first).',
         '**What it applies to, by name**: the course, the people, the group, the activity, rather than numbers. If the assistant only knew the students by pseudonyms, the page gives their real names: they are the ones the change reaches.',
         '**The values, in words**: settings carry the name they have in Moodle, and their values are said in words ("Weighted mean of grades", "Released", "Rounded") rather than codes.',
+        '**Grades, one by one**: up to 100 on a page, each with the student, the question or the activity, the grade before and after, and the feedback.',
         '**The texts as they will be received**: the subject and body of a message or an announcement. When the assistant wrote a text without the names, the page shows what the first readers will read, with their name written by Moodle.',
         '**What Moodle adds**: the figures that only the server knows (how many people are reached), what will be lost, and a red banner when the change cannot be undone, such as a reset with no backup.',
         '**Whether it can be undone**: the page says whether the change can be undone by asking the assistant, undone in part, or not at all.',
@@ -159,17 +172,27 @@ const en: Approval = {
   figures: [
     {
       src: '/approval/message-en.png',
-      alt: 'The approval page of a personal message: action, kind of change, course and person concerned, values asked, what Moodle adds, validity date, folded technical details, "Approve this change" button.',
-      caption: 'A personal message: everything that will be sent can be read before the click. Fictitious account and course of a test lab.',
+      alt: 'The page "Approve: Send a personal message": kind of change, course and three people concerned, subject and message asked, what Moodle adds, validity date, folded technical details, "Approve this change" button.',
+      caption: 'A message to three students: recipients, subject and text can be read before the click. Fictitious people and course of a test site.',
       width: 1280,
-      height: 900,
+      height: 841,
+      small: { src: '/approval/message-en-390.png', width: 780, height: 1788 },
+    },
+    {
+      src: '/approval/grades-en.png',
+      alt: 'The page "Approve: Grade several essays of a quiz": the course, the quiz, then six lines, one for each mark, with the student, the question, the mark before and after and the feedback.',
+      caption: 'Six marks of a quiz, given in a single call: each line names the student, the question, the mark and the feedback. Fictitious people and course of a test site.',
+      width: 1280,
+      height: 937,
+      small: { src: '/approval/grades-en-390.png', width: 780, height: 2172 },
     },
     {
       src: '/approval/program-en.png',
-      alt: 'The approval page of a program of the assistant: two writes, a personal message and an announcement, shown together with their texts, under a banner.',
-      caption: 'A batch: a message and an announcement, approved with one click, with their texts. Fictitious account and course of a test lab.',
+      alt: 'The approval page of a program of the assistant: under a banner "2 write(s) of a chain, approved together", a personal message and an announcement, with their texts and recipients.',
+      caption: 'A batch: a message and an announcement, approved with one click, with their texts. Fictitious people and course of a test site.',
       width: 1280,
-      height: 1147,
+      height: 1289,
+      small: { src: '/approval/program-en-390.png', width: 780, height: 2848 },
     },
   ],
   note: 'The writes that are not in these lists (creating an assignment, enrolling a student, granting an extension) need no click: they go through the Moodle permissions of the person, the log and the undo described on the page',

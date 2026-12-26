@@ -60,8 +60,10 @@ export default async function ApprovalPage({ params }: Props) {
           <div className="grid grid-2">
             {t.figures.map((f) => (
               <figure className="card" key={f.src} style={{ margin: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.src} alt={f.alt} width={f.width} height={f.height} style={{ width: '100%', height: 'auto' }} loading="lazy" />
+                <picture>
+                  <source media="(max-width: 640px)" srcSet={f.small.src} width={f.small.width} height={f.small.height} />
+                  <img src={f.src} alt={f.alt} width={f.width} height={f.height} style={{ width: '100%', height: 'auto' }} loading="lazy" />
+                </picture>
                 <figcaption style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: 12 }}>
                   {f.caption} <a href={f.src}>{t.enlarge}</a>
                 </figcaption>
