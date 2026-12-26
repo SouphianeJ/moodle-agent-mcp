@@ -4,6 +4,7 @@ import { duration, tokens } from '@/content/measured';
 import { demoById, demoFile } from '@/lib/demos';
 import { href, locales, type Locale } from '@/lib/i18n';
 import { Arrow } from './Icons';
+import { VideoCover } from './VideoCover';
 
 type Labels = Dict['demos'];
 
@@ -23,7 +24,7 @@ export function DemoVideo({ id, lang, t, heading = 'h3' }: { id: string; lang: L
       <Heading id={`demo-${id}`} className="demo-title">
         {title}
       </Heading>
-      <div className="demo-frame">
+      <VideoCover label={`${t.play.replace('{title}', title)} (${duration(demo.duration_s)})`} time={duration(demo.duration_s)}>
         <video controls playsInline preload="none" poster={demoFile(demo.files.poster)} aria-labelledby={`demo-${id}`}>
           <source src={demoFile(demo.files.webm)} type="video/webm" />
           <source src={demoFile(demo.files.mp4)} type="video/mp4" />
@@ -32,7 +33,7 @@ export function DemoVideo({ id, lang, t, heading = 'h3' }: { id: string; lang: L
           ))}
           <a href={demoFile(demo.files.mp4)}>{t.fallback}</a>
         </video>
-      </div>
+      </VideoCover>
       <figcaption className="demo-caption">
         <span>
           {duration(demo.duration_s)} · {t.replayed}
@@ -51,6 +52,21 @@ export function DemoLink({ id, lang, t }: { id: string; lang: Locale; t: Labels 
   return (
     <Link className="demo-link" href={href(lang, 'demos', id)}>
       {t.see.replace('{title}', demo.title[lang])} <Arrow />
+    </Link>
+  );
+}
+
+/** A demo as a thumbnail: the image of its session, its title and its duration, linked to its player on the /demos page. */
+export function DemoThumb({ id, lang }: { id: string; lang: Locale }) {
+  const demo = demoById(id);
+  return (
+    <Link className="demo-thumb" href={href(lang, 'demos', id)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={demoFile(demo.files.poster)} alt="" width={1280} height={720} loading="lazy" />
+      <span>
+        <strong>{demo.title[lang]}</strong>
+        <small>{duration(demo.duration_s)}</small>
+      </span>
     </Link>
   );
 }

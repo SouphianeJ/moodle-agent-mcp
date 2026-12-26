@@ -202,6 +202,7 @@ const en: Dict = {
       'Fifty submissions handed in, one request and a clear limit: nothing is published. The drafts wait for the teacher’s review.',
     all: 'All the demos',
     see: 'Watch the demo: {title}',
+    play: 'Play the video: {title}',
     replayed: 'real session replayed · fictitious data',
     model: 'Model',
     plugin: 'plugin',

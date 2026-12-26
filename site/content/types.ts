@@ -116,6 +116,8 @@ export type Dict = {
     all: string;
     /** `{title}` is the title of the demo. */
     see: string;
+    /** The name of the play button; `{title}` is the title of the demo. */
+    play: string;
     replayed: string;
     model: string;
     plugin: string;

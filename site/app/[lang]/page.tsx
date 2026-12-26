@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Conversation } from '@/components/Conversation';
-import { DemoLink, DemoVideo } from '@/components/DemoVideo';
+import { DemoLink, DemoThumb, DemoVideo } from '@/components/DemoVideo';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { Rich } from '@/components/Rich';
@@ -129,6 +129,28 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="demo">
+        <div className="container demo-section">
+          <div className="section-head">
+            <h2 id="demo">{d.homeTitle}</h2>
+            <p className="lead">{d.homeLead}</p>
+          </div>
+          <div className="demo-stage">
+            <DemoVideo id="cours-une-demande" lang={lang} t={d} />
+            <div className="demo-side">
+              <DemoThumb id="correction-brouillon" lang={lang} />
+              <DemoThumb id="jeu-mobile" lang={lang} />
+              <DemoThumb id="bilan-examen" lang={lang} />
+            </div>
+          </div>
+          <div className="actions">
+            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
+              {d.all} <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section chat-section" aria-labelledby="chat">
         <div className="container chat-grid">
           <div className="section-head">
@@ -137,21 +159,6 @@ export default async function Home({ params }: Props) {
           </div>
           <div className="hero-chat">
             <Conversation t={t.demo} />
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="demo">
-        <div className="container demo-section">
-          <div className="section-head">
-            <h2 id="demo">{d.homeTitle}</h2>
-            <p className="lead">{d.homeLead}</p>
-          </div>
-          <DemoVideo id="cours-une-demande" lang={lang} t={d} />
-          <div className="actions">
-            <Link className="btn btn-ghost" href={href(lang, 'demos')}>
-              {d.all} <Arrow />
-            </Link>
           </div>
         </div>
       </section>

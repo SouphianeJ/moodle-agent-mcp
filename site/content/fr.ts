@@ -204,6 +204,7 @@ const fr: Dict = {
       "Cinquante copies remises, une demande et une limite claire : rien n'est publié. Les brouillons attendent la relecture de l'enseignante.",
     all: 'Toutes les démos',
     see: 'Voir la démo : {title}',
+    play: 'Lire la vidéo : {title}',
     replayed: 'session réelle rejouée · données fictives',
     model: 'Modèle',
     plugin: 'plugin',

@@ -3265,3 +3265,134 @@ h3 {
   margin: 18px 0 0;
   font-size: 0.95rem;
 }
+
+/* Demo videos: one large play button and the duration over the image of the session, which stays bare; thumbnails of the next ones. */
+.demo-frame {
+  position: relative;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cover-play {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--mm-orange);
+  color: var(--mm-ink);
+}
+
+.cover-play svg {
+  width: 38px;
+  height: 38px;
+}
+
+.cover:hover .cover-play {
+  background: #ff9a1f;
+}
+
+.cover-time {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--mm-night);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cover:focus-visible {
+  outline: 4px solid var(--mm-violet);
+  outline-offset: -6px;
+  border-radius: var(--mm-radius-card);
+}
+
+/* The controls of the browser wait under the cover. */
+.demo-frame:has(> .cover) video::-webkit-media-controls {
+  display: none;
+}
+
+.demo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 24px;
+  align-items: start;
+}
+
+.demo-side {
+  display: grid;
+  gap: 14px;
+  padding-top: 40px;
+}
+
+.demo-thumb {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.demo-thumb:hover {
+  border-color: var(--accent);
+}
+
+.demo-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.demo-thumb span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.demo-thumb small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .demo-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-side {
+    padding-top: 0;
+    gap: 10px;
+  }
+  .demo-thumb {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+  }
+  .cover-play {
+    width: 56px;
+    height: 56px;
+  }
+  .cover-play svg {
+    width: 30px;
+    height: 30px;
+  }
+}
