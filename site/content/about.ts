@@ -18,7 +18,7 @@ export type About = {
 const fr: About = {
   title: "Qu'est-ce que MagicMood ?",
   lead:
-    "MagicMood est un serveur MCP pour Moodle : un plugin libre, installé dans votre Moodle, qui permet à un assistant IA (Claude, ChatGPT, Mistral Le Chat…) de créer des cours et des jeux, de repérer le travail rendu ou manquant et de préparer les relances, à votre demande et avec vos droits Moodle.",
+    "MagicMood est un serveur MCP pour Moodle : un plugin libre, installé dans votre Moodle, qui permet à un assistant IA (Claude, ChatGPT, Mistral Le Chat…) de créer des cours, des QCM et des jeux, d'analyser les réponses, de repérer le travail rendu ou manquant et de préparer les relances, à votre demande et avec vos droits Moodle.",
   factsTitle: `En bref (version ${site.pluginVersion}, décembre 2026)`,
   facts: {
     head: ['Point', 'Réponse'],
@@ -46,6 +46,7 @@ const fr: About = {
       title: 'Ce que MagicMood fait',
       points: [
         'Construire un cours : sections, pages mises en forme, quiz, devoirs, contenus H5P, badges.',
+        'Créer des QCM : questions avec un retour pour chaque réponse, banque de questions, tirage au hasard ; puis lire les questions ratées, qui a choisi quelle réponse, et ce qu’il faut reprendre.',
         'Créer des jeux SCORM : histoires à choix, jeux de gestion, escape games ; joués sur mobile, notés si vous le voulez, avec un classement en compétition.',
         'Suivre et relancer : devoirs non rendus, dernières visites, tentatives, résultats ; puis des messages que vous approuvez dans Moodle.',
         'Corriger : lire les copies et préparer des notes en brouillon, que vous relisez.',
@@ -81,7 +82,7 @@ const fr: About = {
 const en: About = {
   title: 'What is MagicMood?',
   lead:
-    'MagicMood is an MCP server for Moodle: a free, open-source plugin, installed in your Moodle, that lets an AI assistant (Claude, ChatGPT, Mistral Le Chat…) create courses and games, find out which work is handed in or missing, and prepare reminders, at your request and with your Moodle rights.',
+    'MagicMood is an MCP server for Moodle: a free, open-source plugin, installed in your Moodle, that lets an AI assistant (Claude, ChatGPT, Mistral Le Chat…) create courses, quizzes and games, analyse the answers, find out which work is handed in or missing, and prepare reminders, at your request and with your Moodle rights.',
   factsTitle: `In short (version ${site.pluginVersion}, December 2026)`,
   facts: {
     head: ['Point', 'Answer'],
@@ -109,6 +110,7 @@ const en: About = {
       title: 'What MagicMood does',
       points: [
         'Build a course: sections, formatted pages, quizzes, assignments, H5P content, badges.',
+        'Create quizzes: questions with feedback on each answer, question bank, random draw; then read which questions were missed, who chose which answer, and what to teach again.',
         'Create SCORM games: branching stories, management games, escape games; played on a phone, graded if you wish, with a ranking in competition mode.',
         'Follow and remind: missing assignments, last visits, attempts, results; then messages that you approve in Moodle.',
         'Grade: read submissions and prepare draft grades, which you review.',

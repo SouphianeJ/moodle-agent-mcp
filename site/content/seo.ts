@@ -11,17 +11,17 @@ const fr: Seo = {
   '': {
     title: 'MagicMood, serveur MCP pour Moodle · plugin libre',
     description:
-      "Créer un cours Moodle avec l'IA, un jeu SCORM noté, suivre les élèves et les relancer : un plugin libre qui relie Claude, ChatGPT ou Mistral à Moodle.",
+      "Créer un cours Moodle avec l'IA, un QCM, un jeu SCORM ; analyser les réponses, suivre et relancer : un plugin libre pour Claude, ChatGPT ou Mistral.",
   },
   about: {
     title: "Qu'est-ce que MagicMood ? Un serveur MCP pour Moodle",
     description:
-      'Un assistant IA dans Moodle pour créer des cours et des jeux, suivre les étudiants et relancer : ce que fait MagicMood, versions, licence et limites.',
+      'Un assistant IA dans Moodle pour créer des cours, des QCM et des jeux, suivre les étudiants et relancer : ce que fait MagicMood, licence et limites.',
   },
   examples: {
-    title: 'Que demander à une IA dans Moodle ? Exemples · MagicMood',
+    title: "QCM Moodle, cours, jeux : que demander à l'IA ? · MagicMood",
     description:
-      'Créer des cours, un jeu SCORM, repérer les décrocheurs, relancer : quatre demandes mesurées sur un Moodle de test, puis douze exemples par métier.',
+      "Créer un quiz Moodle avec l'IA, un cours, un jeu SCORM, analyser un QCM, relancer : quatre demandes mesurées, puis quatorze exemples par métier.",
   },
   demos: {
     title: "Créer un cours Moodle avec l'IA : démos vidéo · MagicMood",
@@ -31,7 +31,7 @@ const fr: Seo = {
   scenarios: {
     title: "{scenarios} scénarios d'IA pour Moodle · MagicMood",
     description:
-      "Cours, jeu SCORM, suivi des élèves Moodle, relances, quiz, correction : les {scenarios} plans que suit l'assistant IA, avec leurs étapes et leurs garde-fous.",
+      "Cours, QCM, jeu SCORM, suivi des élèves Moodle, relances, correction : les {scenarios} plans que suit l'assistant IA, avec leurs étapes et leurs garde-fous.",
   },
   security: {
     title: "IA dans Moodle : sécurité et contrôle d'accès · MagicMood",
@@ -56,7 +56,7 @@ const fr: Seo = {
   skills: {
     title: 'Skills Moodle pour Claude, ChatGPT, Gemini CLI · MagicMood',
     description:
-      'Huit skills libres pour guider un assistant IA dans Moodle : contenu, jeux, suivi, messages, évaluation, bilan d’examen, correction, entretien.',
+      'Huit skills libres pour guider un assistant IA dans Moodle : cours, QCM Moodle, jeux, analyse des réponses, suivi, messages, correction, entretien.',
   },
   'model-tests': {
     title: "Quel modèle d'IA pour Moodle ? Nos essais · MagicMood",
@@ -69,9 +69,9 @@ const fr: Seo = {
       "Six modèles, 20 demandes d'enseignant, 1 320 résultats vérifiés dans la base de Moodle. Méthode, tableaux, limites et données sous licence CC BY 4.0.",
   },
   faq: {
-    title: 'FAQ : assistant IA Moodle, cours, suivi, RGPD · MagicMood',
+    title: 'FAQ : assistant IA Moodle, cours, QCM, RGPD · MagicMood',
     description:
-      "Créer un cours ou un jeu, repérer les décrocheurs, choisir l'assistant, qui a accès, ce que l'IA voit des étudiants, le coût : des réponses courtes.",
+      "Créer un cours, un quiz Moodle avec l'IA ou un jeu, analyser un QCM, repérer les décrocheurs, droits d'accès, données, coût : des réponses courtes.",
   },
   plugins: {
     title: "Plugins Moodle tiers et assistant IA · MagicMood",
@@ -89,17 +89,17 @@ const en: Seo = {
   '': {
     title: 'MagicMood, MCP server for Moodle · free plugin',
     description:
-      'Create a Moodle course with AI, a graded SCORM game, follow students and remind them: a free plugin that connects Claude, ChatGPT or Mistral to Moodle.',
+      'Create a Moodle course with AI, a quiz, a SCORM game; analyse answers, follow and remind students: a free plugin for Claude, ChatGPT or Mistral.',
   },
   about: {
     title: 'What is MagicMood? An MCP server for Moodle',
     description:
-      'An AI assistant in Moodle to create courses and games, follow students and send reminders: what MagicMood does, versions, licence and limits.',
+      'An AI assistant in Moodle to create courses, quizzes and games, follow students and send reminders: what MagicMood does, versions, licence and limits.',
   },
   examples: {
-    title: 'What to ask an AI in Moodle: examples · MagicMood',
+    title: 'Moodle quiz, course, game: what to ask an AI · MagicMood',
     description:
-      'Create courses, build a SCORM game, spot who is dropping out, send reminders: four requests measured on a test Moodle, then twelve examples by role.',
+      'Create a Moodle quiz with AI, a course, a SCORM game, analyse answers, send reminders: four measured requests, then fourteen examples by role.',
   },
   demos: {
     title: 'Create a Moodle course with AI: video demos · MagicMood',
@@ -109,7 +109,7 @@ const en: Seo = {
   scenarios: {
     title: '{scenarios} AI scenarios for Moodle teachers · MagicMood',
     description:
-      'Courses, SCORM games, student follow-up, reminders, quizzes, grading: the {scenarios} plans the AI assistant follows in Moodle, with their safeguards.',
+      'Courses, quizzes, SCORM games, student follow-up, reminders, grading: the {scenarios} plans the AI assistant follows in Moodle, with their safeguards.',
   },
   security: {
     title: 'AI in Moodle: security and access control · MagicMood',
@@ -134,7 +134,7 @@ const en: Seo = {
   skills: {
     title: 'Moodle skills for Claude, ChatGPT, Gemini CLI · MagicMood',
     description:
-      'Eight free skills that guide an AI assistant in Moodle: content, games, follow-up, messages, assessment, exam review, grading, upkeep.',
+      'Eight free skills that guide an AI assistant in Moodle: courses, Moodle quizzes, games, analysis of answers, follow-up, messages, grading, upkeep.',
   },
   'model-tests': {
     title: 'Which AI model for Moodle? Our tests · MagicMood',
@@ -147,9 +147,9 @@ const en: Seo = {
       "Six models, 20 teacher requests, 1,320 results checked in Moodle's database. Method, tables, limits, and the data under CC BY 4.0.",
   },
   faq: {
-    title: 'FAQ: Moodle AI assistant, courses, GDPR · MagicMood',
+    title: 'FAQ: Moodle AI assistant, courses, quizzes · MagicMood',
     description:
-      'Create a course or a game, spot who is dropping out, choose an assistant, who gets access, what the AI sees of students, the cost: short answers.',
+      'Create a course, a Moodle quiz with AI or a game, analyse the answers, spot who is dropping out, access rights, data, GDPR, cost: short answers.',
   },
   plugins: {
     title: 'Third-party Moodle plugins and AI · MagicMood',
