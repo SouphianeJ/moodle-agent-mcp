@@ -53,12 +53,12 @@ const fr: Dict = {
       },
       {
         tag: 'Un plan si vous le voulez, un contrôle là où il faut',
-        title: 'Hmm… oui, ça me semble pas mal. Vas\u2011y.',
+        title: 'Hmm… oui, ça me semble pas mal. Vas-\u2060y.',
         text: "Si vous le demandez, il montre d'abord son plan. Pour une suppression, un message ou une note, le serveur renvoie d'abord un aperçu, que l'assistant compare à votre demande. Par défaut, il faut aussi votre clic dans Moodle pour un message, une annonce, une note visible des étudiants ou une suppression sans retour.",
       },
       {
         tag: 'Vos droits Moodle',
-        title: 'Mêmes clés que moi. Et non, pas le passe\u2011partout.',
+        title: 'Mêmes clés que moi. Et non, pas le passe-\u2060partout.',
         text: "L'assistant agit au nom d'une personne identifiée, avec ses permissions Moodle. Ce que vous ne pouvez pas faire à la main, il ne le peut pas non plus.",
       },
       {
@@ -99,7 +99,7 @@ const fr: Dict = {
       },
       {
         tag: 'Vous demandez, il agit, il vérifie',
-        title: 'Fais-le. Et prouve\u2011le\u2011moi.',
+        title: 'Fais-le. Et prouve-\u2060le-\u2060moi.',
         text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
