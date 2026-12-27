@@ -61,6 +61,66 @@
    }
   },
   {
+   "id": "qcm-une-demande",
+   "lang": "fr",
+   "title": {
+    "fr": "Un QCM en une demande",
+    "en": "A quiz in one request"
+   },
+   "kind": "real session replayed",
+   "plugin": "2.9.1",
+   "plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "session_plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "moodle": "5.3+ (Build: 20261021)",
+   "session_date": "2026-12-27T08:07:12Z",
+   "model": "claude-sonnet-5-5",
+   "duration_s": 93,
+   "measures": {
+    "tokens_processed": 312146,
+    "tokens_by_turn": [
+     {
+      "cache_read": 164222,
+      "cache_write_5m": 0,
+      "cache_write_1h": 37266,
+      "cache_write": 37266,
+      "input": 18,
+      "output": 8688
+     },
+     {
+      "cache_read": 82263,
+      "cache_write_5m": 0,
+      "cache_write_1h": 17970,
+      "cache_write": 17970,
+      "input": 14,
+      "output": 1705
+     }
+    ],
+    "tool_calls": 26,
+    "duration_s": 72,
+    "runs_ok": 4,
+    "runs": 5
+   },
+   "files": {
+    "mp4": "qcm-une-demande-2.9.1.mp4",
+    "webm": "qcm-une-demande-2.9.1.webm",
+    "poster": "qcm-une-demande-2.9.1.poster.webp",
+    "captions": {
+     "en": "qcm-une-demande-2.9.1.en.vtt",
+     "fr": "qcm-une-demande-2.9.1.fr.vtt"
+    }
+   },
+   "bytes": {
+    "mp4": 2358765,
+    "webm": 2552099,
+    "poster": 53844
+   },
+   "sha256": {
+    "mp4": "48d37fae881d141171d39c55bcf7780bbd6db72f436138dbe2b1916598702c9c",
+    "webm": "b6a4cd5497c05f5673f104846b0922dd526ac9b181bbe213d39a8a4b761e237d",
+    "poster": "37edf543ad0fc3000da3090b2ab863a054ddb7b45d765b75aa6794945c5f4d56"
+   }
+  },
+  {
    "id": "jeu-mobile",
    "lang": "fr",
    "title": {

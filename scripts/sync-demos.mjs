@@ -19,7 +19,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dest = join(root, 'site', 'public', 'demos');
 const manifestPath = join(dest, 'demos.json');
 /** Order of the demos on the site; a demo that is not listed comes after them, by id. */
-const order = ['cours-une-demande', 'jeu-mobile', 'bilan-examen', 'croiser-relancer', 'badge-dessine', 'maquette-rentree', 'correction-brouillon'];
+const order = ['cours-une-demande', 'qcm-une-demande', 'jeu-mobile', 'bilan-examen', 'croiser-relancer', 'badge-dessine', 'maquette-rentree', 'correction-brouillon'];
 
 const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const filesOf = (entry) => [entry.files.mp4, entry.files.webm, entry.files.poster, entry.files.captions.fr, entry.files.captions.en];

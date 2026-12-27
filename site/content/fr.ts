@@ -263,6 +263,8 @@ const fr: Dict = {
     items: {
       'cours-une-demande':
         "Un cours vide que l'enseignante a ouvert à l'assistant. En une demande, il crée quatre semaines avec une page de cours et un devoir chacune, puis un quiz de synthèse. Les schémas sont des blocs de couleur, modifiables dans l'éditeur de Moodle. À la seconde demande, il ajoute un jeu de révision sous forme de leçon. Il signale ce qui reste à corriger et ce qu'il n'a pas vérifié.",
+      'qcm-une-demande':
+        "L'enseignante part d'une page de son cours. En une demande, l'assistant crée un QCM de huit questions : six communes à tous et deux tirées au hasard dans la banque de questions, avec une explication pour chaque réponse. Le test reste masqué ; elle le relit dans Moodle, puis l'affiche. Une élève le passe sur son téléphone. Quand la classe a répondu, l'assistant indique les deux questions les plus ratées, la mauvaise réponse qui revient, les élèves qui l'ont choisie et ce qu'il faut reprendre. Les élèves et leurs copies sont fictifs, préparés pour la démonstration.",
       'jeu-mobile':
         "Un chapitre sur l'hameçonnage devient un jeu noté. L'assistant pose des questions et propose une réponse à chacune, le moteur du serveur contrôle le jeu avant publication, puis le jeu se joue sur un téléphone.",
       'croiser-relancer':
@@ -277,6 +279,8 @@ const fr: Dict = {
         "Une responsable de formation prépare la rentrée. L'assistant crée les catégories et les semestres, copie le cours modèle, inscrit la cohorte de trente et la répartit en trois groupes.",
     },
     notes: {
+      'qcm-une-demande':
+        "Cette démo utilise le profil d'outils « meta ». Il est fermé par défaut : l'administrateur du site doit l'activer.",
       'croiser-relancer':
         "Cette démo utilise `py_run`, une fonction expérimentale du profil d'outils « meta ». Elle est fermée par défaut : l'administrateur du site doit l'activer.",
     },

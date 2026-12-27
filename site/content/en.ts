@@ -261,6 +261,8 @@ const en: Dict = {
     items: {
       'cours-une-demande':
         'An empty course that the teacher has opened to the assistant. From one request, it creates four weeks, each with a course page and an assignment, then a final quiz. The diagrams are coloured blocks that can be edited in the Moodle editor. At the second request, it adds a revision game as a lesson. It says what is left to correct and what it has not checked.',
+      'qcm-une-demande':
+        'The teacher starts from a page of her course. From one request, the assistant creates a quiz of eight questions: six common to all and two drawn at random from the question bank, with an explanation for each answer. The quiz stays hidden; she reviews it in Moodle, then makes it visible. A student takes it on her phone. Once the class has answered, the assistant gives the two questions missed most, the wrong answer that comes back, the students who chose it and what to go over again. The students and their answers are fictitious, prepared for the demonstration.',
       'jeu-mobile':
         "A chapter on phishing becomes a graded game. The assistant asks questions and suggests an answer to each, the server's game engine checks the game before it is published, then the game is played on a phone.",
       'croiser-relancer':
@@ -275,6 +277,8 @@ const en: Dict = {
         'A programme director prepares the new year. The assistant creates the categories and semesters, copies the template course, enrols the cohort of thirty and splits it into three groups.',
     },
     notes: {
+      'qcm-une-demande':
+        'This demo uses the “meta” tool profile. It is off by default: the site administrator has to turn it on.',
       'croiser-relancer':
         'This demo uses `py_run`, an experimental feature of the “meta” tool profile. It is off by default: the site administrator has to turn it on.',
     },
