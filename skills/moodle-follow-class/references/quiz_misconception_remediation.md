@@ -34,6 +34,7 @@ Steps:
 Guards, before any write:
 
 - personal data: the names of the students who chose the distractor go to the teacher only; a name of a group, of a grouping or of an activity never says the difficulty or the score
+- never add on your own who failed several questions or is in several lists (no name, no count): the list of one wrong answer misses the students who failed otherwise; only when the teacher asks, compute it from every wrong answer of each question (py_run when the site offers it), never by eye
 - three agreements of the teacher: the misconception and the list of students, the micro-activity, then the message; nothing is written before the first
 - sent messages cannot be recalled: with consent tickets on, message_send_to_users previews the recipients and the text, and the same call with its consent_ticket sends them
 - journal every write (request_id); undo reverts: group_members_add_bulk, grouping_group_add, activity_availability_update; no undo for: group_create, grouping_create, quiz_create_with_questions, h5pactivity_create_from_params, message_send_to_users

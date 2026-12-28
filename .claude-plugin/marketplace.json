@@ -2,14 +2,14 @@
   "name": "moodle-agent-mcp",
   "description": "Skills for AI assistants that work in Moodle through the local_mcpcourse MCP server.",
   "owner": {
-    "name": "Moodle Agent MCP",
+    "name": "MagicMood",
     "url": "https://github.com/SouphianeJ/moodle-agent-mcp"
   },
   "plugins": [
     {
       "name": "moodle-agent-mcp",
       "source": "./",
-      "description": "Eight skills for teachers and course managers: build content, create assessments, grade, follow a class, communicate and organize, maintain a course, create a game, review an exam.",
+      "description": "Nine skills for teachers and course managers: build content, create assessments, grade, follow a class, communicate and organize, maintain a course, create a game, review an exam, lay out a text.",
       "category": "education",
       "tags": ["moodle", "mcp", "education", "lms"]
     }

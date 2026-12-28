@@ -1,7 +1,7 @@
 {
-    "source": "local_mcpcourse 2.9.1",
-    "count": 66,
-    "tools": 616,
+    "source": "local_mcpcourse 2.9.2",
+    "count": 68,
+    "tools": 617,
     "scenarios": [
         {
             "slug": "course_full_build",
@@ -66,6 +66,14 @@
             "summary": "Publish a SCORM package as an activity of a course, then check how it is set.",
             "goal": "Publish a SCORM package as an activity: stage the zip in the course, create the SCORM activity from it, and read back how it is set.",
             "risk": "low"
+        },
+        {
+            "slug": "sequence_design",
+            "family": "moodle-build-course-content",
+            "title": "Design a teaching sequence, or rebalance a section",
+            "summary": "Spread reading, inquiry, discussion, practice, collaboration and production over the activities of one or more sections.",
+            "goal": "Design a teaching sequence of one or more sections, or rebalance an existing section, so that the learners do more than read: spread six learning types (acquisition, inquiry, discussion, practice, collaboration, production) over real activities that serve the objectives.",
+            "risk": "medium"
         },
         {
             "slug": "wiki_authoring",
@@ -249,6 +257,14 @@
             "title": "Prepare a class council",
             "summary": "Read the dossier of a class or a group, draft for each student an appraisal of facts with their sources, and write in the gradebook the appraisals that the teacher agreed; the teacher decides.",
             "goal": "Prepare a class council or a jury: the dossier of the class or of one group (grades and trend, completion, late and missing work, competencies, overrides, attendance, with the medians), a draft appraisal of facts for each student, agreed or rewritten by the teacher, then written as the feedback of a manual grade item \"Appraisal\".",
+            "risk": "medium"
+        },
+        {
+            "slug": "competency_evidence_from_game",
+            "family": "moodle-follow-class",
+            "title": "Turn a SCORM game into evidence of competencies",
+            "summary": "Read the points of each student on the scenes of each competency in the last game played and the mastery of the class, and write evidence for those at or above a threshold agreed by the teacher; the teacher rates the competencies.",
+            "goal": "Turn a SCORM game into evidence of competencies: read the points of each student on the scenes of each competency and the mastery of the class, propose evidence above a threshold agreed by the teacher, then write it; the rating of each competency stays with the teacher.",
             "risk": "medium"
         },
         {

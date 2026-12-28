@@ -16,6 +16,7 @@ you propose, so that the teacher only corrects what does not suit. Do not build 
 | **Competition?** a ranking of the learners (each sees their own rank and points, and their group's), of the groups, after some mini-games | `meta.competition`, `competition` of a scene | none |
 | **Grade or practice?** and any completion or restriction downstream | a game with no score is created without a grade; `maxgrade`, completion | graded, passing at 70 |
 | **Does the bad ending fail the module?** | forgotten by every client in tests: without it, a bad ending with a perfect quiz passes | yes |
+| **Competencies?** the one of the course that each scene with points measures | `competence` of a scene (an idnumber of `course_competencies_list`); the results by competency are then read, and evidence written if the teacher wants | propose one per scored scene when the course has competencies; none otherwise |
 | **Quiz**: how many questions, which types (one answer, several, true or false, order, matching, text, number), in the game or apart, counted or not | `question` scenes | 2 questions in the game, counted |
 | **Tone**: *tu* or *vous*, kept from start to end; register; language | the texts; `meta.langue`: the buttons of the player are in English with `en`, else in French | *vous* |
 | **Place and sector** (care room, building site, kitchen, shop, classroom, gym, workshop, laboratory, office, outdoors...) | the settings, outfits, protective equipment and objects drawn | from the request |

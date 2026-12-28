@@ -54,6 +54,9 @@ these pages differ from it.
    with `scorm_attempt_get`, give the teacher the `render_check` sentence of the answer, and finish with `session_check`.
 7. **Fix later**, in any conversation: `scorm_package_get` returns the JSON of the game; change it, check it, build it, then
    `scorm_package_replace` (same activity, settings and attempts kept). `undo` puts the package before back.
+8. **Competencies**, when scenes name one (`competence`): `scorm_competency_evidence_get` reads the points of each student by
+   competency, in their last game, and the mastery of the class; the plan `competency_evidence_from_game` writes the evidence
+   that the teacher agrees. Never a rating: the teacher rates.
 
 A SCORM game with no score is created without a grade; a completion restriction that no learner can meet is refused:
 [the lessons](references/lessons.md) say how to ask and set it. Fix every warning of the server; never ignore one.

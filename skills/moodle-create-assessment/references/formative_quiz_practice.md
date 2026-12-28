@@ -22,6 +22,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - answers visible after attempt
 - low stakes
 - the defaults of quiz_create_with_questions are those of an exam (review closed, feedback deferred, as many attempts as the site says), so send quiz.review_preset: "formative" (the answers are shown), quiz.preferredbehaviour: "immediatefeedback" unless the teacher asks otherwise, and quiz.attempts: 0 (unlimited)
+- only when the teacher asks for levels (Bloom: remember, understand, apply, analyse, evaluate, create): agree first a table of the questions with their level, no level above the objective they check, at least two questions per level; a level rises by the task, not by harder words: apply and analyse need a case the course did not solve, evaluate and create an essay that the teacher grades; order the slots from the lowest level to the highest, without shufflequestions, and start the name of each question with its level ("3 Apply - ..."), which students do not see in the quiz; to read the success by level later: plan competency_evidence_from_quiz
 
 Steps:
 

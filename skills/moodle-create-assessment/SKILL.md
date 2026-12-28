@@ -35,6 +35,10 @@ The rule of every plan, as the server states it:
 - [Write a quiz from the material of the course](references/quiz_from_course_material.md) (`quiz_from_course_material`, risk medium): Read the material of the course, write questions on it (the agent writes them: the plugin calls no AI), and put them into a new quiz kept hidden as a draft, which the teacher reviews before it is shown.
 - [Schedule a spaced retrieval series](references/spaced_retrieval_series.md) (`spaced_retrieval_series`, risk medium): After a session, create a series of short recall quizzes at D+1, D+3, D+7 and D+21 (or the intervals the teacher gives), each drawn at random from the same category of questions, formative, opened on its date and only once the activity of the session is completed, after one agreement of the teacher on the category, the count and the dates.
 
+## Lay out the texts
+
+Before writing the HTML of a page, a text area, a description, a chapter, a lesson page or a question, use the agent skill moodle-design-content when it is installed: blocks that Moodle keeps and that hold on a phone, and what breaks.
+
 ## Finish: verify with session_check
 
 Call `session_check {}` at the end of every task, even a read-only one, and report what it lists.

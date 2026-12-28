@@ -16,6 +16,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 - the map: question_competency_map_get {cmid} shows the questions of the quiz with their competencies and those without; propose a competency for each question from its text (quiz_question_list {cmid}), the teacher agrees the table, then question_competency_map_set {courseid, idnumber, questionids} once per competency; a competency not linked to the course is linked first (course_competency_add), only when the teacher asks
 - the results: quiz_competency_evidence_get {cmid, threshold} page by page; a competency with fewer than two questions proves little: say so; pending counts the essays still to grade (they are left out)
+- the success by level of Bloom takes the same path and stops at the reading: the levels are competencies of a framework that an administrator created in Moodle, linked to the course; question_competency_map_set once per level, then quiz_competency_evidence_get: fraction is the success of a student at a level, and for the class add up marks and max over every page; quote the number of questions of each level. Without such a framework: quiz_statistics_get {cmid} gives the facility of each question, to average by the level written in its name (the class only, no student)
 - the threshold is the teacher's choice (0.6 for 60 %); show the counts of user_competency_evidence_bulk_add {cmid, threshold, dry_run: true}: to add, already there, below the threshold, waiting for a grade
 - the write: the same call without dry_run once the teacher agreed the counts; a second run adds nothing
 - !never a rating: each evidence only logs the marks and the link of the attempt; the teacher rates the competency (user_competency_grade_set), on their own decision
@@ -24,7 +25,7 @@ Steps:
 
 1. Read first (pre): `course_get`, `activity_list`, `course_competencies_list`, `quiz_question_list`
 2. Write (run): `question_competency_map_get`, `question_competency_map_set`, `quiz_competency_evidence_get`, `user_competency_evidence_bulk_add?dry_run`, `user_competency_evidence_bulk_add`
-3. When needed (opt): `course_competency_add?missing_competency`, `competency_framework_competencies_list?find_competency`, `quiz_attempts_needing_grading_list?pending`, `user_competency_grade_set?teacher_rates`, `undo?take_back`
+3. When needed (opt): `course_competency_add?missing_competency`, `competency_framework_competencies_list?find_competency`, `quiz_attempts_needing_grading_list?pending`, `quiz_statistics_get?no_framework`, `user_competency_grade_set?teacher_rates`, `undo?take_back`
 4. Prove the result (check): `question_competency_map_get`, `quiz_competency_evidence_get`, `user_competency_get?one_student`
 5. Close with `session_check`.
 

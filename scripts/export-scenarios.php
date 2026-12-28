@@ -55,7 +55,8 @@ foreach ($parts as $file) {
     $defs += $class::all();
 }
 
-// Families: one per published skill, read from skills/<name>/SKILL.md.
+// Families: one per published skill, read from skills/<name>/SKILL.md, except the skills that carry no scenario.
+$withoutscenario = ['moodle-design-content'];
 $families = [];
 foreach (glob($root . '/skills/*/SKILL.md') as $skillfile) {
     $text = file_get_contents($skillfile);
@@ -63,6 +64,9 @@ foreach (glob($root . '/skills/*/SKILL.md') as $skillfile) {
         continue;
     }
     $name = preg_match('/^name:\s*["\']?([a-z0-9-]+)/m', $m[1], $n) ? $n[1] : basename(dirname($skillfile));
+    if (in_array($name, $withoutscenario, true)) {
+        continue;
+    }
     // Each scenario of a skill is a line "- [<title>](references/<file>) (`<slug>`, ...)" of its list of scenarios, or a
     // heading "## <title> (`<slug>`)" in a skill without reference files.
     $pattern = '/^(?:- \[[^\]]+\]\(references\/[^)]+\) \(`([a-z0-9_]+)`|## .*\(`([a-z0-9_]+)`\)\s*$)/m';

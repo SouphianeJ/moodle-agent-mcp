@@ -32,6 +32,10 @@
     "Publier un paquet SCORM",
     "Publier un paquet SCORM comme activité d'un cours, puis vérifier ses réglages."
   ],
+  "sequence_design": [
+    "Concevoir une séquence, ou rééquilibrer une section",
+    "Répartir lecture, recherche, débat, entraînement, travail à plusieurs et production personnelle entre les activités d'une ou de plusieurs sections."
+  ],
   "wiki_authoring": [
     "Écrire dans un wiki",
     "Créer une page de wiki ou en enregistrer une nouvelle version sans écraser celle d'un autre."
@@ -247,6 +251,10 @@
   "quiz_misconception_remediation": [
     "Remédier à une idée fausse",
     "Après un quiz, créer une courte activité sur la mauvaise réponse la plus choisie, l'ouvrir aux seuls étudiants concernés, dans un groupe au nom neutre, et les y inviter par un message."
+  ],
+  "competency_evidence_from_game": [
+    "Tirer d'un jeu SCORM des preuves de compétences",
+    "Lire les points de chaque étudiant par compétence dans sa dernière partie et le niveau de la classe, puis consigner une preuve à partir d'un seuil convenu ; l'enseignant évalue les compétences."
   ],
   "competency_evidence_from_quiz": [
     "Tirer d'un quiz des preuves de compétences",

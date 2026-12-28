@@ -31,6 +31,7 @@ Steps:
 Guards, before any write:
 
 - personal data: report findings to the teacher only; students by number, never contact them from here
+- never add on your own who failed several questions or is in several lists (no name, no count): the list of one wrong answer misses the students who failed otherwise; only when the teacher asks, compute it from every wrong answer of each question (py_run when the site offers it), never by eye
 - read-only: no writes without an explicit request
 - questions are paged (page, perpage): a first page of 20 to 50, the next ones (has_more) only to analyse every question; the review of one attempt (compact) comes last
 - the first reading of the statistics makes Moodle write its statistics cache, as opening the page does

@@ -27,13 +27,14 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - a branching story has real branches: at least 2 choices whose options lead to different scenes (suite), not only gauges that pick the ending (examples.recit of scorm_game_schema_get shows it)
 - a figure of the lesson that no diagram model nor illustration shows (a circuit, a cell, a body set by its joints): drawing_schema_get, drawing_check until it is valid, then copy the drawing as it is into the dessin {titre, alt, figure} of a scene; scorm_game_build checks it again with its path in the game
 - a game in competition (meta.competition): in Moodle, each learner sees their own rank and points ("Tu es 3e sur 24 · 37 pts") and those of their group, never a name nor a score of another learner, and the ranking of the groups by name; portee "jeu" ranks the score of the game, "scenes" also the scenes with points marked competition true; off Moodle the game plays without it; a game in competition built before version 2.9.0 shows no ranking until scorm_game_build builds it again
+- when the course has competencies (course_competencies_list), propose the one that each scene with points measures (competence, its idnumber): the plan competency_evidence_from_game then reads the results by competency and writes the evidence, never a rating
 - to design a game with the teacher (what to ask, which way, what the checks miss, short examples by sector), use the agent skill moodle-create-game when it is installed
 
 Steps:
 
 1. Read first (pre): `course_get`, `course_sections_list`, `scorm_game_schema_get?engine_genre`
 2. Write (run): `scorm_game_build?engine_genre`, `scorm_package_build?other_genre`, `activity_create`
-3. When needed (opt): `scorm_package_get?fix_package`, `scorm_package_replace?fix_package`, `activity_update?settings`, `scorm_attempt_get?check_attempt`, `drawing_schema_get?figure`, `drawing_check?figure`
+3. When needed (opt): `scorm_package_get?fix_package`, `scorm_package_replace?fix_package`, `activity_update?settings`, `scorm_attempt_get?check_attempt`, `drawing_schema_get?figure`, `drawing_check?figure`, `course_competencies_list?competencies`
 4. Prove the result (check): `scorm_get`
 5. Close with `session_check`.
 

@@ -27,6 +27,7 @@ The rule of every plan, as the server states it:
 ## Scenarios
 
 - [Full course build](references/course_full_build.md) (`course_full_build`, risk medium): Build a complete course skeleton (sections, intro labels, resources, activities, final quiz) or extend a single section.
+- [Design a teaching sequence, or rebalance a section](references/sequence_design.md) (`sequence_design`, risk medium): Design a teaching sequence of one or more sections, or rebalance an existing section, so that the learners do more than read: spread six learning types (acquisition, inquiry, discussion, practice, collaboration, production) over real activities that serve the objectives.
 - [Course resources](references/resource_pack_publish.md) (`resource_pack_publish`, risk medium): Stage files and attach them to the right course section as visible resources.
 - [Lesson building](references/lesson_build.md) (`lesson_build`, risk medium): Build a lesson: create the lesson activity, then its content pages and question pages, and wire the jumps between them.
 - [Fill a glossary](references/glossary_populate.md) (`glossary_populate`, risk medium): Fill a glossary: create its categories, add the entries (concept, definition, aliases, categories) and approve those that wait for approval.
@@ -36,6 +37,10 @@ The rule of every plan, as the server states it:
 - [Create a SCORM module or a game](references/scorm_build.md) (`scorm_build`, risk low): Create a SCORM module or a game from scratch: have the server build and check the .zip, from the JSON of a game that its engine plays or from the files of the package, create the SCORM activity from it, then check it in Moodle.
 - [Create an H5P activity](references/h5p_create.md) (`h5p_create`, risk low): Create an H5P activity: from the content of an H5P type written as its parameters, or from an .h5p file, then read it back.
 - [Turn a chapter into a revision escape game](references/revision_escape_game.md) (`revision_escape_game`, risk medium): Turn a chapter into a revision escape game: pick questions of the course (and terms of its glossary for the hints), write the JSON of a game of the engine whose every riddle is one of these questions copied with its right answer, have scorm_game_build check and build it, create the graded SCORM activity hidden, and show it once the teacher has played it.
+
+## Lay out the texts
+
+Before writing the HTML of a page, a text area, a description, a chapter, a lesson page or a question, use the agent skill moodle-design-content when it is installed: blocks that Moodle keeps and that hold on a phone, and what breaks.
 
 ## Finish: verify with session_check
 

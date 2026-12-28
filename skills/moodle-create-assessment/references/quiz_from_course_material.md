@@ -19,6 +19,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - the questions: written by the agent from these sources only, each with its source (activity, chapter), a feedback on each answer, and no two questions on the same point; shown to the teacher before writing
 - the draft: quiz_create_with_questions {courseid, section, quiz, questions} with quiz.visible: 0, so that no student sees it; quiz.review_preset and quiz.preferredbehaviour as the teacher wants it
 - publication is a separate step: activity_visibility_set {cmid, visible: 1} only after the teacher read the quiz (quiz_question_list {cmid})
+- only when the teacher asks for levels (Bloom: remember, understand, apply, analyse, evaluate, create): agree first a table of the questions with their level, no level above the objective they check, at least two questions per level; a level rises by the task, not by harder words: apply and analyse need a case the course did not solve, evaluate and create an essay that the teacher grades; order the slots from the lowest level to the highest, without shufflequestions, and start the name of each question with its level ("3 Apply - ..."), which students do not see in the quiz; to read the success by level later: plan competency_evidence_from_quiz
 
 Steps:
 

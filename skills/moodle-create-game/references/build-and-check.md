@@ -17,6 +17,9 @@ Every point below is a defect seen in real games built by agents, or what avoide
   exclusive branches need no correction factor (`quiz * 11 / 6` was published), and every path to an ending needs one. Check in `checks.scores` (or `checks.simulation`) that the best path
   reaches the pass mark, that the bad ending does not reach it with a perfect quiz, and that the good one does not pass with
   every question wrong.
+- **Competencies**: `competence` on a scene with points holds the idnumber of one competency linked to the course
+  (`course_competencies_list`); the build refuses one that the course does not have. Two scenes at least for a competency:
+  one alone proves little. `checks.competencies` lists the scenes and the points of each.
 - **Effects at the scale asked**: if the teacher asked for +40, an option gives +40. Name each gauge for what it measures;
   give it a short label `court` (12 characters) for the top bar of a phone; two gauges and a long title fill three lines.
 - **Measures and sport**: show what the learner reads with an instrument of `values`, never in the text or the
