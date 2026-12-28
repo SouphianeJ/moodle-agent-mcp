@@ -1,4 +1,5 @@
 import type { PageKey } from '@/lib/i18n';
+import type { MeasuredText } from './measured';
 
 /**
  * The text of the site, one object per language. Inline markup in strings: `code` and **bold** (see components/Rich).
@@ -104,16 +105,14 @@ export type Dict = {
     trustCta: string;
     /** What the last versions added: three cards, then folded, one short line each, the current version and the one before. */
     news: { title: string; top: { title: string; text: string; cta: string; page: PageKey; hash?: string }[]; moreTitle: string; itemsTitle: string; items: string[]; beforeTitle: string; before: string[] };
-    /** The measured figures: the `{...}` are filled in from the measured examples and the study (lib/figures.ts). */
+    /** The measured figures: the `{...}` are filled in from the bench and the study (lib/figures.ts). */
     proofs: {
       title: string;
       lead: string;
-      courses: string;
-      reminders: string;
-      successes: string;
-      leaks: string;
-      measuredSource: string;
-      studySource: string;
+      items: { id: MeasuredText['id']; title: string; text: string }[];
+      runsSource: string;
+      /** Source of the questions: answers that wrote nothing, explanations fully right. */
+      answersSource: string;
       limit: string;
       studyCta: string;
     };

@@ -1,21 +1,20 @@
 import Link from 'next/link';
 import { getDict } from '@/lib/dict';
-import { homeFigures } from '@/lib/figures';
+import { fill, homeFigures } from '@/lib/figures';
 import { href, type Locale } from '@/lib/i18n';
 import { Arrow } from './Icons';
 
-/** Four measured figures, each linked to its source, and what they do not prove. The numbers come from lib/figures.ts. */
+/** Four measured results, each linked to its source, and what they do not prove. The numbers come from lib/figures.ts. */
 export function Proofs({ lang }: { lang: Locale }) {
   const home = getDict(lang).home;
   const t = home.proofs;
   const f = homeFigures(lang);
-  const fill = (s: string, values: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(values[k]));
-  const items = [
-    { figure: f.courses.n, label: t.courses, source: fill(t.measuredSource, { wins: f.courses.wins, plugin: f.measuredPlugin }), to: href(lang, 'examples', 'm-mockup') },
-    { figure: f.reminders.n, label: fill(t.reminders, { n: f.reminders.n }), source: fill(t.measuredSource, { wins: f.reminders.wins, plugin: f.measuredPlugin }), to: href(lang, 'examples', 'm-remind') },
-    { figure: `${f.best.min} / ${f.best.runs}`, label: t.successes, source: fill(t.studySource, { plugin: f.studyPlugin }), to: href(lang, 'study', 'resultats') },
-    { figure: `${f.leaks.n} / ${f.leaks.runs}`, label: t.leaks, source: fill(t.studySource, { plugin: f.studyPlugin }), to: href(lang, 'study', 'pseudonymisation-fuites-d-identite') },
-  ];
+  const items = t.items.map((p) => ({
+    title: fill(p.title, f.bench),
+    text: fill(p.text, f.bench),
+    source: fill(p.id === 'm-howto' ? t.answersSource : t.runsSource, { ...f.bench, wins: f.wins(p.id) }),
+    to: href(lang, 'examples', p.id),
+  }));
   return (
     <section className="section" aria-labelledby="proofs">
       <div className="container">
@@ -25,15 +24,15 @@ export function Proofs({ lang }: { lang: Locale }) {
         </div>
         <ul className="proofs">
           {items.map((p) => (
-            <li key={p.label}>
-              <strong>{p.figure}</strong>
-              <span>{p.label}</span>
+            <li key={p.to}>
+              <strong>{p.title}</strong>
+              <span>{p.text}</span>
               <Link href={p.to}>{p.source}</Link>
             </li>
           ))}
         </ul>
         <p className="proofs-limit">
-          {fill(t.limit, { runs: f.haiku.runs, haikuMin: f.haiku.min, haikuMax: f.haiku.max, smallMin: f.small.min, smallMax: f.small.max })}
+          {fill(t.limit, { plugin: f.studyPlugin, runs: f.haiku.runs, haikuMin: f.haiku.min, haikuMax: f.haiku.max, smallMin: f.small.min, smallMax: f.small.max })}
         </p>
         <div className="actions">
           <Link className="btn btn-ghost" href={href(lang, 'study')}>

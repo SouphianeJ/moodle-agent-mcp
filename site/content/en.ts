@@ -231,14 +231,32 @@ const en: Dict = {
     proofs: {
       title: 'What we measured',
       lead: 'Teacher requests on a test Moodle with fictitious students. The result is read in Moodle, not in the assistant’s own account.',
-      courses: 'courses created from a template, with a cohort of 30 students enrolled and split into groups in two of them',
-      reminders: 'reminders sent to the {n} students who had not handed in their assignment, and to nobody else',
-      successes: 'successes for Sonnet 5.5, and as many for Opus 5.5, on 20 requests repeated three times',
-      leaks: 'runs where the assistant received a student’s name without approval, with pseudonymisation on',
-      measuredSource: 'Claude Sonnet, {wins} successful runs, plugin {plugin}',
-      studySource: 'Study, plugin {plugin}',
+      items: [
+        {
+          id: 'm-remind',
+          title: '{messages} personal reminders',
+          text: 'Each late student got their own message, with their first name, the due date and their previous grade, after one or two approval clicks.',
+        },
+        {
+          id: 'm-enrol',
+          title: '{grouped} students, {groups} groups',
+          text: 'One list pasted in the chat: everyone enrolled and split into {groups} groups of {pergroup}, with no change to anyone else in the course.',
+        },
+        {
+          id: 'm-year',
+          title: '{courses} courses ready for the new year',
+          text: 'Eight courses copied for the new year in one request: {activities} activities, {dates} dates shifted, no student data copied.',
+        },
+        {
+          id: 'm-howto',
+          title: '“How do I…?”: nothing is changed without your say-so',
+          text: 'Ask a question and the assistant explains, then offers to do it; it changes nothing in Moodle until you say yes.',
+        },
+      ],
+      runsSource: '{model}, {wins} successful runs, plugin {plugin}',
+      answersSource: '{model}, {wins} answers with nothing written, {exact}/{answers} explanations fully right, plugin {plugin}',
       limit:
-        'Models are not equal: on the same 20 requests, Haiku 4.5 succeeds {haikuMin} to {haikuMax} times out of {runs} depending on the settings, Mistral small {smallMin} to {smallMax} times. Always review the result in Moodle.',
+        'Three runs per request do not guarantee success every time, and models are not equal: in our study (plugin {plugin}), on 20 other requests, Haiku 4.5 succeeds {haikuMin} to {haikuMax} times out of {runs} depending on the settings, Mistral small {smallMin} to {smallMax} times. Always review the result in Moodle.',
       studyCta: 'Read the study',
     },
     testsCta: 'See the model tests',
@@ -293,7 +311,7 @@ const en: Dict = {
   examples: {
     title: 'Example requests',
     lead:
-      "Create courses and quizzes, analyse answers, follow a class, send reminders: first, four requests run and measured on a test Moodle. Then fourteen requests from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
+      "First, four examples run and measured on a test Moodle: reminders, enrolments and groups, courses for the new year, “how do I…?” questions. Then fourteen requests to create courses and quizzes, analyse answers, follow a class or send reminders, from teachers, training managers and administrators, with the assistant's typical answer: each follows the steps and safeguards of a plugin scenario.",
     disclaimer:
       'Illustrative examples: courses, people and figures are made up. Real answers depend on your site, your rights and your assistant.',
     request: 'Request',

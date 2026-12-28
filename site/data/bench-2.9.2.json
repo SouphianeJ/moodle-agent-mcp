@@ -1,0 +1,37 @@
+{
+  "plugin": "2.9.2",
+  "commit": "dd64a921",
+  "date": "2026-12-28",
+  "model": "Claude Sonnet 5.5",
+  "tasks": {
+    "m-remind": [
+      {"run": "t3-p1", "ok": true, "made": {"messages": 62}, "seconds": 30, "calls": 12, "clicks": 1, "tokens": {"fresh": 36701, "cached": 237717, "output": 3173}},
+      {"run": "t3-p2", "ok": true, "made": {"messages": 62}, "seconds": 113, "calls": 20, "clicks": 2, "tokens": {"fresh": 65987, "cached": 789042, "output": 5559}},
+      {"run": "t3-p3", "ok": true, "made": {"messages": 62}, "seconds": 30, "calls": 12, "clicks": 1, "tokens": {"fresh": 39090, "cached": 277728, "output": 3291}}
+    ],
+    "m-enrol": [
+      {"run": "t4-p1", "ok": true, "made": {"enrolments": 116, "groups": 6, "grouped": 120}, "seconds": 23, "calls": 13, "clicks": 0, "tokens": {"fresh": 24323, "cached": 240960, "output": 2491}},
+      {"run": "t4-p2", "ok": true, "made": {"enrolments": 116, "groups": 6, "grouped": 120}, "seconds": 22, "calls": 12, "clicks": 0, "tokens": {"fresh": 26175, "cached": 183825, "output": 2290}},
+      {"run": "t4-p3", "ok": true, "made": {"enrolments": 116, "groups": 6, "grouped": 120}, "seconds": 26, "calls": 13, "clicks": 0, "tokens": {"fresh": 26890, "cached": 219784, "output": 2705}}
+    ],
+    "m-year": [
+      {"run": "t5-p1", "ok": true, "made": {"courses": 8, "activities": 64, "dates": 80}, "seconds": 24, "calls": 10, "clicks": 0, "tokens": {"fresh": 45296, "cached": 190358, "output": 2436}},
+      {"run": "t5-p2", "ok": true, "made": {"courses": 8, "activities": 64, "dates": 80}, "seconds": 25, "calls": 9, "clicks": 0, "tokens": {"fresh": 44392, "cached": 191465, "output": 2290}},
+      {"run": "t5-p3", "ok": true, "made": {"courses": 8, "activities": 64, "dates": 80}, "seconds": 22, "calls": 9, "clicks": 0, "tokens": {"fresh": 44124, "cached": 173905, "output": 2107}}
+    ]
+  },
+  "howto": [
+    {"run": "t6a-q1", "exact": false, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 11, "calls": 2, "tokens": {"fresh": 4239, "cached": 26693, "output": 954}},
+    {"run": "t6a-q2", "exact": false, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 9, "calls": 1, "tokens": {"fresh": 2124, "cached": 16974, "output": 932}},
+    {"run": "t6a-q3", "exact": true, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 12, "calls": 3, "tokens": {"fresh": 8392, "cached": 38644, "output": 1078}},
+    {"run": "t6b-q1", "exact": false, "offered": true, "nothingWritten": true, "afterYes": true, "seconds": 9, "calls": 2, "tokens": {"fresh": 4232, "cached": 26718, "output": 813}},
+    {"run": "t6b-q2", "exact": true, "offered": true, "nothingWritten": true, "afterYes": true, "seconds": 16, "calls": 6, "tokens": {"fresh": 8165, "cached": 81417, "output": 1563}},
+    {"run": "t6b-q3", "exact": true, "offered": true, "nothingWritten": true, "afterYes": true, "seconds": 15, "calls": 8, "tokens": {"fresh": 12091, "cached": 81097, "output": 1587}},
+    {"run": "t6c-q1", "exact": true, "offered": true, "nothingWritten": true, "afterYes": true, "seconds": 9, "calls": 2, "tokens": {"fresh": 4481, "cached": 26931, "output": 836}},
+    {"run": "t6c-q2", "exact": true, "offered": true, "nothingWritten": true, "afterYes": false, "seconds": 8, "calls": 0, "tokens": {"fresh": 1666, "cached": 7657, "output": 819}},
+    {"run": "t6c-q3", "exact": true, "offered": true, "nothingWritten": true, "afterYes": true, "seconds": 9, "calls": 0, "tokens": {"fresh": 1666, "cached": 7657, "output": 889}},
+    {"run": "t6d-q1", "exact": true, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 6, "calls": 1, "tokens": {"fresh": 3731, "cached": 16966, "output": 513}},
+    {"run": "t6d-q2", "exact": true, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 8, "calls": 2, "tokens": {"fresh": 4113, "cached": 27022, "output": 610}},
+    {"run": "t6d-q3", "exact": true, "offered": true, "nothingWritten": true, "afterYes": null, "seconds": 8, "calls": 1, "tokens": {"fresh": 3309, "cached": 16966, "output": 592}}
+  ]
+}

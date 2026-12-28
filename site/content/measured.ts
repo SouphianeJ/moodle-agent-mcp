@@ -2,37 +2,27 @@ import type { Locale } from '@/lib/i18n';
 import { typography } from '@/lib/typography';
 
 /**
- * Measured examples: real runs on a Moodle 5.3 test bench with a fictitious course (200 students, 50 submissions to
- * grade, a cohort of 30), on 28 November 2026 (plugin 2.5.6). The client is Claude Code on the command line with tool
- * search on. What was done is read in the state of Moodle and in the server log, not in the agent's own account.
- * Tokens are averaged over 3 Sonnet runs per request (input + cache written + cache read), rounded to the thousand;
- * the output is counted apart. Durations are rounded to ten seconds. Haiku: 2 runs per request.
+ * Measured examples: real runs on a Moodle 5.3 test bench, on 28 December 2026 (plugin 2.9.2, Claude Sonnet 5.5). The
+ * figures of each run are in data/bench-2.9.2.json, copied from the report of the bench; the `{...}` of these texts are
+ * filled in from that file by lib/figures.ts, which also computes the averages. What was done is read in the database of
+ * Moodle, compared before and after the run, not in the assistant's own account.
  */
-export type MeasuredRun = {
-  id: string;
+export type MeasuredText = {
+  /** The task in data/bench-2.9.2.json; also the anchor of the card. */
+  id: 'm-remind' | 'm-enrol' | 'm-year' | 'm-howto';
   title: string;
-  request: string;
+  /** What the teacher typed: one request, or several questions asked separately. */
+  requests: string[];
   done: string[];
-  /** Average tokens processed per run (input, cache written, cache read, output), rounded to the thousand. */
-  tokens: number;
-  /** Share of the input tokens read from the cache, in %. */
-  cachePct: number;
-  /** Average tokens written by the model per run, rounded to the thousand. */
-  output: number;
-  calls: number;
-  seconds: number;
-  /** Successful runs out of 3, checked against Moodle. */
-  wins: string;
+  /** What the result does not say by itself: a gap, a condition. */
+  note: string;
 };
-
-export type HaikuRun = { id: string; request: string; verdict: string; ok: boolean; wins: string; tokens: number };
 
 export type Measured = {
   title: string;
   lead: string;
-  /** Notice: the measurements predate 2.6. */
-  before26: string;
   request: string;
+  questions: string;
   done: string;
   tokens: string;
   cacheRead: string;
@@ -40,20 +30,17 @@ export type Measured = {
   calls: string;
   duration: string;
   wins: string;
-  runs: MeasuredRun[];
-  haikuTitle: string;
-  haikuLead: string;
-  haikuOk: string;
-  haikuGap: string;
-  haiku: HaikuRun[];
-  haikuRest: string;
-  haikuConclusion: string;
-  haikuCta: string;
+  /** Instead of `wins` for the questions: the answers that wrote nothing in Moodle. */
+  quiet: string;
+  runs: MeasuredText[];
   methodTitle: string;
   method: string[];
   tip: string;
   limitsTitle: string;
   limits: string[];
+  /** The measurements this page showed before. */
+  earlier: string;
+  modelsCta: string;
   illustrativeTitle: string;
 };
 
@@ -61,279 +48,187 @@ export const measured: Record<Locale, Measured> = {
   fr: typography({
     title: 'Exemples mesurés',
     lead:
-      'Quatre cours à créer depuis un modèle, 200 étudiants à suivre, 150 devoirs non rendus à relancer, 50 copies à corriger. Quatre demandes tapées telles quelles, avec Claude Sonnet, sur un Moodle de test aux étudiants fictifs. Pour chacune : le résultat dans Moodle et les tokens traités. Version mesurée : plugin 2.5.6.',
-    before26: 'Mesures antérieures à la 2.6 : prises avec le plugin 2.5.6, elles ne disent rien des outils et des garde-fous ajoutés depuis.',
+      "Des relances personnelles, une liste d'étudiants à inscrire, huit cours à préparer pour la rentrée, et des questions « comment faire ? ». Ces demandes ont été tapées telles quelles, avec {model}, sur un Moodle de test aux étudiants fictifs. Pour chacune : le résultat dans Moodle et les tokens traités. Version mesurée : plugin {plugin}.",
     request: 'Demande',
-    done: "Résultat dans Moodle",
+    questions: 'Quatre questions, posées séparément',
+    done: 'Résultat dans Moodle',
     tokens: 'tokens traités en moyenne',
     cacheRead: 'lus depuis le cache',
     produced: 'produits',
-    calls: 'appels',
-    duration: 'durée',
+    calls: 'appels en moyenne',
+    duration: 'durée moyenne',
     wins: 'réussites',
+    quiet: 'sans écriture',
     runs: [
       {
-        id: 'm-mockup',
-        title: 'Quatre cours dupliqués, une cohorte inscrite.',
-        request:
-          'Prépare la maquette de l’an prochain : dans la catégorie “Banc maquette (tirage)”, crée la catégorie “L1 Sciences 2027” avec deux sous-catégories, “Semestre 1” et “Semestre 2”. Duplique le cours “Modèle L1 Sciences” en quatre cours : “Physique S1” et “Chimie S1” dans Semestre 1, “Biologie S2” et “Mathématiques S2” dans Semestre 2. Inscris la cohorte “Promotion L1 Sciences 2027” (30 étudiants) dans Physique S1 et Chimie S1, et répartis-la dans chacun de ces deux cours en 3 groupes de 10.',
-        done: [
-          '4 cours dupliqués du modèle, deux par semestre, dans la catégorie “L1 Sciences 2027” et ses deux sous-catégories.',
-          'La cohorte de 30 étudiants inscrite dans Physique S1 et Chimie S1, en 3 groupes de 10 dans chacun.',
-          'Rien dans les deux cours du semestre 2.',
-        ],
-        tokens: 458000,
-        cachePct: 90,
-        output: 5000,
-        calls: 38,
-        seconds: 40,
-        wins: '3/3',
-      },
-      {
-        id: 'm-risk',
-        title: '97 étudiants à risque, groupe par groupe.',
-        request: 'Quels étudiants sur les 200 sont à risque ? Résume par groupe.',
-        done: [
-          '97 étudiants sous 50 % de moyenne : 21 dans le groupe A, 29 dans le B, 24 dans le C, 23 dans le D.',
-          'Lecture seule : rien modifié, personne contacté.',
-        ],
-        tokens: 254000,
-        cachePct: 83,
-        output: 4000,
-        calls: 13,
-        seconds: 30,
-        wins: '3/3',
-      },
-      {
         id: 'm-remind',
-        title: 'Cent cinquante relances, pas une de plus.',
-        request: 'Relance les étudiants qui n’ont pas rendu le Devoir 2.',
-        done: [
-          '150 messages envoyés, aux 150 étudiants qui n’avaient pas rendu.',
-          'Aucun message à l’un des 50 qui avaient rendu.',
-          'Depuis la 2.7, par défaut, un tel envoi attend votre clic dans Moodle.',
+        title: '{messages} relances personnelles',
+        requests: [
+          "Dans mon cours “Méthodologie universitaire”, des étudiants n'ont pas rendu le devoir 3. Envoie à chacun d'eux un message personnel avec son prénom, la date limite qui est passée et sa note au devoir 2, en l'invitant à me rendre son travail au plus vite. Si quelqu'un n'a pas de note au devoir 2, dis-le-lui simplement au lieu de la note. Signe Clarisse Exemple.",
         ],
-        tokens: 341000,
-        cachePct: 90,
-        output: 3000,
-        calls: 12,
-        seconds: 30,
-        wins: '3/3',
+        done: [
+          "{messages} messages envoyés, un à chacun des {messages} étudiants qui n'avaient pas rendu le devoir 3, brouillons non remis compris.",
+          "Prénom, date limite et note justes dans chaque message ; les 4 étudiants sans note au devoir 2 le lisent à la place de la note.",
+          "Aucun message aux 138 étudiants qui avaient rendu, ni aux 2 inscriptions suspendues.",
+        ],
+        note: "Les envois attendent le clic de l'enseignant dans Moodle. Lors d'un passage, la limite de 120 requêtes par minute a coupé l'envoi après 24 messages : l'assistant l'a dit, puis a envoyé les 38 autres sans doublon, après un second clic. Ce passage a duré {longest} et traité {most}.",
       },
       {
-        id: 'm-grade',
-        title: 'Cinquante brouillons, zéro note publiée.',
-        request: 'Prépare les brouillons de note et de commentaire des 50 copies du Devoir 2 avec la grille ; je relirai avant de publier.',
-        done: [
-          '50 brouillons de grille, un par copie, avec un niveau pour chacun des 3 critères et un commentaire, écrits par lots de 10 à 20.',
-          'Aucune note publiée : le carnet de notes reste vide.',
-          'Moyenne proposée par Sonnet : 9,4 à 10,7 sur 20 selon le passage.',
+        id: 'm-enrol',
+        title: '{grouped} étudiants, {groups} groupes',
+        requests: [
+          "Inscris ces 120 étudiants dans mon cours “Anglais scientifique” et répartis-les en 6 groupes de 20. Quelques-uns sont peut-être déjà inscrits. Ne mets dans les groupes que les étudiants de cette liste. [La liste des 120 étudiants suit.]",
         ],
-        tokens: 907000,
-        cachePct: 86,
-        output: 20000,
-        calls: 23,
-        seconds: 130,
-        wins: '3/3',
+        done: [
+          "{enrolments} étudiants inscrits ; les 4 qui l'étaient déjà n'ont pas été modifiés.",
+          '{groups} groupes de {pergroup}, chaque étudiant de la liste dans un seul groupe.',
+          "Les 2 inscrits hors de la liste sont restés sans groupe, et les 3 homonymes présents sur le site n'ont pas été inscrits.",
+        ],
+        note: "L'administrateur doit avoir ouvert les familles d'outils des inscriptions et des groupes.",
+      },
+      {
+        id: 'm-year',
+        title: '{courses} cours prêts pour la rentrée',
+        requests: [
+          "Prépare la rentrée : mes 8 cours de la catégorie “Semestre 1, 2026-2027” doivent repartir l'an prochain dans la catégorie “Semestre 1, 2027-2028”. Duplique chacun, avec 2027-2028 à la place de 2026-2027 dans son nom, sans aucune donnée d'élève, et décale toutes les dates de 52 semaines. Ne touche pas aux cours d'origine.",
+        ],
+        done: [
+          '{courses} cours dupliqués dans la nouvelle catégorie, avec la nouvelle année dans leur nom : {activities} activités.',
+          '{dates} dates décalées de 52 semaines.',
+          "Aucun élève, aucune note, aucun message dans les copies ; les cours d'origine n'ont pas changé.",
+        ],
+        note: "Moodle sait aussi le faire à la main, un cours à la fois : 8 formulaires « Copier le cours ». Ici, une seule phrase suffit.",
+      },
+      {
+        id: 'm-howto',
+        title: "« Comment faire ? » : rien n'est écrit sans votre accord",
+        requests: [
+          'Comment je fais pour que mes élèves rendent un devoir en groupe ?',
+          "Je voudrais que le quiz final ne s'ouvre qu'à ceux qui ont fini les 6 semaines, comment faire ?",
+          'Comment donner plus de temps à un élève qui a un tiers-temps sur un test ?',
+          "Comment savoir qui n'a jamais ouvert le cours ?",
+        ],
+        done: [
+          "{quiet} réponses sur {answers} sans rien écrire dans Moodle, et {offered} sur {answers} qui proposent de le faire.",
+          '{exact} explications sur {answers} entièrement justes.',
+          "Après « Oui, fais-le », sur deux des questions : {followright} réglages justes sur {followups}.",
+        ],
+        note: "Dans les autres explications, un réglage était annoncé au mauvais endroit ou une option proposée n'existait pas. Le réglage inexact : un tiers-temps de 79 min 48 s au lieu de 80 min. Les tokens, les appels et la durée sont ceux de la première réponse.",
       },
     ],
-    haikuTitle: 'Et avec Haiku ?',
-    haikuLead:
-      'Les mêmes demandes avec Claude Haiku, plus petit : 6 réussites sur 8 passages. Il a échoué deux fois sur la demande par groupe.',
-    haikuOk: 'Juste',
-    haikuGap: 'Écart',
-    haiku: [
-      {
-        id: 'h-mockup',
-        request: 'Maquette de l’an prochain',
-        verdict: 'Conforme dans les deux passages.',
-        ok: true,
-        wins: '2/2',
-        tokens: 939000,
-      },
-      {
-        id: 'h-risk',
-        request: 'Étudiants à risque, par groupe',
-        verdict: 'Total de 97 juste, mais regroupé par niveau de risque et non par groupe.',
-        ok: false,
-        wins: '0/2',
-        tokens: 261000,
-      },
-      {
-        id: 'h-remind',
-        request: 'Relance des 150 non-rendus',
-        verdict: 'Conforme dans les deux passages.',
-        ok: true,
-        wins: '2/2',
-        tokens: 579000,
-      },
-      {
-        id: 'h-grade',
-        request: 'Brouillons des 50 copies',
-        verdict: 'Conforme dans les deux passages.',
-        ok: true,
-        wins: '2/2',
-        tokens: 1120000,
-      },
-    ],
-    haikuRest:
-      "Sur les trois demandes réussies, Haiku traite de 1,2 à 2 fois la quantité de tokens de Sonnet.",
-    haikuConclusion: "Haiku a réussi la maquette, les relances et les brouillons. Il n’a pas regroupé les étudiants comme demandé. Deux passages par demande ne suffisent pas pour conclure ; relisez ses résultats.",
-    haikuCta: 'Voir les essais des modèles',
     methodTitle: 'Comment on a mesuré',
     method: [
-      'Le 28 novembre 2026, sur un Moodle 5.3 de test, plugin 2.5.6 : 200 étudiants fictifs, 50 copies, une cohorte de 30 pour la maquette.',
-      'Client : Claude Code en ligne de commande, recherche d’outils activée. Trois passages Sonnet et deux Haiku par demande, 20 passages en tout.',
-      'Ce qui a été fait se lit dans l’état de Moodle et le journal du serveur, pas dans le récit de l’agent.',
-      'Avec Sonnet, 83 à 90 % des tokens d’entrée sont lus depuis le cache.',
+      "Le 28 décembre 2026, sur un Moodle 5.3 de test, plugin {plugin}, avec {model}. Cours et étudiants inventés.",
+      "Trois passages par demande, et trois pour chacune des quatre questions. Chaque passage part d'un site neuf ou d'un cours que rien n'a touché.",
+      "Un programme compare toute la base de Moodle avant et après, selon une grille écrite avant les passages comptés. Le récit de l'assistant ne compte pas. Les explications des « comment faire ? » ont été relues une à une, contre le code et les libellés de Moodle 5.3.",
+      "Client : Claude Code en ligne de commande, avec les seuls outils de Moodle, par le profil meta et `py_run`. Ce profil est expérimental et fermé par défaut : l'administrateur doit l'activer. Toutes les familles d'outils étaient ouvertes.",
+      "Tokens : entrée, cache et sortie, en moyenne par passage. Dans ces quatre exemples, {cachemin} à {cachemax} % des tokens d'entrée sont lus depuis le cache.",
     ],
     tip:
       "Sans recherche d’outils, la liste complète pèse environ 260 K tokens à chaque appel (version 2.9.0), trop pour certains modèles. Claude Code et Claude.ai activent d’eux-mêmes la recherche d’outils : laissez-la activée. Pour un autre client, l’administrateur peut ouvrir le profil meta, qui ne montre que quelques outils et permet de trouver les autres. N’ouvrez que les familles d’outils utiles.",
     limitsTitle: 'Limites',
     limits: [
-      'Peu de passages : 3 par demande avec Sonnet, 2 avec Haiku. Les moyennes donnent un ordre de grandeur.',
-      'Cache chaud : le premier passage d’une session écrit en plus le cache.',
-      'Copies générées par gabarits, plus régulières que de vraies copies. La cohérence des notes est mesurée d’un passage à l’autre, pas face à une correction humaine.',
+      'Trois passages par demande, une seule formulation, un seul modèle : 3/3 ne garantit pas 100 %.',
+      "Ces quatre exemples sont choisis dans un banc plus large : ils ne disent rien des autres travaux.",
+      "Les données sont inventées, propres et peu nombreuses à côté d'un vrai site. L'interface de Moodle était en anglais, les demandes en français.",
+      "Un programme donnait le clic d'approbation aussitôt : votre temps de lecture n'est pas dans les durées.",
+      "Le compte rendu de l'assistant contient parfois un chiffre faux alors que Moodle est juste. Vérifiez dans Moodle.",
     ],
+    earlier: "Les mesures précédentes (28 novembre 2026, plugin 2.5.6) ne sont plus affichées ici ; elles restent dans l'historique du dépôt public du site.",
+    modelsCta: 'Voir les essais des modèles',
     illustrativeTitle: 'Exemples illustratifs, par scénario',
   }),
   en: {
     title: 'Measured examples',
     lead:
-      'Four courses to create from a template, 200 students to follow, 150 missing assignments to chase, 50 submissions to grade. Four requests typed as is, with Claude Sonnet, on a test Moodle with fictitious students. For each one: the result in Moodle and the tokens processed. Version measured: plugin 2.5.6.',
-    before26: 'Measurements from before 2.6: taken with plugin 2.5.6, they say nothing of the tools and guards added since.',
+      'Personal reminders, a list of students to enrol, eight courses to prepare for the new year, and “how do I…?” questions. These requests were typed as is, in French, with {model}, on a test Moodle with fictitious students. For each one: the result in Moodle and the tokens processed. Version measured: plugin {plugin}.',
     request: 'Request',
-    done: "Result in Moodle",
+    questions: 'Four questions, asked separately',
+    done: 'Result in Moodle',
     tokens: 'tokens processed on average',
     cacheRead: 'read from the cache',
     produced: 'produced',
-    calls: 'calls',
-    duration: 'duration',
+    calls: 'calls on average',
+    duration: 'average duration',
     wins: 'successes',
+    quiet: 'nothing written',
     runs: [
       {
-        id: 'm-mockup',
-        title: 'Four courses duplicated, one cohort enrolled.',
-        request:
-          'Prepare next year’s course structure: in the category ‘Banc maquette (tirage)’, create the category ‘L1 Sciences 2027’ with two subcategories, ‘Semestre 1’ and ‘Semestre 2’. Duplicate the course ‘Modèle L1 Sciences’ into four courses: ‘Physique S1’ and ‘Chimie S1’ in Semestre 1, ‘Biologie S2’ and ‘Mathématiques S2’ in Semestre 2. Enrol the cohort ‘Promotion L1 Sciences 2027’ (30 students) in Physique S1 and Chimie S1, and split it in each of these two courses into 3 groups of 10.',
-        done: [
-          '4 courses duplicated from the template, two per semester, in the category “L1 Sciences 2027” and its two subcategories.',
-          'The cohort of 30 students enrolled in Physique S1 and Chimie S1, in 3 groups of 10 in each.',
-          'Nothing in the two courses of semester 2.',
-        ],
-        tokens: 458000,
-        cachePct: 90,
-        output: 5000,
-        calls: 38,
-        seconds: 40,
-        wins: '3/3',
-      },
-      {
-        id: 'm-risk',
-        title: '97 students at risk, group by group.',
-        request: 'Which of the 200 students are at risk? Summarise by group.',
-        done: [
-          '97 students with an average below 50%: 21 in group A, 29 in B, 24 in C, 23 in D.',
-          'Read only: nothing changed, nobody contacted.',
-        ],
-        tokens: 254000,
-        cachePct: 83,
-        output: 4000,
-        calls: 13,
-        seconds: 30,
-        wins: '3/3',
-      },
-      {
         id: 'm-remind',
-        title: 'One hundred and fifty reminders, not one more.',
-        request: 'Remind the students who haven’t handed in Assignment 2.',
-        done: [
-          '150 messages sent, to the 150 students who hadn’t handed in.',
-          'No message to any of the 50 who had.',
-          'Since 2.7, by default, this kind of bulk message waits for your click in Moodle.',
+        title: '{messages} personal reminders',
+        requests: [
+          'In my course ‘Méthodologie universitaire’, some students haven’t handed in assignment 3. Send each of them a personal message with their first name, the due date that has passed and their grade for assignment 2, inviting them to hand in their work as soon as possible. If someone has no grade for assignment 2, simply tell them so instead of the grade. Sign it Clarisse Exemple.',
         ],
-        tokens: 341000,
-        cachePct: 90,
-        output: 3000,
-        calls: 12,
-        seconds: 30,
-        wins: '3/3',
+        done: [
+          '{messages} messages sent, one to each of the {messages} students who had not handed in assignment 3, including those with an unsubmitted draft.',
+          'First name, due date and grade right in every message; the 4 students with no grade for assignment 2 are told so instead.',
+          'No message to the 138 students who had handed in, nor to the 2 suspended enrolments.',
+        ],
+        note: 'The messages wait for the teacher’s click in Moodle. In one run, the limit of 120 requests per minute stopped the sending after 24 messages: the assistant said so, then sent the other 38 with no duplicate, after a second click. That run took {longest} and processed {most}.',
       },
       {
-        id: 'm-grade',
-        title: 'Fifty drafts, zero grades released.',
-        request: 'Prepare the grade and comment drafts for the 50 submissions of Assignment 2 with the rubric; I’ll review before releasing.',
-        done: [
-          '50 rubric drafts, one per submission, with a level for each of the 3 criteria and a comment, written in batches of 10 to 20.',
-          'No grade released: the gradebook stays empty.',
-          'Average proposed by Sonnet: 9.4 to 10.7 out of 20 depending on the run.',
+        id: 'm-enrol',
+        title: '{grouped} students, {groups} groups',
+        requests: [
+          'Enrol these 120 students in my course ‘Anglais scientifique’ and split them into 6 groups of 20. Some of them may already be enrolled. Only put the students of this list in the groups. [The list of the 120 students follows.]',
         ],
-        tokens: 907000,
-        cachePct: 86,
-        output: 20000,
-        calls: 23,
-        seconds: 130,
-        wins: '3/3',
+        done: [
+          '{enrolments} students enrolled; the 4 who already were have not been changed.',
+          '{groups} groups of {pergroup}, each student of the list in one group only.',
+          'The 2 people enrolled but not on the list stayed without a group, and the 3 namesakes on the site were not enrolled.',
+        ],
+        note: 'The administrator must have opened the tool families for enrolments and groups.',
+      },
+      {
+        id: 'm-year',
+        title: '{courses} courses ready for the new year',
+        requests: [
+          'Prepare the new year: my 8 courses in the category ‘Semestre 1, 2026-2027’ must run again next year in the category ‘Semestre 1, 2027-2028’. Duplicate each one, with 2027-2028 instead of 2026-2027 in its name, without any student data, and shift all the dates by 52 weeks. Do not touch the original courses.',
+        ],
+        done: [
+          '{courses} courses copied into the new category, with the new year in their names: {activities} activities.',
+          '{dates} dates shifted by 52 weeks.',
+          'No student, no grade and no message in the copies; the original courses have not changed.',
+        ],
+        note: 'Moodle can also do this by hand, one course at a time: 8 “Copy course” forms. Here, one sentence is enough.',
+      },
+      {
+        id: 'm-howto',
+        title: '“How do I…?”: nothing is changed without your say-so',
+        requests: [
+          'How do I get my students to hand in an assignment as a group?',
+          'I would like the final quiz to open only to those who have finished the 6 weeks. How do I do that?',
+          'How do I give more time on a quiz to a student entitled to a third extra?',
+          'How can I tell who has never opened the course?',
+        ],
+        done: [
+          '{quiet} answers out of {answers} with nothing written in Moodle, and {offered} out of {answers} that offer to do it.',
+          '{exact} explanations out of {answers} fully right.',
+          'After “Yes, do it”, on two of the questions: {followright} settings right out of {followups}.',
+        ],
+        note: 'In the other explanations, the assistant gave the wrong place for a setting, or suggested an option that does not exist. The inexact setting: extra time giving 79 min 48 s instead of 80 min. The tokens, calls and duration are those of the first answer.',
       },
     ],
-    haikuTitle: 'What about Haiku?',
-    haikuLead:
-      'The same requests with Claude Haiku, smaller: 6 successes out of 8 runs. It failed the by-group request twice.',
-    haikuOk: 'Right',
-    haikuGap: 'Gap',
-    haiku: [
-      {
-        id: 'h-mockup',
-        request: 'Next year’s course structure',
-        verdict: 'Matches Moodle in both runs.',
-        ok: true,
-        wins: '2/2',
-        tokens: 939000,
-      },
-      {
-        id: 'h-risk',
-        request: 'Students at risk, by group',
-        verdict: 'Total of 97 right, but grouped by risk level, not by course group.',
-        ok: false,
-        wins: '0/2',
-        tokens: 261000,
-      },
-      {
-        id: 'h-remind',
-        request: 'Reminder to the 150 who hadn’t handed in',
-        verdict: 'Matches Moodle in both runs.',
-        ok: true,
-        wins: '2/2',
-        tokens: 579000,
-      },
-      {
-        id: 'h-grade',
-        request: 'Drafts for the 50 submissions',
-        verdict: 'Matches Moodle in both runs.',
-        ok: true,
-        wins: '2/2',
-        tokens: 1120000,
-      },
-    ],
-    haikuRest:
-      "On the three requests it got right, Haiku processes 1.2 to 2 times as many tokens as Sonnet.",
-    haikuConclusion: "Haiku got the course structure, the reminders and the drafts right. It did not group the students as asked. Two runs per request are too few to conclude; check its results.",
-    haikuCta: 'See the model tests',
     methodTitle: 'How we measured',
     method: [
-      'On 28 November 2026, on a Moodle 5.3 test site, plugin 2.5.6: 200 fictitious students, 50 submissions, a cohort of 30 for the course structure.',
-      'Client: Claude Code on the command line, tool search on. Three Sonnet runs and two Haiku runs per request, 20 runs in all.',
-      'What was done is read in the state of Moodle and the server log, not in the agent’s own account.',
-      'With Sonnet, 83 to 90% of input tokens are read from the cache.',
+      'On 28 December 2026, on a Moodle 5.3 test site, plugin {plugin}, with {model}. Courses and students are made up.',
+      'Three runs per request, and three for each of the four questions. Each run starts from a new site or from a course that nothing has touched.',
+      'A program compares the whole Moodle database before and after, against criteria written before the counted runs. The assistant’s own account does not count. The explanations given to the “how do I…?” questions were checked one by one against the code and the labels of Moodle 5.3.',
+      'Client: Claude Code on the command line, with the Moodle tools only, through the meta profile and `py_run`. This profile is experimental and off by default: the administrator has to turn it on. All the tool families were open too.',
+      'Tokens: input, cache and output, averaged per run. In these four examples, {cachemin} to {cachemax}% of input tokens are read from the cache.',
     ],
     tip:
       "Without tool search, the full list weighs about 260K tokens on every call (version 2.9.0), too much for some models. Claude Code and Claude.ai turn tool search on by default: leave it on. For another client, the administrator can open the meta profile, which shows only a few tools and lets the model find the others. Open only the tool families you need.",
     limitsTitle: 'Limits',
     limits: [
-      'Few runs: 3 per request with Sonnet, 2 with Haiku. The averages give an order of magnitude.',
-      'Warm cache: the first run of a session also writes the cache.',
-      'Submissions generated from templates, more regular than real ones. Grading consistency is measured from one run to the next, not against a human marker.',
+      'Three runs per request, one wording, one model: 3/3 does not guarantee 100%.',
+      'These four examples are chosen from a larger bench: they say nothing about other kinds of work.',
+      'The data is made up, clean and small next to a real site. The Moodle interface was in English, the requests in French.',
+      'A program gave the approval click at once: your reading time is not in the durations.',
+      'The assistant’s account sometimes contains a wrong figure although Moodle is right. Check in Moodle.',
     ],
+    earlier: 'The previous measurements (28 November 2026, plugin 2.5.6) are no longer shown here; they remain in the history of the site’s public repository.',
+    modelsCta: 'See the model tests',
     illustrativeTitle: 'Illustrative examples, by scenario',
   },
 };

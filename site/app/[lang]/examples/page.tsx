@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { DemoVideo } from '@/components/DemoVideo';
 import { JsonLd } from '@/components/JsonLd';
 import { examples } from '@/content/examples';
-import { duration, measured, tokens } from '@/content/measured';
+import { duration, tokens } from '@/content/measured';
 import { Arrow, Check, Info, Shield } from '@/components/Icons';
 import { PageHead } from '@/components/PageHead';
 import { Rich } from '@/components/Rich';
 import { getDict } from '@/lib/dict';
+import { measuredExamples } from '@/lib/figures';
 import { asLocale, href } from '@/lib/i18n';
 import { breadcrumb } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/meta';
@@ -24,7 +25,7 @@ export default async function ExamplesPage({ params }: Props) {
   const [open, close] = lang === 'fr' ? ['«\u00a0', '\u00a0»'] : ['“', '”'];
   const colon = lang === 'fr' ? '\u00a0: ' : ': ';
   const percent = lang === 'fr' ? '\u00a0%' : '%';
-  const m = measured[lang];
+  const m = measuredExamples(lang);
   const d = getDict(lang).demos;
   const titles = new Map(scenarioFamilies(lang).flatMap((f) => f.scenarios.map((s) => [s.slug, s.title] as const)));
   return (
@@ -41,21 +42,19 @@ export default async function ExamplesPage({ params }: Props) {
           <div className="section-head">
             <h2 id="mesures">{m.title}</h2>
             <p className="lead">{m.lead}</p>
-            <p className="notice" role="note">
-              <Info />
-              <span>{m.before26}</span>
-            </p>
           </div>
           <div className="grid grid-2 measured">
             {m.runs.map((r) => (
               <article key={r.id} id={r.id} className="card voice measured-card">
                 <h3>{r.title}</h3>
-                <p className="mini-title">{m.request}</p>
-                <blockquote className="quote">
-                  {open}
-                  {r.request}
-                  {close}
-                </blockquote>
+                <p className="mini-title">{r.requests.length > 1 ? m.questions : m.request}</p>
+                {r.requests.map((q) => (
+                  <blockquote key={q} className="quote">
+                    {open}
+                    {q}
+                    {close}
+                  </blockquote>
+                ))}
                 <p className="mini-title">{m.done}</p>
                 <ul className="done">
                   {r.done.map((d) => (
@@ -65,6 +64,7 @@ export default async function ExamplesPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+                <p className="card-muted">{r.note}</p>
                 <dl className="figures">
                   <div>
                     <dt>{m.tokens}</dt>
@@ -79,11 +79,11 @@ export default async function ExamplesPage({ params }: Props) {
                     <dd>{duration(r.seconds)}</dd>
                   </div>
                   <div>
-                    <dt>{m.wins}</dt>
+                    <dt>{r.winsLabel}</dt>
                     <dd>{r.wins}</dd>
                   </div>
                 </dl>
-                <p className="haiku-fig">
+                <p className="measured-fig">
                   {r.cachePct}
                   {percent} {m.cacheRead} · {tokens(r.output, lang)} {m.produced}
                 </p>
@@ -91,41 +91,13 @@ export default async function ExamplesPage({ params }: Props) {
             ))}
           </div>
 
-          <aside className="haiku" aria-labelledby="haiku">
-            <h2 id="haiku">{m.haikuTitle}</h2>
-            <p className="card-muted">{m.haikuLead}</p>
-            <ul className="haiku-list">
-              {m.haiku.map((h) => (
-                <li key={h.id} className={h.ok ? 'ok' : 'gap'}>
-                  <span className={`tag ${h.ok ? 'risk-none' : 'risk-high'}`}>{h.ok ? m.haikuOk : m.haikuGap}</span>
-                  <div>
-                    <p className="haiku-req">
-                      {open}
-                      {h.request}
-                      {close}
-                    </p>
-                    <p className="card-muted">{h.verdict}</p>
-                    <p className="haiku-fig">
-                      {h.wins} {m.wins} · {tokens(h.tokens, lang)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="card-muted">{m.haikuRest}</p>
-            <p>
-              <strong>{m.haikuConclusion}</strong>
-            </p>
-            <Link className="btn btn-ghost" href={href(lang, 'model-tests')}>
-              {m.haikuCta} <Arrow />
-            </Link>
-          </aside>
-
           <div className="method-box">
             <h2>{m.methodTitle}</h2>
             <ul className="prose-list">
               {m.method.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>
+                  <Rich text={x} />
+                </li>
               ))}
             </ul>
             <p className="notice" role="note">
@@ -138,6 +110,10 @@ export default async function ExamplesPage({ params }: Props) {
                 <li key={x}>{x}</li>
               ))}
             </ul>
+            <p className="card-muted">{m.earlier}</p>
+            <Link className="btn btn-ghost" href={href(lang, 'model-tests')}>
+              {m.modelsCta} <Arrow />
+            </Link>
           </div>
         </div>
       </section>

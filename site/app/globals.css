@@ -2259,7 +2259,7 @@ a.voice:focus-visible::before {
   margin: 0 0 18px;
 }
 
-/* Measured examples: request, what was really done, three figures. */
+/* Measured examples: request, what was really done, four figures. */
 .measured-card {
   gap: 4px;
 }
@@ -2339,62 +2339,9 @@ a.voice:focus-visible::before {
   white-space: nowrap;
 }
 
-.haiku {
-  margin-top: 40px;
-  padding: clamp(20px, 4vw, 32px);
-  border-radius: 20px;
-  background: var(--warm-soft);
-  border: 1px solid color-mix(in srgb, var(--warm) 30%, transparent);
-}
-
-.haiku h2 {
-  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
-}
-
-.haiku-list {
-  list-style: none;
-  margin: 18px 0 22px;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.haiku-list li {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 14px 16px;
-  background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid var(--line);
-}
-
-.haiku-list .tag {
-  justify-content: center;
-}
-
-.haiku-list p {
-  margin: 0 0 4px;
-}
-
-.haiku-req {
-  font-weight: 650;
-}
-
-.haiku-fig {
+.measured-fig {
   font-size: 0.84rem;
   color: var(--muted);
-}
-
-@media (max-width: 520px) {
-  .haiku-list li {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .haiku-list .tag {
-    justify-self: start;
-  }
 }
 
 .method-box {
@@ -3251,10 +3198,11 @@ h3 {
   }
 }
 
-/* Home: the measured figures. */
+/* Home: the measured results, two by two. */
 .proofs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3264,22 +3212,22 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 4px 22px;
+  padding: 4px 28px;
   border-left: 2px solid var(--line-strong);
 }
 
-.proofs li:first-child {
+.proofs li:nth-child(odd) {
   padding-left: 0;
   border-left: 0;
 }
 
 .proofs strong {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--accent-text);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .proofs a {
@@ -3295,34 +3243,16 @@ h3 {
   color: var(--ink-2);
 }
 
-@media (max-width: 960px) {
-  .proofs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 0;
-  }
-  .proofs li:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .proofs {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .proofs li,
   .proofs li:nth-child(odd) {
-    display: grid;
-    grid-template-columns: 6.6rem minmax(0, 1fr);
-    gap: 4px 12px;
-    padding: 14px 0;
+    padding: 16px 0;
     border-left: 0;
     border-top: 1px solid var(--line-strong);
-  }
-  .proofs strong {
-    grid-row: span 2;
-    font-size: 1.5rem;
   }
 }
 

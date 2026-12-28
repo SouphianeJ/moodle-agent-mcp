@@ -233,14 +233,32 @@ const fr: Dict = {
     proofs: {
       title: 'Ce que nous avons mesuré',
       lead: "Des demandes d'enseignant sur un Moodle de test aux étudiants fictifs. Le résultat est lu dans Moodle, pas dans le récit de l'assistant.",
-      courses: "cours créés à partir d'un modèle, avec une cohorte de 30 étudiants inscrite et répartie en groupes dans deux d'entre eux",
-      reminders: "relances envoyées aux {n} étudiants qui n'avaient pas rendu leur devoir, et à personne d'autre",
-      successes: 'réussites pour Sonnet 5.5, et autant pour Opus 5.5, sur 20 demandes répétées trois fois',
-      leaks: "passage où l'assistant a reçu le nom d'un étudiant sans accord, pseudonymisation activée",
-      measuredSource: 'Claude Sonnet, {wins} passages réussis, plugin {plugin}',
-      studySource: 'Étude, plugin {plugin}',
+      items: [
+        {
+          id: 'm-remind',
+          title: '{messages} relances personnelles',
+          text: 'Chaque étudiant en retard a reçu son message, avec son prénom, la date limite et sa note au devoir précédent, après un ou deux clics d’approbation.',
+        },
+        {
+          id: 'm-enrol',
+          title: '{grouped} étudiants, {groups} groupes',
+          text: 'Une liste collée dans la conversation : tous inscrits et répartis en {groups} groupes de {pergroup}, sans toucher aux autres inscrits.',
+        },
+        {
+          id: 'm-year',
+          title: '{courses} cours prêts pour la rentrée',
+          text: "Huit cours dupliqués pour la nouvelle année en une demande : {activities} activités, {dates} dates décalées, aucune donnée d'élève copiée.",
+        },
+        {
+          id: 'm-howto',
+          title: "« Comment faire ? » : rien n'est écrit sans votre accord",
+          text: "À une question, l'assistant explique et propose de le faire ; il ne modifie rien dans Moodle tant que vous n'avez pas dit oui.",
+        },
+      ],
+      runsSource: '{model}, {wins} passages réussis, plugin {plugin}',
+      answersSource: '{model}, {wins} réponses sans écriture, {exact}/{answers} explications entièrement justes, plugin {plugin}',
       limit:
-        "Tous les modèles ne se valent pas : sur les mêmes 20 demandes, Haiku 4.5 réussit de {haikuMin} à {haikuMax} fois sur {runs} selon les réglages, Mistral small de {smallMin} à {smallMax}. Relisez toujours le résultat dans Moodle.",
+        "Trois passages par demande ne garantissent pas une réussite à chaque fois, et tous les modèles ne se valent pas : dans notre étude (plugin {plugin}), sur 20 autres demandes, Haiku 4.5 réussit de {haikuMin} à {haikuMax} fois sur {runs} selon les réglages, Mistral small de {smallMin} à {smallMax}. Relisez toujours le résultat dans Moodle.",
       studyCta: "Lire l'étude",
     },
     testsCta: 'Voir les essais des modèles',
@@ -295,7 +313,7 @@ const fr: Dict = {
   examples: {
     title: 'Exemples de demandes',
     lead:
-      "Créer des cours et des QCM, analyser des réponses, suivre une classe, relancer : d’abord quatre demandes passées et mesurées sur un Moodle de test. Puis quatorze demandes d'enseignants, de responsables de formation et d'administrateurs, avec la réponse type de l'assistant : chacune suit les étapes et les garde-fous d'un scénario du plugin.",
+      "D'abord quatre exemples passés et mesurés sur un Moodle de test : relances, inscriptions et groupes, cours de la rentrée, questions « comment faire ? ». Puis quatorze demandes pour créer des cours et des QCM, analyser des réponses, suivre une classe ou relancer, d'enseignants, de responsables de formation et d'administrateurs, avec la réponse type de l'assistant : chacune suit les étapes et les garde-fous d'un scénario du plugin.",
     disclaimer:
       'Exemples illustratifs : les cours, personnes et chiffres sont inventés. Les réponses réelles dépendent de votre site, de vos droits et de votre assistant.',
     request: 'Demande',

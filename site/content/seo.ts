@@ -21,7 +21,7 @@ const fr: Seo = {
   examples: {
     title: "QCM Moodle, cours, jeux : que demander à l'IA ? · MagicMood",
     description:
-      "Créer un quiz Moodle avec l'IA, un cours, un jeu SCORM, analyser un QCM, relancer : quatre demandes mesurées, puis quatorze exemples par métier.",
+      "Quatorze demandes par métier : créer un quiz Moodle avec l'IA, un cours, un jeu SCORM, analyser un QCM. Et quatre exemples mesurés sur un Moodle de test.",
   },
   demos: {
     title: "Créer un cours Moodle avec l'IA : démos vidéo · MagicMood",
@@ -99,7 +99,7 @@ const en: Seo = {
   examples: {
     title: 'Moodle quiz, course, game: what to ask an AI · MagicMood',
     description:
-      'Create a Moodle quiz with AI, a course, a SCORM game, analyse answers, send reminders: four measured requests, then fourteen examples by role.',
+      'Fourteen requests by role: create a Moodle quiz with AI, a course, a SCORM game, analyse answers. And four examples measured on a test Moodle.',
   },
   demos: {
     title: 'Create a Moodle course with AI: video demos · MagicMood',
