@@ -23,7 +23,7 @@ export type Approval = {
 const fr: Approval = {
   title: "L'approbation : vous validez dans Moodle",
   lead:
-    "Par défaut, un message, une annonce, une note visible ou une suppression sans retour attend votre accord dans Moodle. L'assistant prépare le changement, Moodle vous le montre en clair, et il n'est fait que si vous l'approuvez.",
+    "Par défaut, un message, une annonce, une note visible, la suppression d'un cours ou une suppression sans retour attend votre accord dans Moodle. L'assistant prépare le changement, Moodle vous le montre en clair, et il n'est fait que si vous l'approuvez.",
   blocks: [
     {
       id: 'quand',
@@ -31,7 +31,8 @@ const fr: Approval = {
       lead: "Dans le mode par défaut, « jeton et clic », les écritures suivantes attendent votre clic.",
       points: [
         "**Ce qui atteint des personnes pour de bon** : un message personnel, une annonce de cours, des notes que les étudiants voient aussitôt, un badge ou un certificat remis à la main, une demande de nettoyage envoyée aux enseignants, l'acceptation ou le refus d'une demande de cours, des documents remis aux personnes.",
-        "**Les suppressions sans retour** : celles que ni l'annulation du plugin, ni la corbeille de Moodle, ni une sauvegarde prise avant ne ramènent (un compte, une tentative, un message de forum, des notes). Une suppression que l'un des trois reprend n'attend que le jeton d'accord.",
+        "**Les suppressions sans retour** : celles que ni l'annulation du plugin, ni la corbeille de Moodle, ni une sauvegarde prise avant ne ramènent (un compte, une tentative, un message de forum, des notes). Une suppression que l'un des trois reprend n'attend que le jeton d'accord, sauf celle d'un cours.",
+        "**La suppression d'un cours**, toujours, même si la corbeille ou une sauvegarde le garde. L'aperçu dit combien de personnes y sont inscrites, si la corbeille le garde et pour combien de temps, et si une sauvegarde est faite avant.",
         "**L'administration du site** : débloquer un compte, exiger un nouveau mot de passe, fermer des sessions, modifier des comptes en masse, vider les caches.",
         "**Quand les étudiants sont pseudonymisés** : inscrire ou grouper deux personnes ou plus, car seule cette page montre leurs vrais noms.",
         "**Dans tous les modes, même sans jeton** : le thème du site, la suspension de comptes en masse, les rôles d'une catégorie, la visibilité de plusieurs cours à la fois, la réinitialisation de plusieurs cours, l'approbation d'une demande RGPD d'export de données, l'affichage des identités des étudiants pseudonymisés à l'assistant.",
@@ -112,7 +113,7 @@ const fr: Approval = {
 const en: Approval = {
   title: 'Approval: you confirm in Moodle',
   lead:
-    "By default, a message, an announcement, a visible grade or a permanent deletion waits for your approval in Moodle. The assistant prepares the change, Moodle shows it to you in plain words, and it is made only if you approve it.",
+    "By default, a message, an announcement, a visible grade, the deletion of a course or a permanent deletion waits for your approval in Moodle. The assistant prepares the change, Moodle shows it to you in plain words, and it is made only if you approve it.",
   blocks: [
     {
       id: 'quand',
@@ -120,7 +121,8 @@ const en: Approval = {
       lead: "In the default mode, “ticket and click”, the following writes wait for your click.",
       points: [
         '**What reaches people for good**: a personal message, a course announcement, grades that students see at once, a badge or a certificate issued by hand, a cleanup request sent to teachers, the approval or rejection of a course request, documents delivered to people.',
-        '**Deletions with no way back**: those that neither the plugin undo, nor the Moodle recycle bin, nor a backup taken first brings back (an account, an attempt, a forum post, grades). A deletion that one of the three can reverse needs the ticket alone.',
+        '**Deletions with no way back**: those that neither the plugin undo, nor the Moodle recycle bin, nor a backup taken first brings back (an account, an attempt, a forum post, grades). A deletion that one of the three can reverse needs the ticket alone, except the deletion of a course.',
+        '**The deletion of a course**, always, even if the recycle bin or a backup keeps it. The preview says how many people are enrolled, whether the recycle bin keeps the course and for how long, and whether a backup is taken first.',
         '**Site administration**: unlocking an account, forcing a new password, ending sessions, updating accounts in bulk, purging the caches.',
         '**When students are pseudonymised**: enrolling or grouping two people or more, since only this page shows their real names.',
         '**In every mode, even without a ticket**: the site theme, suspending accounts in bulk, the roles of a category, the visibility of several courses at once, the reset of several courses, the approval of a privacy request for a data export, and showing the identities of pseudonymised students to the assistant.',

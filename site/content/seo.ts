@@ -26,7 +26,7 @@ const fr: Seo = {
   demos: {
     title: "Créer un cours Moodle avec l'IA : démos vidéo · MagicMood",
     description:
-      'Sept courtes vidéos de sessions réelles : créer un cours Moodle en une demande, un jeu SCORM noté sur mobile, repérer les décrocheurs et les relancer.',
+      'Huit courtes vidéos de sessions réelles : créer un cours Moodle en une demande, un jeu SCORM noté sur mobile, repérer les décrocheurs et les relancer.',
   },
   scenarios: {
     title: "{scenarios} scénarios d'IA pour Moodle · MagicMood",
@@ -56,7 +56,7 @@ const fr: Seo = {
   skills: {
     title: 'Skills Moodle pour Claude, ChatGPT, Gemini CLI · MagicMood',
     description:
-      'Huit skills libres pour guider un assistant IA dans Moodle : cours, QCM Moodle, jeux, analyse des réponses, suivi, messages, correction, entretien.',
+      'Neuf skills libres pour guider un assistant IA dans Moodle : cours, QCM Moodle, jeux, analyse des réponses, suivi, messages, correction, entretien.',
   },
   'model-tests': {
     title: "Quel modèle d'IA pour Moodle ? Nos essais · MagicMood",
@@ -104,7 +104,7 @@ const en: Seo = {
   demos: {
     title: 'Create a Moodle course with AI: video demos · MagicMood',
     description:
-      'Seven short videos from real sessions: a Moodle course from one request, a graded SCORM game on a phone, spotting students who drop out and reminding them.',
+      'Eight short videos from real sessions: a Moodle course from one request, a graded SCORM game on a phone, spotting students who drop out and reminding them.',
   },
   scenarios: {
     title: '{scenarios} AI scenarios for Moodle teachers · MagicMood',
@@ -134,7 +134,7 @@ const en: Seo = {
   skills: {
     title: 'Moodle skills for Claude, ChatGPT, Gemini CLI · MagicMood',
     description:
-      'Eight free skills that guide an AI assistant in Moodle: courses, Moodle quizzes, games, analysis of answers, follow-up, messages, grading, upkeep.',
+      'Nine free skills that guide an AI assistant in Moodle: courses, Moodle quizzes, games, analysis of answers, follow-up, messages, grading, upkeep.',
   },
   'model-tests': {
     title: 'Which AI model for Moodle? Our tests · MagicMood',

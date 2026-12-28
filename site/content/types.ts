@@ -221,6 +221,8 @@ export type Dict = {
     syncTitle: string;
     syncText: string;
     licence: string;
+    /** The skill that carries no scenario: it completes the ones that write content. */
+    layout: { id: string; label: string; quip: string; description: string; meta: string };
     descriptions: Record<string, string>;
   };
   tests: {

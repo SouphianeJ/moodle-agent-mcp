@@ -4,7 +4,7 @@ import type { Section, Table } from './types';
 
 /**
  * What stays in Moodle, what goes to the provider of the AI assistant, what goes through no central service.
- * Every statement is read in the plugin 2.9.1 (public-docs/README.md "Privacy and outgoing calls", SECURITY.md,
+ * Every statement is read in the plugin 2.9.2 (public-docs/README.md "Privacy and outgoing calls", SECURITY.md,
  * docs/DECISIONS.md, classes/privacy/provider.php).
  */
 export type Privacy = {
@@ -80,7 +80,7 @@ const fr: Privacy = {
     "Choisir une offre professionnelle avec un accord de traitement des données, et vérifier la durée de conservation, le lieu de traitement et l'usage des données pour l'entraînement.",
   ],
   note:
-    "Cette page décrit le fonctionnement du logiciel, version 2.9.1 ; ce n'est pas un avis juridique. Une trame d'analyse d'impact (AIPD) et une note d'information pour les élèves, à adapter avec votre délégué à la protection des données, sont livrées avec le plugin.",
+    "Cette page décrit le fonctionnement du logiciel, version 2.9.2 ; ce n'est pas un avis juridique. Une trame d'analyse d'impact (AIPD) et une note d'information pour les élèves, à adapter avec votre délégué à la protection des données, sont livrées avec le plugin.",
   more: 'Pour aller plus loin :',
 };
 
@@ -143,7 +143,7 @@ const en: Privacy = {
     'Choose a business plan with a data processing agreement, and check how long data is kept, where it is processed and whether it is used for training.',
   ],
   note:
-    'This page describes how the software works, version 2.9.1; it is not legal advice. An outline of the data protection impact assessment and an information notice for students, both in French and to be adapted with your data protection officer, come with the plugin.',
+    'This page describes how the software works, version 2.9.2; it is not legal advice. An outline of the data protection impact assessment and an information notice for students, both in French and to be adapted with your data protection officer, come with the plugin.',
   more: 'Read more:',
 };
 

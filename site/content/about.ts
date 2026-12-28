@@ -24,7 +24,7 @@ const fr: About = {
     head: ['Point', 'Réponse'],
     rows: [
       ['Type de logiciel', 'Plugin Moodle de type « local », qui contient un serveur MCP'],
-      ['Nom technique', '`local_mcpcourse`, affiché dans Moodle sous le nom « Moodle Agent MCP »'],
+      ['Nom technique', '`local_mcpcourse`, affiché dans Moodle sous le nom « MagicMood (serveur MCP pour Moodle) »'],
       ['Versions de Moodle', '4.1 à 5.3, avec PHP 8.1 ou plus'],
       ['Assistants', 'Claude, ChatGPT, Mistral Le Chat, Claude Code, ou un autre client MCP ; selon votre offre'],
       ['Étendue', `${toolCount} outils Moodle et ${scenarioCount} scénarios guidés`],
@@ -45,9 +45,9 @@ const fr: About = {
       id: 'fait',
       title: 'Ce que MagicMood fait',
       points: [
-        'Construire un cours : sections, pages mises en forme, quiz, devoirs, contenus H5P, badges.',
+        'Construire un cours ou une séquence aux activités variées : sections, pages mises en forme, quiz, devoirs, contenus H5P, badges.',
         'Créer des QCM : questions avec un retour pour chaque réponse, banque de questions, tirage au hasard ; puis lire les questions ratées, qui a choisi quelle réponse, et ce qu’il faut reprendre.',
-        'Créer des jeux SCORM : histoires à choix, jeux de gestion, escape games ; joués sur mobile, notés si vous le voulez, avec un classement en compétition.',
+        'Créer des jeux SCORM : histoires à choix, jeux de gestion, escape games ; joués sur mobile, notés si vous le voulez, avec un classement en compétition et, si vous le souhaitez, des preuves de compétences que vous évaluez.',
         'Suivre et relancer : devoirs non rendus, dernières visites, tentatives, résultats ; puis des messages que vous approuvez dans Moodle.',
         'Corriger : lire les copies et préparer des notes en brouillon, que vous relisez.',
         'Administrer : catégories, inscriptions, cohortes, groupes, si l’administrateur ouvre ces familles.',
@@ -88,7 +88,7 @@ const en: About = {
     head: ['Point', 'Answer'],
     rows: [
       ['Kind of software', 'A Moodle plugin of the “local” type, which contains an MCP server'],
-      ['Technical name', '`local_mcpcourse`, shown in Moodle as “Moodle Agent MCP”'],
+      ['Technical name', '`local_mcpcourse`, shown in Moodle as “MagicMood (MCP server for Moodle)”'],
       ['Moodle versions', '4.1 to 5.3, with PHP 8.1 or later'],
       ['Assistants', 'Claude, ChatGPT, Mistral Le Chat, Claude Code, or another MCP client; depending on your plan'],
       ['Scope', `${toolCount} Moodle tools and ${scenarioCount} guided scenarios`],
@@ -109,9 +109,9 @@ const en: About = {
       id: 'fait',
       title: 'What MagicMood does',
       points: [
-        'Build a course: sections, formatted pages, quizzes, assignments, H5P content, badges.',
+        'Build a course, or a sequence of varied activities: sections, formatted pages, quizzes, assignments, H5P content, badges.',
         'Create quizzes: questions with feedback on each answer, question bank, random draw; then read which questions were missed, who chose which answer, and what to teach again.',
-        'Create SCORM games: branching stories, management games, escape games; played on a phone, graded if you wish, with a ranking in competition mode.',
+        'Create SCORM games: branching stories, management games, escape games; played on a phone, graded if you wish, with a ranking in competition mode and, if you wish, evidence of competencies that you rate.',
         'Follow and remind: missing assignments, last visits, attempts, results; then messages that you approve in Moodle.',
         'Grade: read submissions and prepare draft grades, which you review.',
         'Administer: categories, enrolments, cohorts, groups, if the administrator opens these families.',

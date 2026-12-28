@@ -35,7 +35,7 @@ const en: Dict = {
   },
   home: {
     eyebrow: 'Free Moodle plugin · GPL v3',
-    brandLine: 'MagicMood is an MCP server for Moodle: it connects Claude, ChatGPT, Mistral or another MCP client to your courses. It is the free, open-source plugin `local_mcpcourse` (GPL v3), shown in Moodle as “Moodle Agent MCP”.',
+    brandLine: 'MagicMood is an MCP server for Moodle: it connects Claude, ChatGPT, Mistral or another MCP client to your courses. It is the free, open-source plugin `local_mcpcourse` (GPL v3), shown in Moodle as “MagicMood (MCP server for Moodle)”.',
     title: 'MagicMood, MCP server for Moodle',
     titleAccent: 'MCP server for Moodle',
     lead:
@@ -43,8 +43,8 @@ const en: Dict = {
     ctaPrimary: 'See how to install it',
     ctaSecondary: 'Browse examples',
     facts: [
-      { value: '66', count: 'scenarios', label: 'guided scenarios' },
-      { value: '616', count: 'tools', label: 'Moodle tools' },
+      { value: '68', count: 'scenarios', label: 'guided scenarios' },
+      { value: '617', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
     doorsTitle: 'Where to start',
@@ -81,7 +81,7 @@ const en: Dict = {
       {
         tag: "Create a course",
         title: "Pages, assignments and a final quiz",
-        text: "You can ask for four weeks of teaching in one sentence. Say which layout you want: boxes, tables and diagrams can still be edited in the Moodle editor. You review the result.",
+        text: "You can ask for four weeks of teaching in one sentence. A sequence can alternate reading, inquiry, debate, practice and work to hand in. Say which layout you want: boxes, tables and diagrams can still be edited in the Moodle editor. You review the result.",
       },
       {
         tag: "Create a quiz",
@@ -144,10 +144,10 @@ const en: Dict = {
         text: 'The assistant picks the right scenario. When everything is specified, it acts step by step, then checks and quotes what Moodle returns. When something is missing (the course, the date, the group…), it asks you one short question. It shows its plan first if you ask for it.',
       },
     ],
-    scenariosTitle: '66 scenarios for recurring tasks',
+    scenariosTitle: '68 scenarios for recurring tasks',
     scenariosText:
       'Build a course, write a quiz, create a game, analyse results, follow a class, send reminders, grade, maintain: each scenario tells the assistant what to ask, in which order to act, which safeguards to respect and how to prove it is done.',
-    scenariosCta: 'See the 66 scenarios',
+    scenariosCta: 'See the 68 scenarios',
     trustTitle: "What limits the assistant",
     trustLead: "Five checks apply to every write. On a new site, the access gate and every course are closed.",
     trust: [
@@ -179,44 +179,51 @@ const en: Dict = {
     ],
     trustMore: "There is also approval before any irreversible action, a log of writes, undo where possible and an emergency cut-off.",
     news: {
-      title: "What is new in 2.9 and 2.9.1",
+      title: "What is new in 2.9.2",
       top: [
         {
-          title: "Revision as a game",
-          text: "Two more scenarios: an escape game made from a chapter, and spaced recall quizzes after a session. In a game in competition mode, students see their own rank and the ranking of the groups, never the name or score of another student.",
-          cta: "See a game played on a phone",
-          page: 'demos',
-          hash: 'jeu-mobile',
+          title: "Design a varied teaching sequence",
+          text: "A new scenario spreads six ways of learning: read, inquire, discuss, practise, produce together, hand in personal work. It shows its plan first, then creates the activities with their instructions. It can also rebalance an existing section, without deleting anything in it.",
+          cta: "See the scenario",
+          page: 'scenarios',
+          hash: 'sequence_design',
         },
         {
-          title: "Reminders you read before they are sent",
-          text: "The approval page in Moodle is in your language, with names and texts in plain words. For a reminder, you read the recipients and the message there before you click. Permanent deletions wait there for your approval too.",
-          cta: "See the approval page",
-          page: 'approval',
+          title: "A SCORM game linked to competencies",
+          text: "Each scene of a game that gives points can carry a competency of the course. The assistant then reads the points of each student by competency, in their last game, and records evidence from the threshold you set. You are the one who rates the competency.",
+          cta: "See the scenario",
+          page: 'scenarios',
+          hash: 'competency_evidence_from_game',
         },
         {
-          title: "Pseudonymisation of students",
-          text: "Off by default. The assistant receives labels instead of names, and you read the real names in Moodle. Lists of people no longer follow the order of the names.",
-          cta: "See where the data goes",
-          page: 'privacy',
+          title: "The settings you ask for are written, or refused",
+          text: "Time limit of an assignment, blocking thresholds of a forum, grace period of a quiz, tags, language: the assistant now writes them as the Moodle form does. A setting it cannot write is refused with an error message, instead of being silently ignored.",
+          cta: "Read the answer in the FAQ",
+          page: 'faq',
         },
       ],
       moreTitle: "The other new features",
-      itemsTitle: "In 2.9.1",
+      itemsTitle: "In 2.9.2",
       items: [
+        "Deleting a course always waits for your click in Moodle, in the default approval mode, even if the recycle bin or a backup keeps it. The preview says how many people are enrolled and whether a copy is kept.",
+        "Wider pseudonymisation: at the “Optimal” level, outside a course, only the staff of the site stay named. Former students and accounts without a role now receive a label too.",
+        "A drawing with a text that goes beyond the image or its shape is refused, with the correction to make. Images published in a section summary, a label or a page fit the width of the text.",
+        "For the administrator: an institution rule ready to paste, to vary the activities of the courses, with a variant for ABC Learning Design.",
+        "The plugin now appears in Moodle as “MagicMood (MCP server for Moodle)”. Its component `local_mcpcourse`, its addresses and its settings do not change.",
+      ],
+      beforeTitle: "Already in 2.9 and 2.9.1",
+      before: [
+        "Eight scenarios added since 2.7: an escape game made from a chapter, spaced recall quizzes, a quiz written from the course, remediation after a quiz, re-engaging inactive students, class council, evidence of competencies from a quiz, course accessibility.",
         "After a quiz, the assistant can read in one call which students chose each answer to a question.",
+        "The approval page is in your language: for a reminder, you read the recipients and the message there before you click.",
+        "Pseudonymisation of students, off by default: the assistant receives labels instead of names, and you read the real names in Moodle.",
+        "Automatic reminders: if the `mod_reengagement` plugin is installed, the assistant can set up a reminder that Moodle then sends by itself.",
         "“Read only” or “Read and change”: you choose when you authorise the assistant (OAuth). Read only is selected first.",
         "A “First set-up” page: the administrator sees the settings to make, in order, and where the site stands.",
-        "SCORM games written in English now have their buttons and messages in English.",
-        "A more complete GDPR erasure, and a faster one on a large site: from 174 to 30 seconds for a teacher named in some 50 courses, measured with 3 million calls in the log.",
-        "Open quiz answers graded in a batch: up to 100 marks and comments per call, with a single approval.",
-      ],
-      beforeTitle: "Already in 2.9",
-      before: [
-        "Six scenarios added since 2.7: re-engaging inactive students, a quiz written from the course, remediation after a quiz, class council, evidence of competencies, course accessibility.",
-        "Automatic reminders: if the `mod_reengagement` plugin is installed, the assistant can set up a reminder that Moodle then sends by itself.",
         "“AI activity”: in each course, the teacher sees how many calls the assistant made, in figures only.",
+        "A more complete GDPR erasure, and a faster one on a large site: from 174 to 30 seconds for a teacher named in some 50 courses, measured with 3 million calls in the log.",
         "A daily quota of calls per account, with a cap for each role; off by default.",
+        "Open quiz answers graded in a batch: up to 100 marks and comments per call, with a single approval.",
         "`py_run`, an experimental option of the reduced tool profile (`mcp_meta.php`), which is closed by default: a small program chains calls on the server. Its sensitive writes wait for a single approval, and the approval page shows each of them.",
       ],
     },
@@ -241,9 +248,9 @@ const en: Dict = {
   demos: {
     title: 'Demos: real sessions, replayed',
     lead:
-      'Seven short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
+      'Eight short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
-      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A course in one request” and “Cross-check, then follow up” date from 26 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
+      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A course in one request”, “A quiz in one request” and “Cross-check, then follow up” date from 26 and 27 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
     homeTitle: 'A real session, on video',
     homeLead:
       "A teacher asks, in French, to fill an empty course with a careful layout. The assistant builds four weeks of pages and assignments, a final quiz, then a revision game.",
@@ -296,7 +303,7 @@ const en: Dict = {
     scenario: 'Scenario',
   },
   scenarios: {
-    title: 'The 66 scenarios',
+    title: 'The 68 scenarios',
     lead:
       'A scenario is a plan that the plugin gives the assistant: the goal, the inputs to ask for, the steps (read, act, check), the safeguards and the success criterion. The assistant picks the right scenario from your request.',
     generated: 'List generated from the catalogue of the plugin ({source}).',
@@ -353,7 +360,7 @@ const en: Dict = {
         id: 'consent',
         title: 'The consent ticket',
         text:
-          "A deletion, a message or a write of grades does not run on the first call: the server answers with a preview and a single-use ticket. For grades, the preview names each person, the grade before and after, and the feedback; a batch takes one ticket. The assistant compares the preview with your request and asks you if they differ. By default (“ticket and click” mode), you also approve in Moodle anything that reaches people (a message, an announcement, a visible grade, a badge or a certificate) and any permanent deletion. Some administration operations need this click in every mode. The full list is on the Approval page. Keep this mode when the assistant reads submissions, forum posts or messages written by students: text read in Moodle can hide an instruction, and only your click proves that a person approved the action.",
+          "A deletion, a message or a write of grades does not run on the first call: the server answers with a preview and a single-use ticket. For grades, the preview names each person, the grade before and after, and the feedback; a batch takes one ticket. The assistant compares the preview with your request and asks you if they differ. By default (“ticket and click” mode), you also approve in Moodle anything that reaches people (a message, an announcement, a visible grade, a badge or a certificate), the deletion of a course and any permanent deletion. Some administration operations need this click in every mode. The full list is on the Approval page. Keep this mode when the assistant reads submissions, forum posts or messages written by students: text read in Moodle can hide an instruction, and only your click proves that a person approved the action.",
       },
       {
         id: 'journal',
@@ -383,7 +390,7 @@ const en: Dict = {
         id: 'pseudonymisation',
         title: 'Pseudonymisation of students (optional)',
         text:
-          "Off by default. At the “Optimal” level, the assistant receives a random label and number instead of each student's name, e-mail address and username; the course staff stay named. At the “Total” level, staff are pseudonymised too.",
+          "Off by default. At the “Optimal” level, the assistant receives a random label and number instead of each student's name, e-mail address and username; the course staff stay named. Outside a course, only the staff of the site (teachers, managers, course creators, administrators) stay named: a former student or an account without a role receives a label too. At the “Total” level, staff are pseudonymised too.",
         points: [
           'Lists of people do not follow the order of the names, so that a rank gives nobody away.',
           'You find the real names on your “Pseudonyms” page. Moodle itself writes them into messages and documents.',
@@ -450,7 +457,7 @@ const en: Dict = {
       },
       {
         title: 'Check',
-        text: 'The plugin installs closed: gateway mode without secrets, empty access gate, only the course content family on, every course closed to the AI. Its settings are in *Site administration > Plugins > Local plugins > Moodle Agent MCP*.',
+        text: 'The plugin installs closed: gateway mode without secrets, empty access gate, only the course content family on, every course closed to the AI. Its settings are in *Site administration > Plugins > Local plugins > MagicMood (MCP server for Moodle)*. Its technical name is `local_mcpcourse`: the name of the folder, in the addresses and in the list of plugins of Moodle.',
       },
       {
         title: 'Follow the “First set-up” page',
@@ -558,15 +565,15 @@ const en: Dict = {
   skills: {
     title: 'Skills for your assistant',
     lead:
-      'Skills are instruction sheets that the assistant loads when a task calls for them. The eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, safeguards and final check. Use them together with the connector.',
+      'Skills are instruction sheets that the assistant loads when a task calls for them. Eight skills of the plugin carry, for each family of tasks, the plans of the scenarios: steps, minimal calls, safeguards and final check. A ninth helps to lay out the texts. Use them together with the connector.',
     startTitle: 'In three steps',
     start: [
       { title: 'Connect the assistant', text: 'A skill gives the plan; the connector is what acts in Moodle.' },
       { title: 'Add a skill', text: 'Start with the one for your most frequent task.' },
       { title: 'Ask as usual', text: 'The assistant loads the skill when the request calls for it.' },
     ],
-    listTitle: 'Eight skills, one per family of tasks',
-    listNote: 'Six are generated from the scenario catalogue, two are written by hand (create a game, exam review).',
+    listTitle: 'Eight skills by family of tasks, one for layout',
+    listNote: 'Six are generated from the scenario catalogue, three are written by hand (create a game, exam review, layout).',
     ask: 'When you say',
     download: 'Download the zip',
     scenarios: 'scenarios',
@@ -576,13 +583,21 @@ const en: Dict = {
       'The skills follow the open Agent Skills format: one folder per skill, a `SKILL.md` file with a `name` and `description` header. Here is what each platform allows today, according to its documentation.',
     syncTitle: 'One source',
     syncText:
-      "The skills come from the plugin and are published as they are: six are generated from its scenario catalogue, two are written by hand.",
+      "The skills come from the plugin and are published as they are: six are generated from its scenario catalogue, three are written by hand.",
     licence: 'Licence of the skills: GNU GPL v3 or later, like the plugin they come from.',
+    layout: {
+      id: 'moodle-design-content',
+      label: 'Lay out a text',
+      quip: 'A box, a table, a diagram. And it has to fit on a phone.',
+      description:
+        'Blocks ready to copy for pages, instructions, books and questions, checked on Moodle 4.1 and 5.3, and what Moodle removes or cuts. Add it to the skills that write content.',
+      meta: 'completes the others',
+    },
     descriptions: {
-      'moodle-build-course-content': 'Build a course, a revision escape game, a lesson, H5P, SCORM, a glossary, a wiki, a database, publish resources.',
+      'moodle-build-course-content': 'Build a course, a varied sequence, a revision escape game, a lesson, H5P, SCORM, a glossary, a wiki, a database, publish resources.',
       'moodle-create-assessment': 'Quiz written from the course material, practice quiz, secure exam with questions drawn at random, spaced retrieval series, assignment and gradebook.',
       'moodle-grade-student-work': 'Grade assignments, the open questions of a quiz, a peer workshop; enter and export the grades of an oral.',
-      'moodle-follow-class': 'Activity of each student, missing submissions, re-engaging inactive students, results, SCORM, remediation after a quiz, attendance, class council, reports, logs, plans, certificates, evidence of competencies.',
+      'moodle-follow-class': 'Activity of each student, missing submissions, re-engaging inactive students, results, SCORM, remediation after a quiz, attendance, class council, reports, logs, plans, certificates, evidence of competencies from a quiz or a game.',
       'moodle-communicate-and-organize': 'Announcements, forum answers, groups, extra time for a student, enrolments, virtual classroom, opening a session.',
       'moodle-maintain-course': 'Next term, dates, reset, archive, categories, undo, audit, accessibility, storage.',
       'moodle-create-game': 'Design a serious game with the teacher and publish it in Moodle as a SCORM activity, graded or not: a branching story, a management simulation or mini-games.',
@@ -747,6 +762,10 @@ const en: Dict = {
         a: "Yes. From one request, the assistant creates the sections, the pages, the assignments and a quiz with its questions, in a course that you have opened. Say which layout you want: headings, boxes, tables and diagrams can still be edited in the Moodle editor. Review the content before you show it to students.",
       },
       {
+        q: "Can it design a varied sequence, not just a reading and a quiz?",
+        a: "Yes. Give the course, the sections and the topic. The assistant first shows a table: the objective, what the students do, the activity. It then creates three to five activities per section, ready to use: a page, an inquiry, a forum with a question to debate, a practice quiz, a piece of group work, an assignment. It keeps the activities already there. In our tests on two small models, the sequence was varied 30 times out of 36, against 3 out of 36 without this scenario.",
+      },
+      {
         q: "Can I create a Moodle quiz with AI?",
         a: "Yes. The assistant reads the course material, writes the questions with feedback on each answer, then creates the quiz. It can write multiple choice, true/false, short answer, numerical and matching questions. The questions go into the question bank, and the quiz can draw them at random from a category. When it starts from your material, the scenario keeps the quiz hidden until you have reviewed it. The undo tool does not reverse the creation of a quiz: if it does not suit you, edit it or delete it.",
       },
@@ -759,6 +778,10 @@ const en: Dict = {
         a: "Yes. The server builds and checks branching stories, management games, escape games and mini-games (pairs, steps to put in order, a timed quiz, a text with gaps…). The game becomes a SCORM activity of the course: it can be played on a phone and graded. In competition mode, students see their own rank and the ranking of the groups, never the name or score of another student. In our tests, large models write much better games than small ones.",
       },
       {
+        q: "Can a SCORM game be used to assess competencies?",
+        a: "It can provide evidence; the rating stays yours. If the course has competencies, each scene of the game that gives points can carry one. The assistant reads the points of each student by competency and the level of the class, then records evidence for those who reach the threshold you set. Only the last game of the last attempt counts, and a competency seen in a single scene proves little. The administrator must have opened the competency family.",
+      },
+      {
         q: "Can it spot students who are dropping out and remind them?",
         a: "Yes. The assistant cross-checks missing assignments, the last visit to the course, attempts and results, then gives you the list. It writes one message per situation, or one per person. By default, you read the recipients and the text in Moodle, and nothing is sent before your click. The administrator must have opened the matching tool families (people, grades, reports, communication). A missing login does not say why: the list helps you notice, not judge.",
       },
@@ -769,6 +792,10 @@ const en: Dict = {
       {
         q: "Can the AI do more than I can?",
         a: "No. Every call runs with your Moodle permissions, then the access gate, the open families and the opening of the course restrict further. No setting gives the assistant a right you do not have.",
+      },
+      {
+        q: "Are the settings I ask for on an activity really saved?",
+        a: "Yes, or the assistant gets a refusal. Since 2.9.2, the settings that belong to the form of an assignment, a forum or a quiz (time limit, blocking thresholds, grace period…) are written as Moodle would, as are the tags, the language and the grade category. A setting that the tool cannot write is refused before any change, with an error message.",
       },
       {
         q: "Which assistant do I need?",
@@ -828,7 +855,7 @@ const en: Dict = {
       },
       {
         q: "Does it ask for permission every time?",
-        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For a deletion, a message or a grade, the server shows a preview first. By default, you approve messages, announcements, grades that students can see and permanent deletions in Moodle.",
+        a: "No. When the request is clear, it acts, then checks and quotes what Moodle returns; when something is missing, it asks you one short question. Ask for its plan first if you prefer to approve it. For a deletion, a message or a grade, the server shows a preview first. By default, you approve messages, announcements, grades that students can see, the deletion of a course and permanent deletions in Moodle.",
       },
       {
         q: "Can the consent ticket be configured?",
@@ -836,7 +863,7 @@ const en: Dict = {
       },
       {
         q: "Can I require a click from the person in Moodle?",
-        a: "Yes, and it is the default. In “ticket and click” mode, a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the preview. A deletion that nothing can bring back (an account, a quiz attempt, a forum post) also waits for this click. A deletion that undo, the recycle bin or a backup can reverse needs only the consent ticket. A few operations wait for the click in every mode: the site theme, suspending accounts in bulk, hiding and resetting courses in bulk, the roles of a category, sending a GDPR export and showing the names of pseudonymised students.",
+        a: "Yes, and it is the default. In “ticket and click” mode, a message, an announcement, grades that students can see, a badge or certificate awarded by hand, a cleanup or course request wait for the person to approve them, signed in to Moodle, on a page of the plugin that shows the preview. A deletion that nothing can bring back (an account, a quiz attempt, a forum post) also waits for this click, and so does the deletion of a course, even if the recycle bin or a backup keeps it. The other deletions that undo, the recycle bin or a backup can reverse need only the consent ticket. A few operations wait for the click in every mode: the site theme, suspending accounts in bulk, hiding and resetting courses in bulk, the roles of a category, sending a GDPR export and showing the names of pseudonymised students.",
       },
       {
         q: "Are grades published automatically?",

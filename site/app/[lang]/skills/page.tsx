@@ -68,6 +68,24 @@ export default async function SkillsPage({ params }: Props) {
                 </a>
               </article>
             ))}
+            <article className="card skill-card">
+              <span className="ico">
+                <FamilyIcon name="build" />
+              </span>
+              <h3 style={{ margin: 0 }}>{t.layout.label}</h3>
+              <p className="skill-quip">
+                <span>{t.ask}</span> {t.layout.quip}
+              </p>
+              <p className="card-muted" style={{ margin: 0, fontSize: '0.95rem' }}>
+                {t.layout.description}
+              </p>
+              <p className="skill-meta">
+                <code>{t.layout.id}</code> · {t.layout.meta}
+              </p>
+              <a className="btn btn-ghost" href={skillZip(t.layout.id)} rel="noopener" aria-label={`${t.download} ${t.layout.id}`}>
+                <Download /> {t.download}
+              </a>
+            </article>
           </div>
         </section>
 

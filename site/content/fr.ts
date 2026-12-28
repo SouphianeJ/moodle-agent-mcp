@@ -36,7 +36,7 @@ const fr: Dict = {
   home: {
     eyebrow: 'Plugin Moodle libre · GPL v3',
     brandLine:
-      'MagicMood est un serveur MCP pour Moodle : il relie Claude, ChatGPT, Mistral ou un autre client MCP à vos cours. C’est le plugin libre `local_mcpcourse` (GPL v3), affiché dans Moodle sous le nom « Moodle Agent MCP ».',
+      'MagicMood est un serveur MCP pour Moodle : il relie Claude, ChatGPT, Mistral ou un autre client MCP à vos cours. C’est le plugin libre `local_mcpcourse` (GPL v3), affiché dans Moodle sous le nom « MagicMood (serveur MCP pour Moodle) ».',
     title: 'MagicMood, serveur MCP pour Moodle',
     titleAccent: 'serveur MCP pour Moodle',
     lead:
@@ -44,8 +44,8 @@ const fr: Dict = {
     ctaPrimary: "Voir comment l'installer",
     ctaSecondary: 'Parcourir des exemples',
     facts: [
-      { value: '66', count: 'scenarios', label: 'scénarios guidés' },
-      { value: '616', count: 'tools', label: 'outils Moodle' },
+      { value: '68', count: 'scenarios', label: 'scénarios guidés' },
+      { value: '617', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
     doorsTitle: 'Par où commencer',
@@ -82,7 +82,7 @@ const fr: Dict = {
       {
         tag: "Créer un cours",
         title: "Des pages, des devoirs et un quiz final",
-        text: "Quatre semaines de cours se demandent en une phrase. Précisez la mise en page voulue : encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Vous relisez le résultat.",
+        text: "Quatre semaines de cours se demandent en une phrase. Une séquence peut alterner lecture, recherche, débat, entraînement et travail à rendre. Précisez la mise en page voulue : encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Vous relisez le résultat.",
       },
       {
         tag: "Créer un QCM",
@@ -146,10 +146,10 @@ const fr: Dict = {
         text: "L'assistant choisit le scénario adapté. Si tout est précisé, il agit étape par étape, puis vérifie et cite ce que Moodle répond. S'il manque une information (le cours, la date, le groupe…), il vous pose une question courte. Il montre d'abord son plan si vous le lui demandez.",
       },
     ],
-    scenariosTitle: '66 scénarios pour les tâches qui reviennent',
+    scenariosTitle: '68 scénarios pour les tâches qui reviennent',
     scenariosText:
       "Construire un cours, écrire un QCM, créer un jeu, analyser des résultats, suivre une classe, relancer, corriger, entretenir : chaque scénario dit à l'assistant quoi demander, dans quel ordre agir, quels garde-fous respecter et comment prouver que c'est fait.",
-    scenariosCta: 'Voir les 66 scénarios',
+    scenariosCta: 'Voir les 68 scénarios',
     trustTitle: "Ce qui limite l'assistant",
     trustLead: "Cinq contrôles s'appliquent à chaque écriture. Sur un nouveau site, la porte d'accès et tous les cours sont fermés.",
     trust: [
@@ -181,44 +181,51 @@ const fr: Dict = {
     ],
     trustMore: "S'y ajoutent un accord avant toute action irréversible, un journal des écritures, l'annulation quand elle est possible et une coupure d'urgence.",
     news: {
-      title: "Nouveautés des versions 2.9 et 2.9.1",
+      title: "Nouveautés de la version 2.9.2",
       top: [
         {
-          title: "Réviser par le jeu",
-          text: "Deux scénarios de plus : un escape game tiré d’un chapitre, et des quiz de rappel espacés après une séance. Dans un jeu en compétition, un étudiant voit son rang et le classement des groupes, jamais le nom ni le score d’un autre étudiant.",
-          cta: "Voir un jeu joué sur mobile",
-          page: 'demos',
-          hash: 'jeu-mobile',
+          title: "Concevoir une séquence variée",
+          text: "Un nouveau scénario répartit six façons d’apprendre : lire, chercher, débattre, s’entraîner, produire ensemble, rendre un travail personnel. Il montre d’abord son plan, puis crée les activités avec leurs consignes. Il peut aussi rééquilibrer une section existante, sans rien y supprimer.",
+          cta: "Voir le scénario",
+          page: 'scenarios',
+          hash: 'sequence_design',
         },
         {
-          title: "Des relances relues avant l’envoi",
-          text: "La page d’approbation de Moodle est dans votre langue, avec les noms et les textes en clair. Pour une relance, vous y lisez les destinataires et le message avant de cliquer. Les suppressions sans retour y attendent aussi votre accord.",
-          cta: "Voir la page d’approbation",
-          page: 'approval',
+          title: "Un jeu SCORM relié aux compétences",
+          text: "Chaque scène notée d’un jeu peut porter une compétence du cours. L’assistant lit ensuite les points de chaque étudiant par compétence, dans sa dernière partie, et consigne des preuves à partir du seuil que vous fixez. C’est vous qui évaluez la compétence.",
+          cta: "Voir le scénario",
+          page: 'scenarios',
+          hash: 'competency_evidence_from_game',
         },
         {
-          title: "La pseudonymisation des étudiants",
-          text: "Désactivée par défaut. L’assistant reçoit des étiquettes à la place des noms, et vous lisez les vrais noms dans Moodle. Les listes de personnes ne suivent plus l’ordre des noms.",
-          cta: "Voir où vont les données",
-          page: 'privacy',
+          title: "Les réglages demandés sont écrits, ou refusés",
+          text: "Temps limité d’un devoir, seuils de blocage d’un forum, délai de grâce d’un quiz, tags, langue : l’assistant les écrit désormais comme le formulaire de Moodle. Un réglage qu’il ne sait pas écrire est refusé avec un message d’erreur, au lieu d’être ignoré en silence.",
+          cta: "Lire la réponse dans la FAQ",
+          page: 'faq',
         },
       ],
       moreTitle: "Les autres nouveautés",
-      itemsTitle: "Dans la 2.9.1",
+      itemsTitle: "Dans la 2.9.2",
       items: [
+        "Supprimer un cours attend toujours votre clic dans Moodle, dans le mode d’accord par défaut, même si la corbeille ou une sauvegarde le garde. L’aperçu dit combien de personnes y sont inscrites et si une copie est gardée.",
+        "Pseudonymisation élargie : au niveau « Optimale », hors d’un cours, seul le personnel du site reste nommé. Les anciens étudiants et les comptes sans rôle reçoivent eux aussi une étiquette.",
+        "Un dessin dont un texte sort de l’image ou de sa forme est refusé, avec la correction à faire. Les images publiées dans un résumé de section, une étiquette ou une page s’adaptent à la largeur du texte.",
+        "Pour l’administrateur : une consigne d’établissement prête à coller, pour varier les activités des cours, avec une variante pour ABC Learning Design.",
+        "Le plugin s’affiche maintenant dans Moodle sous le nom « MagicMood (serveur MCP pour Moodle) ». Son composant `local_mcpcourse`, ses adresses et ses réglages ne changent pas.",
+      ],
+      beforeTitle: "Déjà dans la 2.9 et la 2.9.1",
+      before: [
+        "Huit scénarios ajoutés depuis la 2.7 : escape game tiré d’un chapitre, quiz de rappel espacés, quiz écrit à partir du cours, remédiation après un quiz, relance des décrocheurs, conseil de classe, preuves de compétences à partir d’un quiz, accessibilité d’un cours.",
         "Après un quiz, l’assistant peut lire en un appel quels étudiants ont choisi chaque réponse d’une question.",
+        "La page d’approbation est dans votre langue : pour une relance, vous y lisez les destinataires et le message avant de cliquer.",
+        "Pseudonymisation des étudiants, désactivée par défaut : l’assistant reçoit des étiquettes à la place des noms, et vous lisez les vrais noms dans Moodle.",
+        "Rappels automatiques : si le plugin `mod_reengagement` est installé, l’assistant peut préparer un rappel que Moodle envoie ensuite de lui-même.",
         "« Lire seulement » ou « Lire et modifier » : vous choisissez au moment d’autoriser l’assistant (OAuth). La lecture seule est cochée d’abord.",
         "Page « Première mise en service » : l’administrateur y voit, dans l’ordre, les réglages à faire et où en est le site.",
-        "Les jeux SCORM écrits en anglais ont maintenant des boutons et des messages en anglais.",
-        "Effacement RGPD plus complet, et plus rapide sur un gros site : de 174 à 30 secondes pour une enseignante citée dans une cinquantaine de cours, mesuré avec 3 millions d’appels au journal.",
-        "Réponses ouvertes d’un quiz notées en lot : jusqu’à 100 notes et commentaires par appel, avec un seul accord.",
-      ],
-      beforeTitle: "Déjà dans la 2.9",
-      before: [
-        "Six scénarios ajoutés depuis la 2.7 : relance des décrocheurs, quiz écrit à partir du cours, remédiation après un quiz, conseil de classe, preuves de compétences, accessibilité d’un cours.",
-        "Rappels automatiques : si le plugin `mod_reengagement` est installé, l’assistant peut préparer un rappel que Moodle envoie ensuite de lui-même.",
         "« Activité de l’IA » : dans chaque cours, l’enseignant voit combien d’appels l’assistant a faits, en chiffres seulement.",
+        "Effacement RGPD plus complet, et plus rapide sur un gros site : de 174 à 30 secondes pour une enseignante citée dans une cinquantaine de cours, mesuré avec 3 millions d’appels au journal.",
         "Quota journalier d’appels par compte, avec un plafond par rôle ; désactivé par défaut.",
+        "Réponses ouvertes d’un quiz notées en lot : jusqu’à 100 notes et commentaires par appel, avec un seul accord.",
         "`py_run`, une option expérimentale du profil réduit des outils (`mcp_meta.php`), fermé par défaut : un petit programme enchaîne des appels sur le serveur. Ses écritures sensibles attendent un seul accord, et la page d’approbation montre chacune d’elles.",
       ],
     },
@@ -243,9 +250,9 @@ const fr: Dict = {
   demos: {
     title: 'Démos : des sessions réelles, rejouées',
     lead:
-      "Sept courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
+      "Huit courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
     note:
-      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un cours en une demande » et « Croiser, puis relancer » datent du 26 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
+      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un cours en une demande », « Un QCM en une demande » et « Croiser, puis relancer » datent des 26 et 27 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
     homeTitle: 'Une session réelle, en vidéo',
     homeLead:
       "Une enseignante demande, en français, de remplir un cours vide avec une mise en page soignée. L'assistant construit quatre semaines de pages et de devoirs, un quiz de synthèse, puis un jeu de révision.",
@@ -298,7 +305,7 @@ const fr: Dict = {
     scenario: 'Scénario',
   },
   scenarios: {
-    title: 'Les 66 scénarios',
+    title: 'Les 68 scénarios',
     lead:
       "Un scénario est un plan que le plugin donne à l'assistant : le but, les informations à demander, les étapes (lire, agir, vérifier), les garde-fous et le critère de réussite. L'assistant choisit le bon scénario à partir de votre demande.",
     generated: 'Liste générée depuis le catalogue du plugin ({source}).',
@@ -356,7 +363,7 @@ const fr: Dict = {
         id: 'consent',
         title: "Le jeton d'accord",
         text:
-          "Une suppression, un message ou une écriture de notes ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. Pour les notes, l'aperçu nomme chaque personne, la note avant et après, et le commentaire ; un lot prend un seul jeton. L'assistant compare l'aperçu à votre demande et vous interroge en cas d'écart. Par défaut (mode « jeton et clic »), vous approuvez aussi dans Moodle ce qui atteint des personnes (message, annonce, note visible, badge ou certificat) et toute suppression sans retour. Certaines opérations d'administration demandent ce clic dans tous les modes. La liste complète est sur la page Approbation. Gardez ce mode quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants : un texte lu dans Moodle peut contenir une consigne cachée, et seul votre clic prouve qu'une personne a approuvé l'action.",
+          "Une suppression, un message ou une écriture de notes ne s'exécute pas au premier appel : le serveur renvoie un aperçu et un jeton à usage unique. Pour les notes, l'aperçu nomme chaque personne, la note avant et après, et le commentaire ; un lot prend un seul jeton. L'assistant compare l'aperçu à votre demande et vous interroge en cas d'écart. Par défaut (mode « jeton et clic »), vous approuvez aussi dans Moodle ce qui atteint des personnes (message, annonce, note visible, badge ou certificat) la suppression d'un cours et toute suppression sans retour. Certaines opérations d'administration demandent ce clic dans tous les modes. La liste complète est sur la page Approbation. Gardez ce mode quand l'assistant lit des copies, des messages de forum ou des messages d'étudiants : un texte lu dans Moodle peut contenir une consigne cachée, et seul votre clic prouve qu'une personne a approuvé l'action.",
       },
       {
         id: 'journal',
@@ -386,7 +393,7 @@ const fr: Dict = {
         id: 'pseudonymisation',
         title: 'Pseudonymisation des étudiants (facultative)',
         text:
-          "Désactivée par défaut. Au niveau « Optimale », l'assistant reçoit une étiquette et un numéro tirés au hasard à la place du nom, de l'adresse e-mail et de l'identifiant de chaque étudiant ; l'équipe du cours reste nommée. Au niveau « Totale », elle est pseudonymisée aussi.",
+          "Désactivée par défaut. Au niveau « Optimale », l'assistant reçoit une étiquette et un numéro tirés au hasard à la place du nom, de l'adresse e-mail et de l'identifiant de chaque étudiant ; l'équipe du cours reste nommée. Hors d'un cours, seul le personnel du site (enseignants, gestionnaires, créateurs de cours, administrateurs) reste nommé : un ancien étudiant ou un compte sans rôle reçoit aussi une étiquette. Au niveau « Totale », le personnel est pseudonymisé aussi.",
         points: [
           "Les listes de personnes ne suivent pas l'ordre des noms, pour que le rang ne trahisse personne.",
           "Vous retrouvez les vrais noms sur votre page « Pseudonymes ». Moodle les écrit lui-même dans les messages et les documents.",
@@ -454,7 +461,7 @@ const fr: Dict = {
       {
         title: 'Vérifier',
         text:
-          "Le plugin s'installe fermé : mode passerelle sans secret, porte d'accès vide, seule la famille du contenu des cours active, tous les cours fermés à l'IA. Ses réglages sont dans *Administration du site > Plugins > Plugins locaux > Moodle Agent MCP*.",
+          "Le plugin s'installe fermé : mode passerelle sans secret, porte d'accès vide, seule la famille du contenu des cours active, tous les cours fermés à l'IA. Ses réglages sont dans *Administration du site > Plugins > Plugins locaux > MagicMood (serveur MCP pour Moodle)*. Son nom technique est `local_mcpcourse` : c'est celui du dossier, des adresses et de la liste des plugins de Moodle.",
       },
       {
         title: 'Suivre la page « Première mise en service »',
@@ -566,15 +573,15 @@ const fr: Dict = {
   skills: {
     title: 'Skills pour votre assistant',
     lead:
-      "Les skills sont des fiches d'instructions que l'assistant charge quand une tâche s'y prête. Les huit skills du plugin reprennent, pour chaque famille de tâches, les plans des scénarios : étapes, appels minimaux, garde-fous et vérification finale. Elles s'utilisent avec le connecteur.",
+      "Les skills sont des fiches d'instructions que l'assistant charge quand une tâche s'y prête. Huit skills du plugin reprennent, pour chaque famille de tâches, les plans des scénarios : étapes, appels minimaux, garde-fous et vérification finale. Une neuvième aide à mettre en page les textes. Elles s'utilisent avec le connecteur.",
     startTitle: 'En trois étapes',
     start: [
       { title: "Connectez l'assistant", text: "Une skill donne le plan ; c'est le connecteur qui agit dans Moodle." },
       { title: 'Ajoutez une skill', text: 'Commencez par celle de votre tâche la plus fréquente.' },
       { title: "Demandez comme d'habitude", text: "L'assistant charge la skill quand la demande s'y prête." },
     ],
-    listTitle: 'Huit skills, une par famille de tâches',
-    listNote: 'Six sont générées depuis le catalogue de scénarios, deux sont écrites à la main (créer un jeu, bilan d’examen).',
+    listTitle: 'Huit skills par famille de tâches, une pour la mise en page',
+    listNote: 'Six sont générées depuis le catalogue de scénarios, trois sont écrites à la main (créer un jeu, bilan d’examen, mise en page).',
     ask: 'Quand vous dites',
     download: 'Télécharger le zip',
     scenarios: 'scénarios',
@@ -584,13 +591,21 @@ const fr: Dict = {
       "Les skills suivent le format ouvert Agent Skills : un dossier par skill, un fichier `SKILL.md` avec un en-tête `name` et `description`. Voici ce que chaque plateforme permet aujourd'hui, d'après sa documentation.",
     syncTitle: 'Une seule source',
     syncText:
-      "Les skills viennent du plugin et sont publiées telles quelles : six sont générées depuis son catalogue de scénarios, deux sont écrites à la main.",
+      "Les skills viennent du plugin et sont publiées telles quelles : six sont générées depuis son catalogue de scénarios, trois sont écrites à la main.",
     licence: 'Licence des skills : GNU GPL v3 ou ultérieure, comme le plugin dont elles sont tirées.',
+    layout: {
+      id: 'moodle-design-content',
+      label: 'Mettre en page',
+      quip: 'Un encadré, un tableau, un schéma. Et que ça tienne sur un téléphone.',
+      description:
+        'Blocs prêts à copier pour les pages, consignes, livres et questions, vérifiés sur Moodle 4.1 et 5.3, et ce que Moodle retire ou coupe. À ajouter à celles qui écrivent du contenu.',
+      meta: 'complète les autres',
+    },
     descriptions: {
-      'moodle-build-course-content': 'Construire un cours, un escape game de révision, une leçon, un H5P, un SCORM, un glossaire, un wiki, une base de données, publier des ressources.',
+      'moodle-build-course-content': 'Construire un cours, une séquence variée, un escape game de révision, une leçon, un H5P, un SCORM, un glossaire, un wiki, une base de données, publier des ressources.',
       'moodle-create-assessment': 'QCM écrit à partir des supports du cours, quiz d’entraînement, examen sécurisé avec questions tirées au hasard, série de révision espacée, devoir et carnet de notes.',
       'moodle-grade-student-work': 'Corriger des devoirs, les questions ouvertes d’un quiz, un atelier entre pairs ; saisir et exporter les notes d’un oral.',
-      'moodle-follow-class': 'Activité de chacun, remises manquantes, relance des décrocheurs, résultats, SCORM, remédiation après un quiz, présences, conseil de classe, rapports, journaux, plans, certificats, preuves de compétences.',
+      'moodle-follow-class': 'Activité de chacun, remises manquantes, relance des décrocheurs, résultats, SCORM, remédiation après un quiz, présences, conseil de classe, rapports, journaux, plans, certificats, preuves de compétences à partir d’un quiz ou d’un jeu.',
       'moodle-communicate-and-organize': 'Annonces, réponses au forum, groupes, tiers-temps d’un étudiant, inscriptions, classe virtuelle, ouverture de session.',
       'moodle-maintain-course': 'Rentrée suivante, dates, réinitialisation, archivage, catégories, annulation, audit, accessibilité, stockage.',
       'moodle-create-game': 'Concevoir un jeu sérieux avec l’enseignant et le publier dans Moodle en activité SCORM, notée ou non : récit à embranchements, jeu de gestion ou mini-jeux.',
@@ -748,11 +763,15 @@ const fr: Dict = {
     items: [
       {
         q: 'Qu’est-ce que MagicMood ?',
-        a: 'MagicMood est un serveur MCP pour Moodle : un plugin libre (`local_mcpcourse`, GNU GPL v3), installé dans votre Moodle 4.1 à 5.3. Il permet à un assistant IA comme Claude, ChatGPT ou Mistral Le Chat de créer des cours, des QCM et des jeux, d’analyser les réponses, de suivre le travail des étudiants et de préparer les relances, à votre demande et avec vos droits Moodle.',
+        a: 'MagicMood est un serveur MCP pour Moodle : un plugin libre (`local_mcpcourse`, GNU GPL v3), installé dans votre Moodle 4.1 à 5.3, où il s’affiche sous le nom « MagicMood (serveur MCP pour Moodle) ». Il permet à un assistant IA comme Claude, ChatGPT ou Mistral Le Chat de créer des cours, des QCM et des jeux, d’analyser les réponses, de suivre le travail des étudiants et de préparer les relances, à votre demande et avec vos droits Moodle.',
       },
       {
         q: "Peut-il créer un cours complet ?",
         a: "Oui. En une demande, l'assistant crée les sections, les pages, les devoirs et un quiz avec ses questions, dans un cours que vous avez ouvert. Précisez la mise en page voulue : titres, encadrés, tableaux et schémas restent modifiables dans l'éditeur de Moodle. Relisez le contenu avant de le montrer aux étudiants.",
+      },
+      {
+        q: "Peut-il concevoir une séquence variée, et pas seulement une lecture et un quiz ?",
+        a: "Oui. Donnez le cours, les sections et le sujet. L'assistant montre d'abord un tableau : l'objectif, ce que font les étudiants, l'activité. Il crée ensuite trois à cinq activités par section, prêtes à l'emploi : une page, une recherche, un forum avec une question à débattre, un quiz d'entraînement, un travail à plusieurs, un devoir. Il garde les activités déjà présentes. Dans nos essais sur deux petits modèles, la séquence était variée 30 fois sur 36, contre 3 sur 36 sans ce scénario.",
       },
       {
         q: "Peut-on créer un quiz Moodle avec l'IA ?",
@@ -767,6 +786,10 @@ const fr: Dict = {
         a: "Oui. Le serveur construit et contrôle des histoires à choix, des jeux de gestion, des escape games et des mini-jeux (paires, étapes à remettre en ordre, quiz chronométré, texte à trous…). Le jeu devient une activité SCORM du cours : il se joue sur mobile et peut être noté. En compétition, un étudiant voit son rang et le classement des groupes, jamais le nom ni le score d'un autre étudiant. Dans nos essais, les grands modèles écrivent de bien meilleurs jeux que les petits.",
       },
       {
+        q: "Un jeu SCORM peut-il servir à évaluer des compétences ?",
+        a: "Il peut fournir des preuves ; l'évaluation reste la vôtre. Si le cours a des compétences, chaque scène notée du jeu peut en porter une. L'assistant lit les points de chaque étudiant par compétence et le niveau de la classe, puis consigne une preuve pour ceux qui atteignent le seuil que vous fixez. Seule la dernière partie de la dernière tentative compte, et une compétence vue dans une seule scène prouve peu. L'administrateur doit avoir ouvert la famille des compétences.",
+      },
+      {
         q: "Peut-il repérer les étudiants qui décrochent et les relancer ?",
         a: "Oui. L'assistant croise les devoirs non rendus, la dernière visite au cours, les tentatives et les résultats, puis vous donne la liste. Il écrit un message par situation, ou un par personne. Par défaut, vous lisez les destinataires et le texte dans Moodle, et rien ne part avant votre clic. L'administrateur doit avoir ouvert les familles d'outils correspondantes (personnes, notes, rapports, communication). Une absence de connexion ne dit pas pourquoi : la liste sert à repérer, pas à juger.",
       },
@@ -777,6 +800,10 @@ const fr: Dict = {
       {
         q: "L'IA peut-elle faire plus que moi ?",
         a: "Non. Chaque appel s'exécute avec vos permissions Moodle, puis la porte d'accès, les familles ouvertes et l'ouverture du cours restreignent encore. Aucun réglage ne donne à l'assistant un droit que vous n'avez pas.",
+      },
+      {
+        q: "Les réglages que je demande pour une activité sont-ils bien enregistrés ?",
+        a: "Oui, ou l'assistant reçoit un refus. Depuis la 2.9.2, les réglages propres au formulaire d'un devoir, d'un forum ou d'un quiz (temps limité, seuils de blocage, délai de grâce…) sont écrits comme Moodle le ferait, ainsi que les tags, la langue et la catégorie de notes. Un réglage que l'outil ne sait pas écrire est refusé avant toute modification, avec un message d'erreur.",
       },
       {
         q: "Quel assistant faut-il ?",
@@ -836,7 +863,7 @@ const fr: Dict = {
       },
       {
         q: "Me demande-t-il la permission à chaque fois ?",
-        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour une suppression, un message ou une note, le serveur montre d'abord un aperçu. Par défaut, vous approuvez dans Moodle les messages, les annonces, les notes visibles des étudiants et les suppressions sans retour.",
+        a: "Non. Si la demande est claire, il agit, puis vérifie et vous cite ce que Moodle répond ; s'il lui manque une information, il vous pose une question courte. Demandez-lui son plan d'abord si vous préférez le valider. Pour une suppression, un message ou une note, le serveur montre d'abord un aperçu. Par défaut, vous approuvez dans Moodle les messages, les annonces, les notes visibles des étudiants, la suppression d'un cours et les suppressions sans retour.",
       },
       {
         q: "Le jeton d'accord est-il réglable ?",
@@ -844,7 +871,7 @@ const fr: Dict = {
       },
       {
         q: "Puis-je exiger un clic de la personne dans Moodle ?",
-        a: "Oui, et c'est le réglage par défaut. En mode « jeton et clic », un message, une annonce, des notes visibles des étudiants, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre l'aperçu. Une suppression que rien ne peut ramener (un compte, une tentative de quiz, un message de forum) attend aussi ce clic. Une suppression que l'annulation, la corbeille ou une sauvegarde peut reprendre ne demande que le jeton d'accord. Quelques opérations attendent le clic dans tous les modes : le thème du site, la suspension de comptes en masse, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie, l'envoi d'un export RGPD et l'affichage des noms d'étudiants pseudonymisés.",
+        a: "Oui, et c'est le réglage par défaut. En mode « jeton et clic », un message, une annonce, des notes visibles des étudiants, un badge ou un certificat remis à la main, une demande de nettoyage ou de cours attendent que la personne les approuve, connectée à Moodle, sur une page du plugin qui montre l'aperçu. Une suppression que rien ne peut ramener (un compte, une tentative de quiz, un message de forum) attend aussi ce clic, comme la suppression d'un cours, même si la corbeille ou une sauvegarde le garde. Les autres suppressions que l'annulation, la corbeille ou une sauvegarde peut reprendre ne demandent que le jeton d'accord. Quelques opérations attendent le clic dans tous les modes : le thème du site, la suspension de comptes en masse, le masquage et la réinitialisation de cours en masse, les rôles d'une catégorie, l'envoi d'un export RGPD et l'affichage des noms d'étudiants pseudonymisés.",
       },
       {
         q: "Les notes sont-elles publiées automatiquement ?",
