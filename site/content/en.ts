@@ -44,7 +44,7 @@ const en: Dict = {
     ctaSecondary: 'Browse examples',
     facts: [
       { value: '68', count: 'scenarios', label: 'guided scenarios' },
-      { value: '617', count: 'tools', label: 'Moodle tools' },
+      { value: '609', count: 'tools', label: 'Moodle tools' },
       { value: '4.1 – 5.3', label: 'Moodle versions' },
     ],
     doorsTitle: 'Where to start',
@@ -106,7 +106,7 @@ const en: Dict = {
       {
         tag: "Stay in control",
         title: "Your Moodle rights, and undo where it exists",
-        text: "The assistant acts with your Moodle permissions, never more. Nearly half of the write tools (156 of 332) can be undone if you ask it. Before a wide change, it can take a snapshot of the course.",
+        text: "The assistant acts with your Moodle permissions, never more. Nearly half of the write tools (155 of 329) can be undone if you ask it. Before a wide change, it can take a snapshot of the course.",
       },
     ],
     demo: {
@@ -179,40 +179,39 @@ const en: Dict = {
     ],
     trustMore: "There is also approval before any irreversible action, a log of writes, undo where possible and an emergency cut-off.",
     news: {
-      title: "What is new in 2.9.2",
+      title: "What is new in 2.9.3",
       top: [
         {
-          title: "Design a varied teaching sequence",
-          text: "A new scenario spreads six ways of learning: read, inquire, discuss, practise, produce together, hand in personal work. It shows its plan first, then creates the activities with their instructions. It can also rebalance an existing section, without deleting anything in it.",
-          cta: "See the scenario",
-          page: 'scenarios',
-          hash: 'sequence_design',
+          title: "“How do I…?”: the steps on your site",
+          text: "Ask “how do I…” and the assistant answers with the steps on your own Moodle, the exact labels, the link of the page and what may block you, without writing anything. It then offers to do it for you. About 85% of the explanations are entirely right for common needs, clearly fewer (55 to 63%) for rare ones: check on the page.",
+          cta: "Read the answer in the FAQ",
+          page: 'faq',
         },
         {
-          title: "A SCORM game linked to competencies",
-          text: "Each scene of a game that gives points can carry a competency of the course. The assistant then reads the points of each student by competency, in their last game, and records evidence from the threshold you set. You are the one who rates the competency.",
-          cta: "See the scenario",
-          page: 'scenarios',
-          hash: 'competency_evidence_from_game',
+          title: "More writes wait for your click",
+          text: "Undoing a creation after students or colleagues added content to it, changing the maximum grade of an activity once grades exist, rewriting a post of the announcements forum, attaching a feedback file that the student sees at once: the preview says what changes, and nothing is done before your approval.",
+          cta: "See what waits for your click",
+          page: 'approval',
         },
         {
-          title: "The settings you ask for are written, or refused",
-          text: "Time limit of an assignment, blocking thresholds of a forum, grace period of a quiz, tags, language: the assistant now writes them as the Moodle form does. A setting it cannot write is refused with an error message, instead of being silently ignored.",
+          title: "Activity settings: those of the form",
+          text: "To create or change an activity, the assistant now writes only the settings that the Moodle form offers, with the values it offers. Another name or value is refused, with the reason.",
           cta: "Read the answer in the FAQ",
           page: 'faq',
         },
       ],
       moreTitle: "The other new features",
-      itemsTitle: "In 2.9.2",
+      itemsTitle: "In 2.9.3",
       items: [
-        "Deleting a course always waits for your click in Moodle, in the default approval mode, even if the recycle bin or a backup keeps it. The preview says how many people are enrolled and whether a copy is kept.",
-        "Wider pseudonymisation: at the “Optimal” level, outside a course, only the staff of the site stay named. Former students and accounts without a role now receive a label too.",
-        "A drawing with a text that goes beyond the image or its shape is refused, with the correction to make. Images published in a section summary, a label or a page fit the width of the text.",
-        "For the administrator: an institution rule ready to paste, to vary the activities of the courses, with a variant for ABC Learning Design.",
-        "The plugin now appears in Moodle as “MagicMood (MCP server for Moodle)”. Its component `local_mcpcourse`, its addresses and its settings do not change.",
+        "Nine duplicate tools are removed: another tool already did the same. The replacement of each one is given in the FAQ.",
+        "Reports and pseudonymisation: a custom report gives the dates about a person to the day, no longer sorts by masked names, and refuses a condition or a filter on a person.",
+        "Undo keeps the work of a colleague on a glossary or database entry and on a lesson page. A call of which every step was refused now fails instead of answering “success”.",
+        "Quiz analysis: the assistant no longer adds the students who failed several questions when nobody asked.",
+        "For the administrator: the “First set-up” page says when the connector does not answer, and the administration pages speak the language of the administrator.",
       ],
-      beforeTitle: "Already in 2.9 and 2.9.1",
+      beforeTitle: "Already in 2.9, 2.9.1 and 2.9.2",
       before: [
+        "In 2.9.2: a scenario to design a varied sequence, a SCORM game linked to competencies, the deletion of a course always waiting for your click, wider pseudonymisation outside a course, a drawing refused when its text overflows, and the MagicMood name in Moodle.",
         "Eight scenarios added since 2.7: an escape game made from a chapter, spaced recall quizzes, a quiz written from the course, remediation after a quiz, re-engaging inactive students, class council, evidence of competencies from a quiz, course accessibility.",
         "After a quiz, the assistant can read in one call which students chose each answer to a question.",
         "The approval page is in your language: for a reminder, you read the recipients and the message there before you click.",
@@ -813,7 +812,15 @@ const en: Dict = {
       },
       {
         q: "Are the settings I ask for on an activity really saved?",
-        a: "Yes, or the assistant gets a refusal. Since 2.9.2, the settings that belong to the form of an assignment, a forum or a quiz (time limit, blocking thresholds, grace period…) are written as Moodle would, as are the tags, the language and the grade category. A setting that the tool cannot write is refused before any change, with an error message.",
+        a: "Yes, or the assistant gets a refusal. Since 2.9.2, the settings that belong to the form of an assignment, a forum or a quiz (time limit, blocking thresholds, grace period…) are written as Moodle would, as are the tags, the language and the grade category. Since 2.9.3, only the settings of the form of the activity are accepted, with the values that the form offers. A setting that the tool cannot write is refused before any change, with an error message that gives the reason.",
+      },
+      {
+        q: "Can I ask the assistant how to do something in Moodle?",
+        a: "Yes. Write your need in your own words, for example “how do I get my students to hand in an assignment as a group?”. The assistant answers with the steps on your site: the page and its link, the exact labels in your language, the settings to change and what may block you, such as a missing right. It writes nothing in Moodle; it then offers to do it for you, with your approval. Measured on needs written by others, about 85% of the explanations are entirely right for common needs, and 55 to 63% for rare needs or needs it had never seen: a setting in the wrong place, an option that does not exist. Check the steps on the page before you rely on them.",
+      },
+      {
+        q: "A tool I used no longer exists. What replaces it?",
+        a: "2.9.3 removes nine tools that duplicated another one, without an alias: a client that calls one of them gets “unknown tool”. `badge_criteria_get`: `badge_get`. `quiz_attempt_grading_status_get`: `quiz_attempt_get`. `group_visibility_get`: `group_get`. `assign_submission_get`: `assign_grading_status_get`. `course_enrolled_search`: `course_enrolled_list` with `query`. `book_get`: `activity_get`. `assign_submission_settings_update` and `assign_grading_settings_update`: `assign_settings_update`. `group_calendar_event_create`: `calendar_event_create` with `groupid`. Another rename: in `quiz_response_analysis_get`, `unchosen` becomes `answers_never_chosen`.",
       },
       {
         q: "Which assistant do I need?",
@@ -893,7 +900,7 @@ const en: Dict = {
       },
       {
         q: "What if the assistant makes a mistake?",
-        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (156 of 332), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. An irreversible action (a sent message, a permanent deletion) first goes through a preview and an approval.",
+        a: "Ask it to undo: the undo tool reverts nearly half of the kinds of write (155 of 329), with your rights. It is on by default, and the administrator can turn it off. For a wide change, a course snapshot taken before lets you go back. An irreversible action (a sent message, a permanent deletion) first goes through a preview and an approval.",
       },
       {
         q: "Is there a log of what the assistant does?",

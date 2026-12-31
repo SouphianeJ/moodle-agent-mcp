@@ -45,7 +45,7 @@ const fr: Dict = {
     ctaSecondary: 'Parcourir des exemples',
     facts: [
       { value: '68', count: 'scenarios', label: 'scénarios guidés' },
-      { value: '617', count: 'tools', label: 'outils Moodle' },
+      { value: '609', count: 'tools', label: 'outils Moodle' },
       { value: '4.1 – 5.3', label: 'versions de Moodle' },
     ],
     doorsTitle: 'Par où commencer',
@@ -107,7 +107,7 @@ const fr: Dict = {
       {
         tag: "Garder la main",
         title: "Vos droits Moodle, et l'annulation quand elle existe",
-        text: "L'assistant agit avec vos permissions Moodle, jamais plus. Près de la moitié des outils d'écriture (156 sur 332) peuvent être annulés si vous le lui demandez. Avant un changement large, il peut prendre un instantané du cours.",
+        text: "L'assistant agit avec vos permissions Moodle, jamais plus. Près de la moitié des outils d'écriture (155 sur 329) peuvent être annulés si vous le lui demandez. Avant un changement large, il peut prendre un instantané du cours.",
       },
     ],
     demo: {
@@ -181,40 +181,39 @@ const fr: Dict = {
     ],
     trustMore: "S'y ajoutent un accord avant toute action irréversible, un journal des écritures, l'annulation quand elle est possible et une coupure d'urgence.",
     news: {
-      title: "Nouveautés de la version 2.9.2",
+      title: "Nouveautés de la version 2.9.3",
       top: [
         {
-          title: "Concevoir une séquence variée",
-          text: "Un nouveau scénario répartit six façons d’apprendre : lire, chercher, débattre, s’entraîner, produire ensemble, rendre un travail personnel. Il montre d’abord son plan, puis crée les activités avec leurs consignes. Il peut aussi rééquilibrer une section existante, sans rien y supprimer.",
-          cta: "Voir le scénario",
-          page: 'scenarios',
-          hash: 'sequence_design',
+          title: "« Comment faire ? » : les étapes de votre site",
+          text: "Demandez « comment je fais pour… » : l'assistant répond avec les étapes de votre Moodle, les libellés exacts, le lien de la page et ce qui peut bloquer, sans rien écrire. Il propose ensuite de le faire pour vous. Environ 85 % des explications sont entièrement justes pour les besoins courants, nettement moins (55 à 63 %) pour des besoins rares : vérifiez sur la page.",
+          cta: "Lire la réponse dans la FAQ",
+          page: 'faq',
         },
         {
-          title: "Un jeu SCORM relié aux compétences",
-          text: "Chaque scène notée d’un jeu peut porter une compétence du cours. L’assistant lit ensuite les points de chaque étudiant par compétence, dans sa dernière partie, et consigne des preuves à partir du seuil que vous fixez. C’est vous qui évaluez la compétence.",
-          cta: "Voir le scénario",
-          page: 'scenarios',
-          hash: 'competency_evidence_from_game',
+          title: "Plus d'écritures attendent votre clic",
+          text: "Annuler une création après que des étudiants ou des collègues y ont ajouté du contenu, changer la note maximale d'une activité alors que des notes existent, réécrire un message du forum des annonces, joindre un fichier de commentaire que l'étudiant voit aussitôt : l'aperçu dit ce qui change, et rien n'est fait avant votre accord.",
+          cta: "Voir ce qui attend votre clic",
+          page: 'approval',
         },
         {
-          title: "Les réglages demandés sont écrits, ou refusés",
-          text: "Temps limité d’un devoir, seuils de blocage d’un forum, délai de grâce d’un quiz, tags, langue : l’assistant les écrit désormais comme le formulaire de Moodle. Un réglage qu’il ne sait pas écrire est refusé avec un message d’erreur, au lieu d’être ignoré en silence.",
+          title: "Les réglages d'une activité : ceux du formulaire",
+          text: "Pour créer ou modifier une activité, l'assistant n'écrit plus que les réglages que le formulaire de Moodle propose, avec les valeurs qu'il offre. Un autre nom ou une autre valeur est refusé, avec la raison.",
           cta: "Lire la réponse dans la FAQ",
           page: 'faq',
         },
       ],
       moreTitle: "Les autres nouveautés",
-      itemsTitle: "Dans la 2.9.2",
+      itemsTitle: "Dans la 2.9.3",
       items: [
-        "Supprimer un cours attend toujours votre clic dans Moodle, dans le mode d’accord par défaut, même si la corbeille ou une sauvegarde le garde. L’aperçu dit combien de personnes y sont inscrites et si une copie est gardée.",
-        "Pseudonymisation élargie : au niveau « Optimale », hors d’un cours, seul le personnel du site reste nommé. Les anciens étudiants et les comptes sans rôle reçoivent eux aussi une étiquette.",
-        "Un dessin dont un texte sort de l’image ou de sa forme est refusé, avec la correction à faire. Les images publiées dans un résumé de section, une étiquette ou une page s’adaptent à la largeur du texte.",
-        "Pour l’administrateur : une consigne d’établissement prête à coller, pour varier les activités des cours, avec une variante pour ABC Learning Design.",
-        "Le plugin s’affiche maintenant dans Moodle sous le nom « MagicMood (serveur MCP pour Moodle) ». Son composant `local_mcpcourse`, ses adresses et ses réglages ne changent pas.",
+        "Neuf outils en double sont retirés : un autre outil faisait déjà la même chose. Le remplaçant de chacun est donné dans la FAQ.",
+        "Rapports et pseudonymisation : un rapport personnalisé donne les dates concernant une personne au jour près, ne trie plus selon des noms masqués et refuse une condition ou un filtre sur une personne.",
+        "L'annulation garde le travail d'un collègue sur une entrée de glossaire ou de base de données et sur une page de leçon. Un appel dont toutes les étapes ont été refusées échoue au lieu de répondre « réussi ».",
+        "Analyse d'un quiz : l'assistant n'ajoute plus les étudiants qui ont échoué à plusieurs questions quand personne ne l'a demandé.",
+        "Pour l'administrateur : la page « Première mise en service » dit quand le connecteur ne répond pas, et les pages d'administration sont dans la langue de l'administrateur.",
       ],
-      beforeTitle: "Déjà dans la 2.9 et la 2.9.1",
+      beforeTitle: "Déjà dans la 2.9, la 2.9.1 et la 2.9.2",
       before: [
+        "Dans la 2.9.2 : un scénario pour concevoir une séquence variée, un jeu SCORM relié aux compétences, la suppression d'un cours toujours soumise à votre clic, une pseudonymisation élargie hors d'un cours, un dessin refusé quand son texte déborde, et le nom MagicMood dans Moodle.",
         "Huit scénarios ajoutés depuis la 2.7 : escape game tiré d’un chapitre, quiz de rappel espacés, quiz écrit à partir du cours, remédiation après un quiz, relance des décrocheurs, conseil de classe, preuves de compétences à partir d’un quiz, accessibilité d’un cours.",
         "Après un quiz, l’assistant peut lire en un appel quels étudiants ont choisi chaque réponse d’une question.",
         "La page d’approbation est dans votre langue : pour une relance, vous y lisez les destinataires et le message avant de cliquer.",
@@ -821,7 +820,15 @@ const fr: Dict = {
       },
       {
         q: "Les réglages que je demande pour une activité sont-ils bien enregistrés ?",
-        a: "Oui, ou l'assistant reçoit un refus. Depuis la 2.9.2, les réglages propres au formulaire d'un devoir, d'un forum ou d'un quiz (temps limité, seuils de blocage, délai de grâce…) sont écrits comme Moodle le ferait, ainsi que les tags, la langue et la catégorie de notes. Un réglage que l'outil ne sait pas écrire est refusé avant toute modification, avec un message d'erreur.",
+        a: "Oui, ou l'assistant reçoit un refus. Depuis la 2.9.2, les réglages propres au formulaire d'un devoir, d'un forum ou d'un quiz (temps limité, seuils de blocage, délai de grâce…) sont écrits comme Moodle le ferait, ainsi que les tags, la langue et la catégorie de notes. Depuis la 2.9.3, seuls les réglages du formulaire de l'activité sont acceptés, avec les valeurs que le formulaire propose. Un réglage que l'outil ne sait pas écrire est refusé avant toute modification, avec un message d'erreur qui en donne la raison.",
+      },
+      {
+        q: "Puis-je demander à l'assistant comment faire quelque chose dans Moodle ?",
+        a: "Oui. Écrivez votre besoin avec vos mots, par exemple « comment je fais pour que mes élèves rendent un devoir en groupe ? ». L'assistant répond avec les étapes de votre site : la page et son lien, les libellés exacts dans votre langue, les réglages à changer et ce qui peut bloquer, par exemple un droit manquant. Il n'écrit rien dans Moodle ; il propose ensuite de le faire pour vous, avec votre accord. Mesuré sur des besoins écrits par d'autres, environ 85 % des explications sont entièrement justes pour les besoins courants, et 55 à 63 % pour des besoins rares ou jamais vus : un réglage placé au mauvais endroit, une option qui n'existe pas. Vérifiez les étapes sur la page avant de vous y fier.",
+      },
+      {
+        q: "Un outil que j'utilisais n'existe plus. Que le remplace-t-il ?",
+        a: "La 2.9.3 retire neuf outils qui en doublaient un autre, sans alias : un client qui les appelle reçoit « outil inconnu ». `badge_criteria_get` : `badge_get`. `quiz_attempt_grading_status_get` : `quiz_attempt_get`. `group_visibility_get` : `group_get`. `assign_submission_get` : `assign_grading_status_get`. `course_enrolled_search` : `course_enrolled_list` avec `query`. `book_get` : `activity_get`. `assign_submission_settings_update` et `assign_grading_settings_update` : `assign_settings_update`. `group_calendar_event_create` : `calendar_event_create` avec `groupid`. Autre changement de nom : dans `quiz_response_analysis_get`, `unchosen` devient `answers_never_chosen`.",
       },
       {
         q: "Quel assistant faut-il ?",
@@ -901,7 +908,7 @@ const fr: Dict = {
       },
       {
         q: "Et si l'assistant se trompe ?",
-        a: "Demandez-lui d'annuler : l'outil d'annulation défait près de la moitié des types d'écriture (156 sur 332), avec vos droits. Il est activé par défaut, et l'administrateur peut le retirer. Pour un changement large, un instantané de cours pris avant permet de revenir en arrière. Une action irréversible (message envoyé, suppression définitive) passe d'abord par un aperçu et un accord.",
+        a: "Demandez-lui d'annuler : l'outil d'annulation défait près de la moitié des types d'écriture (155 sur 329), avec vos droits. Il est activé par défaut, et l'administrateur peut le retirer. Pour un changement large, un instantané de cours pris avant permet de revenir en arrière. Une action irréversible (message envoyé, suppression définitive) passe d'abord par un aperçu et un accord.",
       },
       {
         q: "Y a-t-il un journal de ce que fait l'assistant ?",
