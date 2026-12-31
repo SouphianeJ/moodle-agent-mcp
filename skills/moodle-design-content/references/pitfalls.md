@@ -1,7 +1,7 @@
 # Pitfalls, by version
 
 What Moodle removes, what an editor removes, what breaks on a phone, in dark mode or in the mobile app. Measured on Moodle 4.1
-and 5.3 with theme Boost (and Classic on 4.1), on texts written by the tools of the plugin (`docs/etudes/z292c-2026-12/`).
+and 5.3 with theme Boost (and Classic on 4.1), on texts written by the tools of the plugin.
 Moodle always stores the HTML as sent: what follows happens when the text is shown.
 
 ## Cleaned surfaces: forum posts, glossary entries, wiki pages

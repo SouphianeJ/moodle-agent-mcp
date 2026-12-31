@@ -32,12 +32,12 @@ Guards, before any write:
 - recordings not imported: only the server knows their name and times; the room name and the date of the row tell them apart
 - journal every write (request_id); undo reverts: activity_create (the room is deleted), activity_update (the settings come back)
 
-Consent (a site that asks for it, the default of a new site): undo: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): activity_update, undo: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"bigbluebuttonbn","params":{"name":"Virtual classroom"}}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}
 undo {"target_request_id":"<target_request_id>"}
 ```

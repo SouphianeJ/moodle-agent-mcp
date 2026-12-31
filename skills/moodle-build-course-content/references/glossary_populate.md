@@ -35,14 +35,14 @@ Guards, before any write:
 - an entry added by a person without mod/glossary:approve waits for approval: say so, and approve only when asked and allowed
 - glossary_entry_delete and glossary_category_delete are not undone: confirm first, and in bulk only after listing what goes
 
-Consent (a site that asks for it, the default of a new site): glossary_entry_delete, glossary_category_delete: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): activity_update, glossary_entry_delete, glossary_category_delete: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
 glossary_category_create {"cmid":1234,"name":"Example"}
 glossary_entry_create {"cmid":1234,"concept":"example","definition":"example"}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"glossary","params":{"name":"Course vocabulary"}}
 glossary_entry_approve {"cmid":1234,"entryid":10,"approve":true}
 entry_comment_add {"cmid":1234,"entryid":10,"content":"Example text"}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}

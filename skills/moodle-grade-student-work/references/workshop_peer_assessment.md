@@ -31,6 +31,7 @@ Guards, before any write:
 
 - personal data: names and grades go to the teacher only; counts first, then each list filtered on what the follow-up needs, read to its end (has_more, page, perpage) since a reminder reaches everyone concerned
 - sent messages cannot be recalled: show the list of late reviewers and the text to the teacher, and send after the confirmation
+- one call of message_send_to_users per text, never one per person: everyone who gets the same text goes in one call (200 people at most). When the text names what each person still has to do, first group the people who miss the same things and write one text per group: a different text per person is a call per person, which meets the rate limit of the site. When a call answers too many requests, wait the seconds it gives, then write only to the people not reached yet
 - the grading evaluation writes the grading grades of the reviewers from the assessments in; run it in the evaluation phase, once the assessments are in, and after the teacher confirms
 - journal every write (request_id); undo reverts: workshop_phase_switch (the phase only: the grades that a switch to closed already pushed to the gradebook stay there); no undo for: workshop_grading_evaluate_commit, message_send_to_users
 

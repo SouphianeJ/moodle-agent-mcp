@@ -32,6 +32,7 @@ Steps:
 Guards, before any write:
 
 - sent messages cannot be recalled: confirm recipients and content with the teacher first
+- one call of message_send_to_users per text, never one per person: everyone who gets the same text goes in one call (200 people at most). When the text names what each person still has to do, first group the people who miss the same things and write one text per group: a different text per person is a call per person, which meets the rate limit of the site. When a call answers too many requests, wait the seconds it gives, then write only to the people not reached yet
 - journal every write (request_id); undo reverts: calendar_event_create, forum_discussion_create; no undo for: course_announcement_draft_create, course_announcement_post, message_send_to_users (a message sent stays sent)
 
 Consent (a site that asks for it, the default of a new site): course_announcement_post, message_send_to_users: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.

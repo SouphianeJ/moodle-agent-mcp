@@ -43,7 +43,7 @@ Consent (a site that asks for it, the default of a new site): workshop_assessmen
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"workshop","params":{"name":"Peer review","strategy":"accumulative"}}
 workshop_phase_switch {"cmid":1234,"phase":20}
 activity_groupmode_update {"cmid":1234,"groupmode":1}
 workshop_allocation_auto {"cmid":1234}

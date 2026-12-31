@@ -7,7 +7,8 @@ Every point below is a defect seen in real games built by agents, or what avoide
 - **Values**: take them from `values` of `scorm_game_schema_get`, which says what each one shows. `casque` is the headset
   of a call centre; the hard hat is `casque_chantier`. `bilan` is an office meeting room: an ending keeps the setting of
   its place (kitchen, building site, gym, campsite...). `plein_air` is neutral outdoors; `camping` shows tents and a lake.
-- **Real branches**: at least 2 choices whose options lead to different scenes (`suite`); gauges that only pick the ending
+- **Real branches**: at least 2 choices whose options lead to different scenes (`suite`), 1 in an escape game, an
+  investigation or a risk spotting, whose scenes follow one another; gauges that only pick the ending
   make a linear story. 3 endings at least, each reachable (`checks.endings_reached`).
 - **Consistent texts**: the scene after an option tells what that option did ("I wait" must not lead to "the child is
   taken care of"). An ending titled as a success is reached only with a passing score; pick the endings on `score` when

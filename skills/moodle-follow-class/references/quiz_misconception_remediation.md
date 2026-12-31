@@ -49,6 +49,7 @@ group_create {"courseid":42,"name":"Group A","description":"Tutorial subgroup","
 grouping_create {"courseid":42,"name":"Tutorial groups","description":"Grouping for tutorial groups"}
 grouping_group_add {"courseid":42,"groupingid":7,"groupid":15}
 group_members_add_bulk {"courseid":42,"groupid":5,"userids":[7]}
+h5pactivity_create_from_params {"courseid":42,"section":1,"name":"One question","library":"H5P.MultiChoice 1.16","params":{"question":"<p>2+2 ?</p>","answers":[{"text":"<div>4</div>","correct":true},{"text":"<div>5</div>","correct":false}]}}
 message_send_to_users {"courseid":42,"message":"Example text","userids":[7]}
 undo {"target_request_id":"<target_request_id>"}
 ```

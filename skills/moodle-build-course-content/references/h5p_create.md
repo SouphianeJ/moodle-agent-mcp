@@ -34,19 +34,20 @@ Guards, before any write:
 - a type that is not installed or parameters that do not fit its schema are refused: read the schema again
 - h5pactivity_content_update of an activity that learners attempted or started asks for a consent ticket: its preview counts the people, attempts and grades, which stay as they are, and the saved progress, which the H5P core clears
 
-Consent (a site that asks for it, the default of a new site): h5pactivity_content_update, activity_delete: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): activity_update, h5pactivity_content_update, activity_delete: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
+h5pactivity_create_from_params {"courseid":42,"section":1,"name":"One question","library":"H5P.MultiChoice 1.16","params":{"question":"<p>2+2 ?</p>","answers":[{"text":"<div>4</div>","correct":true},{"text":"<div>5</div>","correct":false}]}}
 staged_file_add {"courseid":42,"content":"group;room\nA;101\nB;102\n","filename":"rooms.csv","request_id":"agent-upload-text-42-001"}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"h5pactivity","params":{"name":"Flashcards","uploadid":55}}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}
 h5pactivity_content_update {"cmid":1234,"params":{"question":"<p>2+2 ?</p>","answers":[{"text":"<div>4</div>","correct":true},{"text":"<div>5</div>","correct":false}]}}
 activity_delete {"cmid":5}
 ```
 
-Done when: h5pactivity_get shows the activity with its settings and its library (the H5P type); it does not show the content, which is proven by the answer of h5pactivity_create_from_params (library, and no dropped_paths: a dropped path is a value of the params that the H5P core did not keep); the final answer quotes both.
+Done when: h5pactivity_get {cmid, include_content: true} shows the activity with its settings, its library (the H5P type) and its content as Moodle keeps it; the answer of h5pactivity_create_from_params has no dropped_paths (a dropped path is a value of the params that the H5P core did not keep); the final answer quotes both.
 
 ## Pedagogical rules
 

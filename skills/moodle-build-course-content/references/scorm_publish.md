@@ -31,13 +31,13 @@ Guards, before any write:
 - journal every write (request_id); undo reverts: activity_create, activity_update, scorm_package_replace (the package before); no undo for: staged_file_add, activity_completion_settings_update
 - a package that Moodle cannot read is refused with its reason: report it, do not retry with the same file
 
-Consent (a site that asks for it, the default of a new site): scorm_package_replace: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): activity_update, scorm_package_replace: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
 staged_file_add {"courseid":42,"content":"group;room\nA;101\nB;102\n","filename":"rooms.csv","request_id":"agent-upload-text-42-001"}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"scorm","params":{"name":"The dispensary game","uploadid":55}}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}
 scorm_package_replace {"cmid":1234,"uploadid":10}

@@ -35,6 +35,7 @@ Guards, before any write:
 
 - personal data: the lists go to the teacher only; a message never names another person nor a grade
 - nothing is sent before the agreement of the teacher on the segments, their lists and their texts; sent messages cannot be recalled
+- one call of message_send_to_users per text, never one per person: everyone who gets the same text goes in one call (200 people at most). When the text names what each person still has to do, first group the people who miss the same things and write one text per group: a different text per person is a call per person, which meets the rate limit of the site. When a call answers too many requests, wait the seconds it gives, then write only to the people not reached yet
 - separate groups are applied by each list: a teacher of one group reaches the students of their groups
 - journal every write (request_id); undo reverts: assign_extension_set, reengagement_create, activity_availability_update; no undo for: message_send_to_users
 

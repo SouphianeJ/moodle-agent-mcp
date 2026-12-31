@@ -17,7 +17,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - the riddles: question_category_list {courseid}, question_list {courseid, categoryid} on the chapter, then question_get {courseid, questionid} for each question kept (5 to 8): its text, its options and its right answer are copied into a scene question of the game (enonce, options, bonne, explication from the feedback); the list of the riddles, each with its source question, goes to the teacher with the hidden game, whose review is the game played before it is shown
-- the game: scorm_game_schema_get {profile: "recit"}; start from its example (keep its personnages, its variables and a decor of its list) and replace its scenes: one scene recit opens the escape, then one scene question per riddle in a row (each a lock, suite to the next), then one scene fin; a hint (indice) may quote a term of the glossary (glossary_entries_list {cmid}); meta.score "quiz" makes the grade the share of riddles solved, meta.seuil_reussite is the pass mark
+- the game: scorm_game_schema_get {profile: "recit"}; start from its example (keep its personnages and a decor of its list), replace its scenes, and replace its variables by those that the new scenes use, or by one flag when they use none (variables: {evasion: {type: "drapeau", initial: false}}): one scene recit opens the escape, then one scene question per riddle in a row (each a lock, suite to the next), then one scene fin; a hint (indice) may quote a term of the glossary (glossary_entries_list {cmid}); meta.score "quiz" makes the grade the share of riddles solved, meta.seuil_reussite is the pass mark
 - a request that names the chapter is the agreement to build: build and create the hidden activity in the same turn, since nothing reaches a student before the teacher has played it
 - the build: scorm_game_build {courseid, game}; a refusal names each error and its JSON path: correct it and build again, never send the same game twice
 - the activity: activity_create {courseid, section, module: "scorm", params: {name, uploadid, maxgrade: 100, grademethod: 1, visible: 0}} with the display settings that the next_step of the builder gives; scorm_get {cmid} reads its package; give view_url to the teacher to play it
@@ -44,7 +44,7 @@ Consent (a site that asks for it, the default of a new site): scorm_package_repl
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"scorm","params":{"name":"The dispensary game","uploadid":55}}
 scorm_package_replace {"cmid":1234,"uploadid":10}
 activity_visibility_set {"cmid":5,"visible":0}
 undo {"target_request_id":"<target_request_id>"}

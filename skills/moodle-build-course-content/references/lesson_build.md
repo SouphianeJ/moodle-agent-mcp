@@ -40,7 +40,7 @@ Consent (a site that asks for it, the default of a new site): lesson_page_delete
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"lesson","params":{"name":"The water cycle"}}
 lesson_page_create {"cmid":1234,"qtype":"content","title":"Example","answers":[{"answer":"Continue","jumpto":"nextpage"}]}
 lesson_page_create {"cmid":1234,"qtype":"multichoice","title":"Q1","contents":"<p>3/4 = ?</p>","answers":[{"answer":"0.75","response":"Right.","jumpto":"nextpage","score":1},{"answer":"0.34","response":"No.","jumpto":"thispage","score":0}]}
 lesson_page_create {"cmid":1234,"qtype":"truefalse","title":"Q2","contents":"<p>1/2 = 0.5</p>","answers":[{"answer":"True","response":"Right.","jumpto":"nextpage","score":1},{"answer":"False","response":"No.","jumpto":"thispage","score":0}]}

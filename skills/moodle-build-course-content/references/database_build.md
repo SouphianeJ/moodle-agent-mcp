@@ -42,7 +42,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 ```text
 data_field_create {"cmid":1234,"type":"text","name":"Example"}
 data_entry_create {"cmid":1234,"values":[{"name":"Title","value":"Wind turbine"},{"fieldid":21,"value":"2026-06-01"}]}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"data","params":{"name":"Field observations"}}
 data_entry_approve {"cmid":1234,"entryid":10,"approve":true}
 data_field_delete {"cmid":1234,"fieldid":10}
 ```

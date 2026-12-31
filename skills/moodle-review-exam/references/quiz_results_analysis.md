@@ -17,6 +17,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 - read-only
 - quiz_results_insight_get first: one call gives the summary, the figures and flags of every question and the answers of the questions concerned; quiz_statistics_get and quiz_response_analysis_get only to go further on a question, one student last
+- who chose a wrong answer: quiz_response_students_list {cmid, slot, answerid}, one call per question, never the attempts one by one
 - to read the flags and write the review for the teacher, use the agent skill moodle-review-exam when it is installed: a flag is a signal to check, never a conclusion
 - who did not take the quiz, who went over the time, when each person started and handed in: quiz_attempts_list {cmid, include_not_attempted: true}
 
@@ -25,12 +26,12 @@ Steps:
 1. Read first (pre): `course_get`, `activity_list`, `quiz_attempts_list`
 2. Write (run): `quiz_results_insight_get`, `quiz_statistics_get`, `quiz_response_analysis_get`
 3. When needed (opt): `quiz_question_list?drawn`, `quiz_attempt_review_get?student`, `question_get?review`
-4. Prove the result (check): `quiz_statistics_get`
+4. Prove the result (check): `quiz_statistics_get`, `quiz_response_students_list?who_chose`
 5. Close with `session_check`.
 
 Guards, before any write:
 
-- personal data: report findings to the teacher only; students by number, never contact them from here
+- personal data: report findings to the teacher only; students by number, by name when the teacher asks who; never contact them from here
 - never add on your own who failed several questions or is in several lists (no name, no count): the list of one wrong answer misses the students who failed otherwise; only when the teacher asks, compute it from every wrong answer of each question (py_run when the site offers it), never by eye
 - read-only: no writes without an explicit request
 - questions are paged (page, perpage): a first page of 20 to 50, the next ones (has_more) only to analyse every question; the review of one attempt (compact) comes last

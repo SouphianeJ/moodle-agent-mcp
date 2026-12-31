@@ -39,7 +39,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 ```text
 wiki_page_create {"cmid":1234,"title":"Example"}
 wiki_page_update {"cmid":1234,"pageid":10,"content":"Example text","version":1}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"wiki","params":{"name":"Class wiki","firstpagetitle":"Home"}}
 ```
 
 Done when: wiki_page_get shows the new content at the next version, and wiki_page_versions_list lists the save.

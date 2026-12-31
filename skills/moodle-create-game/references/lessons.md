@@ -5,7 +5,8 @@ Short rules, each one a defect seen in a real game. Read the section you need; `
 ## The palette: use what the engine offers
 
 - **Pedagogy**: the options of a question and of a choice are shuffled by default (`melanger: false` keeps an order, e.g. a
-  scale or "all of the above" last); give a `retour` to every option (why it is right or wrong); the report at the end
+  scale or steps in time; never an option "all of the above"); give a `retour` to every option (why it is right
+  or wrong); the report at the end
   reviews the missed questions with their explanation; `meta.a_retenir` (3 to 5 points), boxes `encadre`, lists "- ".
 - **Visual**: pick the setting of each scene from `values` (a trade, a sport, a night, snow, fog), a screen for a message or
   a sheet, a worker outfit and its protective equipment; objects are never worn by a character.

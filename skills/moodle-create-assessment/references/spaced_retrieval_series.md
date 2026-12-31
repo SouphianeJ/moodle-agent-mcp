@@ -51,7 +51,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 ```text
 quiz_create {"courseid":42,"section":1,"name":"Midterm Quiz","intro":"<p>Closed-book assessment.</p>","timeopen":1770000000,"timeclose":1770003600,"timelimit":3600,"attempts":1,"grademax":20,"questionsperpage":1}
 quiz_question_random_add {"cmid":88,"categoryname":"Final exam sports traumatology L2 2026","numbertoadd":10,"includesubcategories":false,"page":1,"maxmark":1}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":0,"module":"qbank","params":{"name":"Question bank of the course"}}
 question_category_create {"courseid":42,"name":"Example"}
 quiz_create_with_questions {"courseid":42,"section":1,"category":{"name":"European capitals"},"quiz":{"name":"Capitals quiz","intro":"<p>Knowledge check quiz.</p>","attempts":1,"questionsperpage":1},"questions":[{"name":"France","qtype":"multichoice","questiontext":"What is the capital of France?","answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}],"page":1,"maxmark":1}]}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}

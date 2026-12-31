@@ -39,7 +39,7 @@ Guards, before any write:
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"forum","params":{"name":"Debate","intro":"<p>Should we ban cars in cities?</p>"}}
 quiz_create_with_questions {"courseid":42,"section":1,"category":{"name":"European capitals"},"quiz":{"name":"Capitals quiz","intro":"<p>Knowledge check quiz.</p>","attempts":1,"questionsperpage":1},"questions":[{"name":"France","qtype":"multichoice","questiontext":"What is the capital of France?","answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}],"page":1,"maxmark":1}]}
 assign_create {"courseid":42,"name":"Example"}
 section_create {"courseid":42,"name":"Revision","summary":"<p>Revision materials</p>","visible":true}

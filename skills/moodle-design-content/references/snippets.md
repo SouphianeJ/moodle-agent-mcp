@@ -3,8 +3,7 @@
 Each block below was written by the tools of the plugin as an editing teacher, then opened as a student on Moodle 4.1 and 5.3
 (theme Boost) at 320, 390, 768 and 1280 px: nothing removed, nothing wider than the text, no word cut, no accessibility fault; then a second time in a text area of the
 course page. Copy the
-block, change the words, keep the classes and the styles. The captures are in the study of the bench
-(`docs/etudes/z292c-2026-12/`, one line per snippet, same names).
+block, change the words, keep the classes and the styles.
 
 **Everywhere** means that the block also survives in the cleaned surfaces (forum posts, glossary entries, wiki pages);
 **teacher surfaces** means that it does not: there, use the block that the note names.

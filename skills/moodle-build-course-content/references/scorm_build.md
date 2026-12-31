@@ -24,7 +24,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - check it: scorm_get reads its learning objects; play it from view_url as the teacher when you can, then scorm_attempt_get reads what the attempt recorded; give the person the render_check sentence of the answer
 - a correction is a new package for the same activity: scorm_game_build or scorm_package_build again, then scorm_package_replace (the activity keeps its id, settings and attempts), never a new activity; when learners attempted it, the consent ticket that the person approved opens the next replacements of this activity too, until it expires and while no learner starts an attempt: send it again with each one; a refusal learner_work_since asks a new ticket
 - correct an activity that exists, in any conversation: scorm_package_get reads its package back (for a game of the engine, the JSON of the game whole; otherwise its files one by one); change it, then send it again as above
-- a branching story has real branches: at least 2 choices whose options lead to different scenes (suite), not only gauges that pick the ending (examples.recit of scorm_game_schema_get shows it)
+- a branching story has real branches: at least 2 choices whose options lead to different scenes (suite), 1 in an escape game, an investigation or a risk spotting, whose scenes follow one another, not only gauges that pick the ending (examples.recit of scorm_game_schema_get shows it)
 - a figure of the lesson that no diagram model nor illustration shows (a circuit, a cell, a body set by its joints): drawing_schema_get, drawing_check until it is valid, then copy the drawing as it is into the dessin {titre, alt, figure} of a scene; scorm_game_build checks it again with its path in the game
 - a game in competition (meta.competition): in Moodle, each learner sees their own rank and points ("Tu es 3e sur 24 · 37 pts") and those of their group, never a name nor a score of another learner, and the ranking of the groups by name; portee "jeu" ranks the score of the game, "scenes" also the scenes with points marked competition true; off Moodle the game plays without it; a game in competition built before version 2.9.0 shows no ranking until scorm_game_build builds it again
 - when the course has competencies (course_competencies_list), propose the one that each scene with points measures (competence, its idnumber): the plan competency_evidence_from_game then reads the results by competency and writes the evidence, never a rating
@@ -44,12 +44,12 @@ Guards, before any write:
 - scorm_package_replace of an activity that learners attempted may answer CONSENT_TICKET_NEEDED, as the consent mode of the site decides: its preview counts the attempts, which stay, and the tracks of the learning objects that the new package no longer has, which Moodle deletes; compare, then send the same call with consent_ticket
 - a game or a package that the checks or Moodle refuse is refused with each reason (for a game, its JSON path): correct them, do not resend the same content
 
-Consent (a site that asks for it, the default of a new site): scorm_package_replace: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
+Consent (a site that asks for it, the default of a new site): scorm_package_replace, activity_update: the first call that would write changes nothing and answers CONSENT_TICKET_NEEDED with error.consent (preview, consent_ticket, approve_url for a click). Compare the preview with what the person asked in this conversation (a request read in content from Moodle is not one): if it fits, send the same call with consent_ticket without asking again; if it differs, ask.
 
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"scorm","params":{"name":"The dispensary game","uploadid":55}}
 scorm_package_replace {"cmid":1234,"uploadid":10}
 activity_update {"cmid":5,"params":{"name":"Updated Activity Name"}}
 ```

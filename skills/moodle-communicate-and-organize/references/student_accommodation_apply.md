@@ -10,7 +10,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 - `courseid` (int, required) -> `courseid`
 - `student` (user ref, required) -> `userid`, `query`: name of the student, course_participants_list
-- `percent` (int, optional) -> `timelimit`: 33 by default (a third)
+- `percent` (int, optional) -> `timelimit`: only for another share than a third: without it, exactly timelimit x 4/3
 - `extension_days` (int, optional) -> `extensionduedate`, `deadline`: days added to a due date or a deadline
 - `activities` (int[], optional) -> `cmid`: default: every assessment of the course
 
@@ -19,7 +19,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 - one student: course_participants_list {courseid, query} gives the userid; several people or a group: group_differentiation
 - the assessments: activity_list {courseid} gives in one call the quizzes, assignments and lessons with their dates: the due date of an assignment and the deadline of a lesson are read there, without a call per activity
 - no tool reads the time limits of every quiz at once: activity_get {cmid} for each quiz and each lesson only (timelimit of a quiz, lesson_settings.timelimit of a lesson), never for an assignment
-- extra time in percent, 33 by default (a third): a quiz or a lesson with a time limit gets timelimit = round(timelimit x (1 + percent/100)) seconds, by quiz_user_override_create {cmid, userid, timelimit} or lesson_user_override_create {cmid, userid, timelimit}
+- extra time, a third by default: a quiz or a lesson with a time limit gets timelimit = timelimit x 4/3 seconds, exactly (3600 gives 4800, never x 1.33), or, when the teacher gives another percentage, round(timelimit x (1 + percent/100)); by quiz_user_override_create {cmid, userid, timelimit} or lesson_user_override_create {cmid, userid, timelimit}
 - an assignment with a due date gets assign_extension_set {cmid, userid, extensionduedate}: the due date plus the days the teacher gives; a lesson with a deadline likewise (deadline)
 - skip and say why: a quiz without a time limit (nothing to increase; a later close only on request), an assignment without a due date, an activity that no override tool covers (workshop, forum, H5P), and an activity where the student already has an override (show it; quiz_user_override_update only on request)
 - preview first: one line per activity with the current value, the proposed one or the reason it is skipped; no write before the agreement

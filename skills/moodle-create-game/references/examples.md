@@ -113,7 +113,7 @@ Un acide sur la paillasse, une projection dans l'œil : les bons gestes, dans le
 
 Avant l'arrivée des camions, faites le tour de l'entrepôt : repérez ce qui peut blesser, et traitez-le.
 
-- Genre: branching story, 1 choice that branches, 8 scenes, 3 endings.
+- Genre: scenes that follow one another, 1 choice that branches, 8 scenes, 3 endings.
 - Settings: `entrepot` (matin, midi).
 - Characters: `gilet_hv` + `casque_chantier` (Responsable de quai); `combinaison` (Cariste).
 - Objects: `chariot`, `colis`, `alerte`, `gilet`, `cone`, `panneau_danger`.
@@ -123,7 +123,7 @@ Avant l'arrivée des camions, faites le tour de l'entrepôt : repérez ce qui pe
 
 La ville est tombée. Trois énigmes de physique ouvrent la porte du bunker avant la nuit.
 
-- Genre: branching story, 1 choice that branches, 11 scenes, 3 endings.
+- Genre: scenes that follow one another, 1 choice that branches, 11 scenes, 3 endings.
 - Settings: `ville_ruines`, `metro_desaffecte`, `labo_abandonne`, `bunker`, `terrain_vague`.
 - Characters: `survivant` (Survivante).
 - Objects: `carte_tresor`, `radio`, `parchemin`, `coffre`.
@@ -133,7 +133,7 @@ La ville est tombée. Trois énigmes de physique ouvrent la porte du bunker avan
 
 Au village, on accuse le meunier d'être un loup-garou. Faits ou rumeurs ? À vous d'enquêter.
 
-- Genre: branching story, 1 choice that branches, 10 scenes, 3 endings.
+- Genre: scenes that follow one another, 1 choice that branches, 10 scenes, 3 endings.
 - Settings: `taverne` (soir), `chateau` (soir), `ferme` (matin, soir), `foret_morte`.
 - Characters: `lunettes` (Enquêtrice); `barbe` (Meunier); `tablier` (Aubergiste).
 - Objects: `empreinte`, `loupe`, `parchemin`.

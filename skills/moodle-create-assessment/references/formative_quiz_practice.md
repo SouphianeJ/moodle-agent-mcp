@@ -41,12 +41,13 @@ Guards, before any write:
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":0,"module":"qbank","params":{"name":"Question bank of the course"}}
 question_category_create {"courseid":42,"name":"Example"}
 question_upsert {"courseid":42,"name":"Capital of France","qtype":"multichoice","questiontext":"Which city is the capital of France?","categoryname":"Midterm 2026","create_category_if_missing":true,"answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}]}
 quiz_create_with_questions {"courseid":42,"section":1,"category":{"name":"European capitals"},"quiz":{"name":"Capitals quiz","intro":"<p>Knowledge check quiz.</p>","attempts":1,"questionsperpage":1},"questions":[{"name":"France","qtype":"multichoice","questiontext":"What is the capital of France?","answers":[{"text":"Paris","fraction":1},{"text":"Lyon","fraction":0}],"page":1,"maxmark":1}]}
 activity_completion_settings_update {"cmid":62,"completion":2,"completionposts":1}
 question_import_file {"courseid":42,"categoryname":"Midterm 2026","filename":"questions.txt","format":"aiken","base64Content":"SXMgdGhlIGNhbXBhaWduIGEgdGVzdD8KQS4gWWVzCkIuIE5vCkFOU1dFUjogQQo=","create_category_if_missing":true}
+h5pactivity_create_from_params {"courseid":42,"section":1,"name":"One question","library":"H5P.MultiChoice 1.16","params":{"question":"<p>2+2 ?</p>","answers":[{"text":"<div>4</div>","correct":true},{"text":"<div>5</div>","correct":false}]}}
 ```
 
 Done when: quiz_question_list shows the agreed question count and activity_get the immediate-feedback review options; the final answer quotes what they return.

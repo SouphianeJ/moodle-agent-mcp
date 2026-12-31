@@ -42,7 +42,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 ```text
 attendance_session_create {"cmid":1234,"sessdate":1767222000,"groupid":5}
 attendance_take {"cmid":1234,"sessionid":10,"statuses":[{"userid":7,"acronym":"P"}]}
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"attendance","params":{"name":"Attendance"}}
 undo {"target_request_id":"<target_request_id>"}
 ```
 

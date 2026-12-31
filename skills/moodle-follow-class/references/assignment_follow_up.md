@@ -30,7 +30,8 @@ Steps:
 Guards, before any write:
 
 - personal data: names go to the teacher only; the totals first, then each list filtered on the status the follow-up needs, read to its end (has_more, page, perpage) since a reminder reaches everyone concerned
-- sent messages cannot be recalled: show the list and the text to the teacher, and send after the confirmation (message_send_to_users takes the whole list in one call)
+- sent messages cannot be recalled: show the list and the text to the teacher, and send after the confirmation
+- one call of message_send_to_users per text, never one per person: everyone who gets the same text goes in one call (200 people at most). When the text names what each person still has to do, first group the people who miss the same things and write one text per group: a different text per person is a call per person, which meets the rate limit of the site. When a call answers too many requests, wait the seconds it gives, then write only to the people not reached yet
 - an extension is granted only to the people the teacher names, after confirmation, in one call with userids (assign_extension_set: one result per person, a refused person never stops the others)
 - anonymous assignment (assign_get blindmarking 1, identities not revealed): the people who have not submitted come with a participantkey and no userid or name, and message_send_to_users and assign_extension_set take only a userid, a username or an e-mail, so they refuse: the identities must be revealed first (the teacher does it in Moodle, on the grading page: "Reveal student identities", which cannot be taken back); say it and stop, never guess who is who
 - journal every write (request_id); undo reverts: assign_extension_set; no undo for: message_send_to_users

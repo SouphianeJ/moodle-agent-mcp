@@ -40,7 +40,7 @@ Guards, before any write:
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"choice","params":{"name":"Project topic","options":["Topic A","Topic B"]}}
 feedback_question_upsert {"cmid":42,"type":"label","content":"<p>Thank you!</p>"}
 choice_options_update {"cmid":42,"options":["Monday","Tuesday (afternoon)","Wednesday"],"limits":[5,5,10],"limitanswers":true}
 activity_dates_update {"cmid":1234,"duedate":1767222000,"cutoffdate":1767308400}

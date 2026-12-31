@@ -44,7 +44,7 @@ Consent (a site that asks for it, the default of a new site): certificate_issue,
 Minimal call of each write (placeholder ids 42, 1234: replace the ids and the values, keep the names):
 
 ```text
-activity_create {"courseid":2,"section":1,"module":"url","params":{"name":"Moodle Docs","externalurl":"https://docs.moodle.org"}}
+activity_create {"courseid":2,"section":1,"module":"customcert","params":{"name":"Certificate of completion","templateid":5}}
 certificate_issue {"templateid":10,"userids":[7]}
 undo {"target_request_id":"<target_request_id>"}
 ```

@@ -11,7 +11,7 @@ you propose, so that the teacher only corrects what does not suit. Do not build 
 | **Objective**, in one sentence | every scene serves it; the points to remember come from it | from the request |
 | **Genre**: branching story, management game (budget, rounds, indicators), memory game (pairs to find), steps to put in order, timeline, timed quiz, text with gaps or mistakes, role play (a conversation), or another (crossword, hangman...) | it decides the way, below | story |
 | **Length**: 10, 20, 30 minutes | number of scenes (about one per minute) or of rounds | 10 minutes |
-| **Endings**: how many, what makes a good and a bad one | 3 endings at least, 2 real branches at least | good, middle, bad |
+| **Endings**: how many, what makes a good and a bad one | 3 endings at least, 2 real branches at least (1 in an escape game, an investigation or a risk spotting) | good, middle, bad |
 | **Scoring**: what makes the grade (the quiz alone, the decisions alone, or a mix such as 60 % decisions and 40 % quiz) and the **pass mark** | `meta.score`, `meta.seuil_reussite` | 60 % decisions + 40 % quiz, pass at 70 |
 | **Competition?** a ranking of the learners (each sees their own rank and points, and their group's), of the groups, after some mini-games | `meta.competition`, `competition` of a scene | none |
 | **Grade or practice?** and any completion or restriction downstream | a game with no score is created without a grade; `maxgrade`, completion | graded, passing at 70 |
