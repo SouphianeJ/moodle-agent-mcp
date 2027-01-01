@@ -1,7 +1,7 @@
 // Renders the motion of MagicMood to files, from the sources of this folder and of ../v6.
 //
 //   node render.mjs teaser          teaser/magicmood-teaser-fr-16x9.mp4 and -9x16.mp4
-//   node render.mjs still           plug/plug-logos-1672x941.webp, the picture of the cables with its logos
+//   node render.mjs still           plug/plug-names-1672x941.webp, the picture of the cables with the names of the assistants
 //   node render.mjs gif             out/teaser.gif (600 px wide: heavy, for the places that refuse a video)
 //   node render.mjs loops           out/home.mp4 and out/<pose>.webp, loops of 6 seconds (the poses on a transparent ground)
 //   node render.mjs sheet [16 9]    out/sheet.jpg: one picture every 1.2 s, to check the whole teaser at a glance
@@ -107,7 +107,7 @@ if (command === 'preview') {
         mp4(await frames('teaser', w, h, 30, duration), 30, join(here, `teaser/magicmood-teaser-fr-${name}.mp4`));
       }
     } else if (command === 'still') {
-      ffmpeg('-i', await frames('still', 1672, 941, 1, 1), '-frames:v', '1', '-c:v', 'libwebp', '-q:v', '92', join(here, 'plug/plug-logos-1672x941.webp'));
+      ffmpeg('-i', await frames('still', 1672, 941, 1, 1), '-frames:v', '1', '-c:v', 'libwebp', '-q:v', '92', join(here, 'plug/plug-names-1672x941.webp'));
     } else if (command === 'gif') {
       const filter = 'split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle';
       ffmpeg('-framerate', '12', '-i', await frames('teaser', 600, 338, 12, duration), '-vf', filter, join(out, 'teaser.gif'));

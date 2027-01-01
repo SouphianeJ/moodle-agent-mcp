@@ -4,7 +4,11 @@ import { burst, clamp, createStage, halo, heroSparkles, loadImage, random, smoot
 
 const TEXT = {
   open: ['Votre assistant IA,', 'dans Moodle.'],
-  plug: 'ChatGPT, Claude, Le Chat… branchés sur Moodle.',
+  // Nominative use only (LOGOS.md): the assistants are named in words, never shown by their logos.
+  plug: 'Fonctionne avec ChatGPT, Claude, Mistral Vibe…',
+  plugTall: ['Fonctionne avec', 'ChatGPT, Claude,', 'Mistral Vibe…'],
+  tiles: [['ChatGPT'], ['Claude'], ['Mistral', 'Vibe']],
+  screen: 'Moodle',
   hello: {
     title: ['Demandez', 'avec vos mots.'],
     ask: ['« Crée un QCM à partir', 'de mon chapitre 3. »'],
@@ -28,7 +32,7 @@ const TEXT = {
   end: ['Le plugin libre qui relie votre', 'assistant IA à vos cours Moodle.'],
   figures: (scenarios, tools) => `${scenarios} scénarios · ${tools} outils`,
   badge: 'Plugin Moodle libre · GPL v3',
-  legal: 'Projet indépendant de Moodle Pty Ltd et des éditeurs d’assistants.',
+  legal: ['ChatGPT, Claude, Mistral Vibe et Moodle sont des marques', 'de leurs propriétaires respectifs ; MagicMood en est indépendant.'],
 };
 
 const WHITE = '#fff';
@@ -54,7 +58,6 @@ export async function load() {
     json('/data/hero-stars.json'),
     json('/data/scenarios.json'),
     ...poses.map((n) => stage.load(n, `/kit/v6/mascot/mascot-${n}-transparent-2560x1440.webp`, `/public/brand/magicmood/motion/mask-${n}.png`, SOURCE_FRAME)),
-    ...['chatgpt', 'claude', 'mistral', 'moodle'].map((n) => loadImage(`plug/${n}.svg`)),
   ]);
   await Promise.all(['700 40px Poppins', '600 40px Poppins'].map((f) => document.fonts.load(f)));
   // The sky behind the poses: the empty left side of the home scene, slightly out of focus.
@@ -71,7 +74,6 @@ export async function load() {
     figures: TEXT.figures(data.count, data.tools),
     scenes: { 'hero-desktop': desktop, 'hero-mobile': mobile },
     poses: Object.fromEntries(poses.map((n, i) => [n, rest[i]])),
-    brands: rest.slice(4),
     wide: crop(0, 1010, 1420, 799, 1920, 1080),
     tall: crop(0, 0, 1215, 2160, 1080, 1920),
   };
@@ -207,7 +209,7 @@ function opening(g, w, h, t) {
   else lines(g, TEXT.open, w * 0.06, h * 0.4, w * 0.047, t, 1.35);
 }
 
-/* The picture of the cables, in pixels of its 1536 x 864 preview: where the logos go, and the way of the light. */
+/* The picture of the cables, in pixels of its 1536 x 864 preview: where the names go, and the way of the light. */
 const TILES = [[156, 190], [127, 381], [150, 573]];
 const SCREEN = [1248, 380];
 const PLUG = [990, 424];
@@ -232,13 +234,18 @@ function cables(g, box, t) {
   const k = box[2] / 1536;
   const at = ([x, y]) => [box[0] + x * k, box[1] + y * k];
   g.drawImage(A.plug, ...box);
-  const logo = (image, p, size, u) => {
+  /** A name, in words, centred on its tile or on the screen. */
+  const name = (list, p, size, u) => {
     if (u <= 0) return;
     const [x, y] = at(p);
-    g.drawImage(image, x - (size * k * u) / 2, y - (size * k * u) / 2, size * k * u, size * k * u);
+    const s = size * k * u;
+    g.save();
+    Object.assign(g, { font: `700 ${s}px Poppins`, fillStyle: '#32105F', textAlign: 'center', textBaseline: 'middle' });
+    list.forEach((line, i) => g.fillText(line, x, y + (i - (list.length - 1) / 2) * s * 1.1));
+    g.restore();
   };
   TILES.forEach((p, i) => {
-    logo(A.brands[i], p, 104, pop(0.45 + i * 0.2, 0.95 + i * 0.2, t));
+    name(TEXT.tiles[i], p, 30, pop(0.45 + i * 0.2, 0.95 + i * 0.2, t));
     burst(g, at(p), 150 * k, (t - 0.5 - i * 0.2) / 0.8, 14);
   });
   const light = (points, u) => {
@@ -254,7 +261,7 @@ function cables(g, box, t) {
   const on = smooth(2.05, 2.3, t);
   spark(g, at(PLUG), 190 * k * on * (1 + 0.12 * Math.sin(t * 9)), 0.55 * on, 'gold', 'glow');
   spark(g, at(SCREEN), 420 * k * on, 0.35 * on * (1 - smooth(2.3, 3.2, t)), 'warm', 'glow');
-  logo(A.brands[3], SCREEN, 236, pop(2.05, 2.6, t));
+  name([TEXT.screen], SCREEN, 74, pop(2.05, 2.6, t));
   burst(g, at(PLUG), 190 * k, (t - 2.05) / 1, 24);
   burst(g, at(SCREEN), 330 * k, (t - 2.1) / 1.2, 34);
 }
@@ -277,7 +284,7 @@ function plugging(g, w, h, t) {
     v.fillStyle = edge;
     v.fillRect(0, 0, w, H);
     g.drawImage(view, 0, h * 0.56 - H / 2);
-    lines(g, ['ChatGPT, Claude,', 'Le Chat…', 'branchés sur Moodle.'], w / 2, h * 0.16, w * 0.078, t, 0.3, { align: 'center', colours: [WHITE, WHITE, GOLD] });
+    lines(g, TEXT.plugTall, w / 2, h * 0.16, w * 0.078, t, 0.3, { align: 'center', colours: [GOLD, WHITE, WHITE] });
   } else {
     cables(g, cover(...size, w, h, 1 + 0.035 * smooth(0, 5, t), 0.5, 0.5), t);
     pill(g, TEXT.plug, w / 2, h * 0.885, w * 0.021, rise(0.5, 1, t), { centre: true, fill: 'rgba(33,8,70,.9)', ink: WHITE });
@@ -355,7 +362,8 @@ function ending(g, w, h, t) {
   lines(g, TEXT.end, X, y + lh + s * 1.9, s, t, 0.7, { align, weight: 600, lead: 1.35, colours: [WHITE] });
   lines(g, [A.figures], X, y + lh + s * 5.1, s * 1.1, t, 1.1, { align, colours: [GOLD] });
   pill(g, TEXT.badge, X, y + lh + s * 6.1, s * 0.86, rise(1.4, 1.9, t), { centre: tall });
-  pill(g, TEXT.legal, tall ? w / 2 : w * 0.05, h * 0.94, w * (tall ? 0.022 : 0.0115), rise(1.6, 2.1, t), { centre: tall, fill: 'rgba(33,8,70,.82)', ink: WHITE });
+  // The notice of the trade marks (LOGOS.md), readable to the end.
+  lines(g, TEXT.legal, tall ? w / 2 : w * 0.05, h * (tall ? 0.915 : 0.9), w * (tall ? 0.021 : 0.0135), t, 1.6, { align: tall ? 'center' : 'left', weight: 600, lead: 1.35, colours: [WHITE] });
 }
 
 const SCENES = [
@@ -370,7 +378,7 @@ const SCENES = [
 export const DURATION = 30;
 const WIPE = 0.32;
 
-/** The picture of the cables with its logos, everything plugged in. */
+/** The picture of the cables with the names of the assistants, everything plugged in. */
 export function still(g, w, h) {
   cables(g, [0, 0, w, h], 3.62);
 }

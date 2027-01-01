@@ -262,5 +262,7 @@ export type Dict = {
   footer: { tagline: string; licence: string; contact: string; source: string; noCookies: string; label: string;
     /** The line under the logo: what the product is. */
     product: string;
+    /** The notice of the trade marks named on the site (design/magicmood/motion/LOGOS.md). */
+    trademarks: string;
     project: string };
 };

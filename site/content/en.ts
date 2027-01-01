@@ -990,7 +990,7 @@ const en: Dict = {
           'The `local_mcpcourse` plugin is free software under the **GNU GPL v3 or later**.',
           'The skills of this repository come from the plugin and are distributed under the same **GNU GPL v3 or later**.',
           'The code of this site is under the **MIT** licence; its texts and diagrams under **Creative Commons BY 4.0**.',
-          'Moodle is a registered trademark of Moodle Pty Ltd. This project is independent and is not endorsed or supported by Moodle Pty Ltd. The names of the assistants belong to their publishers.',
+          'The word Moodle and associated Moodle logos are trademarks or registered trademarks of Moodle Pty Ltd or its related affiliates. ChatGPT is a trademark of OpenAI, Claude a trademark of Anthropic, Mistral Vibe a trademark of Mistral AI. These names only identify the software MagicMood works with; none of their logos is shown. This project is independent: it is not a partner of, nor approved, endorsed or certified by, any of these companies.',
         ],
       },
       { id: 'contact', title: 'Contact', text: 'souphianejender@gmail.com' },
@@ -1028,6 +1028,8 @@ const en: Dict = {
     label: 'Footer',
     noCookies: 'No cookies, no analytics.',
     product: 'MagicMood, MCP server for Moodle · plugin local_mcpcourse',
+    trademarks:
+      'ChatGPT, Claude, Mistral Vibe and Moodle are trademarks of their respective owners (OpenAI, Anthropic, Mistral AI, Moodle Pty Ltd); MagicMood is independent of them: not a partner of, nor endorsed or certified by, any of them.',
   },
 };
 

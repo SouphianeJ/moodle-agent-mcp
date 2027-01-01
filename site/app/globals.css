@@ -3472,6 +3472,13 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* The notice of the trade marks: visible on every page, under the licences. */
+.footer-marks {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  max-width: 90ch;
+}
+
 @media (max-width: 1040px) {
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
