@@ -41,6 +41,7 @@ export function Footer({ lang, t, nav }: { lang: Locale; t: Dict['footer']; nav:
         <p className="footer-small">
           {t.licence} · {t.noCookies}
         </p>
+        <p className="footer-marks">{t.trademarks}</p>
       </div>
     </footer>
   );

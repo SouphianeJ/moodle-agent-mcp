@@ -23,7 +23,7 @@ export default async function ApprovalPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'approval', t.title)]} />
       <section className="page-head">
-        <PageHead mascot="securite">
+        <PageHead mascot="securite" lang={lang}>
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
         </PageHead>

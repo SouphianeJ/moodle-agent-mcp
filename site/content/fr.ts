@@ -29,6 +29,7 @@ const fr: Dict = {
     setup: 'Mettre en place',
     otherLang: 'EN',
     otherLangLabel: 'EN, Read this page in English',
+    pauseMotion: 'Mettre en pause les animations',
     theme: 'Changer de thème',
     themeLight: 'Thème clair',
     themeDark: 'Thème sombre',
@@ -997,7 +998,7 @@ const fr: Dict = {
           'Le plugin `local_mcpcourse` est un logiciel libre distribué sous licence **GNU GPL v3 ou ultérieure**.',
           'Les skills de ce dépôt sont tirées du plugin et sont distribuées sous la même licence **GNU GPL v3 ou ultérieure**.',
           'Le code de ce site est sous licence **MIT** ; ses textes et schémas sous licence **Creative Commons BY 4.0**.',
-          'Moodle est une marque déposée de Moodle Pty Ltd. Ce projet est indépendant et n’est ni approuvé ni soutenu par Moodle Pty Ltd. Les noms des assistants cités appartiennent à leurs éditeurs.',
+          'Le mot Moodle et les logos Moodle sont des marques, déposées ou non, de Moodle Pty Ltd ou de ses sociétés affiliées. ChatGPT est une marque d’OpenAI, Claude une marque d’Anthropic, Mistral Vibe une marque de Mistral AI. Ces noms ne servent qu’à désigner les logiciels avec lesquels MagicMood fonctionne ; aucun de leurs logos n’est montré. Ce projet est indépendant : il n’est ni partenaire, ni approuvé, ni recommandé, ni certifié par ces sociétés.',
         ],
       },
       { id: 'contact', title: 'Contact', text: 'souphianejender@gmail.com' },
@@ -1022,7 +1023,7 @@ const fr: Dict = {
         id: 'privacy',
         title: 'Données personnelles',
         text:
-          "Ce site ne dépose aucun cookie, ne contient aucun outil de mesure d'audience et ne charge aucune ressource externe. Le serveur web ne tient aucun journal des pages consultées. Ses messages techniques (certificats, erreurs de connexion), qui peuvent contenir une adresse IP, restent dans le journal système du serveur environ deux semaines, puis sont effacés automatiquement. Le choix du thème clair ou sombre est gardé dans votre navigateur seulement.",
+          "Ce site ne dépose aucun cookie, ne contient aucun outil de mesure d'audience et ne charge aucune ressource externe. Le serveur web ne tient aucun journal des pages consultées. Ses messages techniques (certificats, erreurs de connexion), qui peuvent contenir une adresse IP, restent dans le journal système du serveur environ deux semaines, puis sont effacés automatiquement. Le choix du thème clair ou sombre, et la pause des animations, sont gardés dans votre navigateur seulement.",
       },
     ],
   },
@@ -1035,6 +1036,8 @@ const fr: Dict = {
     label: 'Pied de page',
     noCookies: 'Aucun cookie, aucune mesure d’audience.',
     product: 'MagicMood, serveur MCP pour Moodle · plugin local_mcpcourse',
+    trademarks:
+      'ChatGPT, Claude, Mistral Vibe et Moodle sont des marques de leurs propriétaires respectifs (OpenAI, Anthropic, Mistral AI, Moodle Pty Ltd) ; MagicMood en est indépendant : ni partenaire, ni recommandé, ni certifié par eux.',
   },
 };
 

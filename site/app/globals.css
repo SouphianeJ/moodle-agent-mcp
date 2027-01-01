@@ -3472,6 +3472,13 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* The notice of the trade marks: visible on every page, under the licences. */
+.footer-marks {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  max-width: 90ch;
+}
+
 @media (max-width: 1040px) {
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3712,4 +3719,134 @@ h3 {
 
 .clouds-bottom {
   bottom: -1px;
+}
+
+/* Motion (lib/motion). A moving pose (its halo, then the pose) covers its still image, which comes back when nothing plays. */
+.motion {
+  position: relative;
+  display: block;
+}
+
+.motion img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.motion canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.motion canvas[data-playing],
+.motion canvas[data-playing] + canvas {
+  visibility: visible;
+}
+
+.motion canvas[data-playing] ~ img {
+  visibility: hidden;
+}
+
+/* Home: the sparkles lie exactly over the scene of the background, under the text, and fade with the same veils. */
+.hero-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 86%, transparent 96%), linear-gradient(90deg, rgb(0 0 0 / 0.25) 40%, #000 64%);
+  mask-composite: intersect;
+}
+
+.hero-sparkles canvas {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  visibility: hidden;
+}
+
+.hero-sparkles canvas[data-playing] {
+  visibility: visible;
+}
+
+@media (max-width: 760px) {
+  .hero-sparkles {
+    mask-image: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.2) calc(100% - 118vw),
+      #000 calc(100% - 100vw),
+      #000 90%,
+      transparent 96%
+    );
+  }
+  .hero-sparkles canvas {
+    aspect-ratio: 9 / 16;
+  }
+}
+
+/* The pause of the animations (MotionPause): in a corner of the animation, once it can play, never under reduced motion. */
+.motion-btn {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 50%;
+  background: rgb(33 8 70 / 0.72);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.motion-btn:hover,
+.motion-btn[aria-pressed='true'] {
+  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(33 8 70 / 0.9);
+}
+
+.motion-btn:focus-visible {
+  outline: 3px solid var(--mm-warm);
+  outline-offset: 2px;
+}
+
+.motion-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-motion] .motion-btn {
+  display: inline-flex;
+}
+
+/* The pose fills the middle of its square: the button stands beside it, clear of the title under the square. */
+.motion .motion-btn {
+  top: 45%;
+  right: 6%;
+}
+
+.hero .motion-btn {
+  right: clamp(12px, 3vw, 40px);
+  bottom: 16%;
+}
+
+/* On a phone, the scene lies under the text and the figures: the button goes up, at the height of the eyebrow. */
+@media (max-width: 760px) {
+  .hero .motion-btn {
+    top: 24px;
+    right: 14px;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion] .motion-btn {
+    display: none;
+  }
 }

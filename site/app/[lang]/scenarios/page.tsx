@@ -32,7 +32,7 @@ export default async function ScenariosPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'scenarios', t.title.replace(/\d+/, String(scenarioCount)))]} />
       <section className="page-head">
-        <PageHead mascot="reflechit">
+        <PageHead mascot="reflechit" lang={lang}>
           <h1>{t.title.replace(/\d+/, String(scenarioCount))}</h1>
           <p className="lead">{t.lead}</p>
           <p style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>

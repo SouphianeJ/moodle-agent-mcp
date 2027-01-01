@@ -50,7 +50,7 @@ export default async function SecurityPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'security', t.title)]} />
       <section className="page-head">
-        <PageHead mascot="securite">
+        <PageHead mascot="securite" lang={lang}>
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
         </PageHead>
