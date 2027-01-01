@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MascotMotion } from '@/components/MascotMotion';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
 
@@ -17,8 +18,7 @@ export default async function Missing({ params }: Props) {
     <section className="page-head missing">
       <div className="container">
         {/* The mascot of the kit, as a decoration: the text says everything. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="missing-art" src="/brand/magicmood/mascot-reflechit-3d.avif" alt="" width={640} height={640} />
+        <MascotMotion pose="reflechit" className="missing-art" />
         <p className="eyebrow">{t.kicker}</p>
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>

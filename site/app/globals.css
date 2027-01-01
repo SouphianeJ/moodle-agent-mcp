@@ -3713,3 +3713,69 @@ h3 {
 .clouds-bottom {
   bottom: -1px;
 }
+
+/* Motion (lib/motion). A moving pose covers its still image, which comes back when nothing plays. */
+.motion {
+  position: relative;
+  display: block;
+}
+
+.motion img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.motion canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.motion canvas[data-playing] {
+  visibility: visible;
+}
+
+.motion canvas[data-playing] + img {
+  visibility: hidden;
+}
+
+/* Home: the sparkles lie exactly over the scene of the background, under the text, and fade with the same veils. */
+.hero-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 86%, transparent 96%), linear-gradient(90deg, rgb(0 0 0 / 0.25) 40%, #000 64%);
+  mask-composite: intersect;
+}
+
+.hero-sparkles canvas {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  visibility: hidden;
+}
+
+.hero-sparkles canvas[data-playing] {
+  visibility: visible;
+}
+
+@media (max-width: 760px) {
+  .hero-sparkles {
+    mask-image: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.2) calc(100% - 118vw),
+      #000 calc(100% - 100vw),
+      #000 90%,
+      transparent 96%
+    );
+  }
+  .hero-sparkles canvas {
+    aspect-ratio: 9 / 16;
+  }
+}

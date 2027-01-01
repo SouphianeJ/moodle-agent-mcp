@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Conversation } from '@/components/Conversation';
 import { DemoLink, DemoThumb, DemoVideo } from '@/components/DemoVideo';
+import { HeroSparkles } from '@/components/HeroSparkles';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { Proofs } from '@/components/Proofs';
@@ -43,6 +44,7 @@ export default async function Home({ params }: Props) {
       <section className="hero">
         {/* The scene of the MagicMood kit v2 (the mascot on the open book, in the clouds) is a background of the section
             (globals.css): purely decorative, so it has no alternative text; title, text and buttons stay in the page. */}
+        <HeroSparkles />
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t.eyebrow}</p>
