@@ -150,9 +150,11 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
 
 export type Puppet = { name: PoseName | SceneName; ratio: number; image: WebGLTexture; mask: WebGLTexture; frame: Box };
 
-/** A WebGL canvas that draws the animated illustrations. Throws when the browser has no WebGL. */
-export function createStage() {
-  const canvas = document.createElement('canvas');
+/**
+ * A WebGL canvas that draws the animated illustrations. Throws when the browser has no WebGL. Give it the canvas of the
+ * page to draw there directly: copying a WebGL image into a 2D canvas reads it back from the GPU at every image.
+ */
+export function createStage(canvas = document.createElement('canvas')) {
   const context = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!context) throw new Error('no WebGL');
   const gl = context;
@@ -195,7 +197,7 @@ export function createStage() {
     return { name, ratio: (i.width * frame[2]) / (i.height * frame[3]), image: texture(i, true), mask: texture(m, false), frame };
   }
 
-  /** Draws the part `view` of the illustration (0 to 1) and returns the canvas: copy it before the next call. */
+  /** Draws the part `view` of the illustration (0 to 1) and returns the canvas: show it, or copy it before the next call. */
   function draw(p: Puppet, width: number, height: number, t: number, view: Box = [0, 0, 1, 1], wave?: number) {
     const w = Math.round(width);
     const h = Math.round(height);
@@ -310,8 +312,20 @@ export function wandTip(scene: SceneName, [X, Y, , H]: Box, t: number, still: bo
   return [X + x * H, Y + y * H];
 }
 
-/** The sparkles of the home scene: stars, wand, dust of the book, light along the orbit. `box` is the whole image. */
-export function heroSparkles(g: CanvasRenderingContext2D, scene: SceneName, box: Box, t: number, stars: Star[], { still = false, power = 1 } = {}) {
+/**
+ * The sparkles of the home scene: stars, wand, dust of the book, light along the orbit. `box` is the whole image. `clear`
+ * gives, for a sparkle of a given radius, a factor of its opacity (0 to 1): the site fades the sparkles near its text.
+ */
+export function heroSparkles(
+  g: CanvasRenderingContext2D,
+  scene: SceneName,
+  box: Box,
+  t: number,
+  stars: Star[],
+  { still = false, power = 1, clear }: { still?: boolean; power?: number; clear?: (p: Point, size: number) => number } = {},
+) {
+  const put = (p: Point, size: number, alpha: number, colour?: Colour, shape?: Shape) =>
+    spark(g, p, size, clear ? alpha * clear(p, size) : alpha, colour, shape);
   const [X, Y, width, H] = box;
   const units = UNITS[scene];
   const at = (p: Point): Point => {
@@ -322,23 +336,23 @@ export function heroSparkles(g: CanvasRenderingContext2D, scene: SceneName, box:
   stars.forEach(([x, y, light, gold], i) => {
     const turns = 1 + Math.floor(random(i) * 3);
     const b = Math.max(0, sin(W * turns * t + random(i, 1) * 6.28)) ** 3;
-    spark(g, [X + x * width, Y + y * H], (7 + 24 * light) * s * (0.5 + 0.6 * b), 0.9 * b, gold ? 'gold' : 'white');
+    put([X + x * width, Y + y * H], (7 + 24 * light) * s * (0.5 + 0.6 * b), 0.9 * b, gold ? 'gold' : 'white');
   });
   const [wx, wy] = wandTip(scene, box, t, still);
   const pulse = sin(3 * W * t);
-  spark(g, [wx, wy], (150 + 22 * pulse) * s, 0.3 * power * (1 + 0.4 * pulse), 'gold', 'glow');
+  put([wx, wy], (150 + 22 * pulse) * s, 0.3 * power * (1 + 0.4 * pulse), 'gold', 'glow');
   for (let i = 0; i < 30; i++) {
     const u = fract(t / 3 + random(i, 2));
     const a = random(i, 3) * 6.28;
     const r = (35 + 110 * random(i, 4)) * (1 - (1 - u) ** 2) * s;
     const size = (5 + 11 * random(i, 5)) * s * (1 - u * 0.6);
-    spark(g, [wx + cos(a) * r, wy + sin(a) * r + 70 * u * u * s], size, power * sin(Math.PI * u), i % 3 ? 'gold' : 'warm', i % 2 ? 'star' : 'dot');
+    put([wx + cos(a) * r, wy + sin(a) * r + 70 * u * u * s], size, power * sin(Math.PI * u), i % 3 ? 'gold' : 'warm', i % 2 ? 'star' : 'dot');
   }
   for (let i = 0; i < 26; i++) {
     const u = fract((t / LOOP) * (1 + (i % 2)) + random(i, 6));
     const x = BOOK[0] + (random(i, 7) - 0.5) * 420 + 18 * sin(6.28 * (u + random(i, 8)));
     const p = at([x, BOOK[1] - 60 - 330 * u]);
-    spark(g, p, (3 + 8 * random(i, 9)) * s, power * sin(Math.PI * u) ** 1.5 * 0.85, i % 4 ? 'warm' : 'lilac', i % 3 ? 'dot' : 'star');
+    put(p, (3 + 8 * random(i, 9)) * s, power * sin(Math.PI * u) ** 1.5 * 0.85, i % 4 ? 'warm' : 'lilac', i % 3 ? 'dot' : 'star');
   }
   ORBIT.forEach((points, k) => {
     const front = fract(t / 3 - k * 0.22) * 1.5;
@@ -346,7 +360,7 @@ export function heroSparkles(g: CanvasRenderingContext2D, scene: SceneName, box:
       const u = front - i * 0.016;
       if (u < 0 || u > 1) continue;
       const alpha = power * (i ? 0.8 - i * 0.045 : 1) * Math.min(1, u * 8, (1 - u) * 8);
-      spark(g, at(along(points, u)), (i ? 9 - i * 0.45 : 20) * s, alpha, 'warm', i ? 'dot' : 'star');
+      put(at(along(points, u)), (i ? 9 - i * 0.45 : 20) * s, alpha, 'warm', i ? 'dot' : 'star');
     }
   });
 }

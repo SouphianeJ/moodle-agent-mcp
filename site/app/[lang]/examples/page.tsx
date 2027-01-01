@@ -32,7 +32,7 @@ export default async function ExamplesPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumb(lang, 'examples', t.title)]} />
       <section className="page-head">
-        <PageHead mascot="salue">
+        <PageHead mascot="salue" lang={lang}>
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
         </PageHead>

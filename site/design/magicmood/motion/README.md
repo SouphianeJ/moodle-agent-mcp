@@ -6,9 +6,10 @@ Rien n'est redessiné : un moteur déforme les illustrations existantes (tête, 
 | Fichier | Rôle |
 | --- | --- |
 | `site/lib/motion/engine.ts` | le moteur : articulations, pose à chaque instant, étincelles. Tout est fonction du temps, en boucle de 6 s |
-| `site/lib/motion/play.ts` | la lecture sur le site : 30 images par seconde, arrêt hors de l'écran et si le visiteur demande moins de mouvement |
-| `site/components/MascotMotion.tsx` | une pose vivante, posée sur son image fixe (têtes de page, page d'erreur) |
-| `site/components/HeroSparkles.tsx` | l'accueil : les étincelles seules, le personnage ne bouge pas |
+| `site/lib/motion/play.ts` | la lecture sur le site : 30 images par seconde (24 au plus pour les poses), une seule demande d'image à l'écran par image dessinée, arrêt hors de l'écran, en pause et si le visiteur demande moins de mouvement |
+| `site/lib/motion/pause.ts`, `site/components/MotionPause.tsx` | le bouton pause (WCAG 2.2.2, RGAA 13.8) : dans un coin de l'animation, il arrête et relance toutes celles de la page ; le choix est gardé dans le navigateur (localStorage) |
+| `site/components/MascotMotion.tsx` | une pose vivante, posée sur son image fixe (têtes de page, page d'erreur) ; WebGL dessine dans le canvas de la page, sans recopie dans un canvas 2D (la recopie relisait l'image du GPU à chaque image) |
+| `site/components/HeroSparkles.tsx` | l'accueil : les étincelles seules, le personnage ne bouge pas ; une étincelle s'estompe en approchant des lignes du texte, des boutons et des chiffres, et disparaît avant de les toucher (à toutes les largeurs) |
 | `masks.py` | dessine les masques (`site/public/brand/magicmood/motion/`, `masks/`) et relève les étoiles (`site/data/hero-stars.json`) |
 | `teaser.js` | le teaser de 30 s : les textes dans `TEXT`, le minutage dans `SCENES` |
 | `render.mjs`, `render.html` | le rendu en fichiers |

@@ -58,6 +58,8 @@ export type Dict = {
     setup: string;
     otherLang: string;
     otherLangLabel: string;
+    /** The pause of the animations (components/MotionPause.tsx). */
+    pauseMotion: string;
     theme: string;
     themeLight: string;
     themeDark: string;

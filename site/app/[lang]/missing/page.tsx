@@ -18,7 +18,7 @@ export default async function Missing({ params }: Props) {
     <section className="page-head missing">
       <div className="container">
         {/* The mascot of the kit, as a decoration: the text says everything. */}
-        <MascotMotion pose="reflechit" className="missing-art" />
+        <MascotMotion pose="reflechit" className="missing-art" pause={getDict(lang).nav.pauseMotion} />
         <p className="eyebrow">{t.kicker}</p>
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>

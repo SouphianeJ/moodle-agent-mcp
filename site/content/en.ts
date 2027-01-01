@@ -29,6 +29,7 @@ const en: Dict = {
     setup: 'Set up',
     otherLang: 'FR',
     otherLangLabel: 'FR, Lire cette page en français',
+    pauseMotion: 'Pause the animations',
     theme: 'Switch theme',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
@@ -1014,7 +1015,7 @@ const en: Dict = {
         id: 'privacy',
         title: 'Personal data',
         text:
-          'This site sets no cookie, uses no analytics and loads no external resource. The web server keeps no log of the pages viewed. Its technical messages (certificates, connection errors), which may contain an IP address, stay in the system journal of the server for about two weeks, then are deleted automatically. Your choice of light or dark theme is kept in your browser only.',
+          'This site sets no cookie, uses no analytics and loads no external resource. The web server keeps no log of the pages viewed. Its technical messages (certificates, connection errors), which may contain an IP address, stay in the system journal of the server for about two weeks, then are deleted automatically. Your choice of light or dark theme, and the pause of the animations, are kept in your browser only.',
       },
     ],
   },

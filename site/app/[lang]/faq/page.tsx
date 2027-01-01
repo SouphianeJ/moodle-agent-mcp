@@ -20,7 +20,7 @@ export default async function FaqPage({ params }: Props) {
     <>
       <JsonLd data={[faqPage(lang, t.items), breadcrumb(lang, 'faq', t.title)]} />
       <section className="page-head">
-        <PageHead mascot="loupe">
+        <PageHead mascot="loupe" lang={lang}>
           <h1>{t.title}</h1>
           <p className="lead">{t.lead}</p>
         </PageHead>

@@ -44,7 +44,7 @@ export default async function Home({ params }: Props) {
       <section className="hero">
         {/* The scene of the MagicMood kit v2 (the mascot on the open book, in the clouds) is a background of the section
             (globals.css): purely decorative, so it has no alternative text; title, text and buttons stay in the page. */}
-        <HeroSparkles />
+        <HeroSparkles pause={getDict(lang).nav.pauseMotion} />
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{t.eyebrow}</p>
