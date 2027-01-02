@@ -111,7 +111,7 @@ const en: Dict = {
       },
     ],
     teaser: {
-      title: 'MagicMood at a glance',
+      title: 'MagicMood in the blink of an eye',
       lead: 'An animation without sound: seven common requests and what the assistant does with them in Moodle.',
       demos: 'On a real Moodle: the demo videos',
       play: 'Play the video',

@@ -112,7 +112,7 @@ const fr: Dict = {
       },
     ],
     teaser: {
-      title: 'MagicMood en un coup d’œil',
+      title: 'MagicMood en un clin d’œil',
       lead: "Une animation sans son : sept demandes courantes et ce que l'assistant en fait dans Moodle.",
       demos: "Sur un vrai Moodle : les vidéos de démonstration",
       play: 'Lire la vidéo',
