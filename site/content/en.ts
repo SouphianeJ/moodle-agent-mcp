@@ -111,7 +111,7 @@ const en: Dict = {
       },
     ],
     teaser: {
-      title: 'MagicMood in forty-four seconds',
+      title: 'MagicMood at a glance',
       lead: 'An animation without sound: seven common requests and what the assistant does with them in Moodle.',
       demos: 'On a real Moodle: the demo videos',
       play: 'Play the video',
@@ -260,7 +260,7 @@ const en: Dict = {
     lead:
       'Eight short videos: a request to the assistant, the calls it makes to the MagicMood MCP server, then the result in Moodle. Each one comes from a real session, replayed on a demonstration Moodle.',
     note:
-      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A course in one request”, “A quiz in one request” and “Cross-check, then follow up” date from 26 and 27 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
+      'Courses, people and data are fictitious, on a site made for the occasion. The model, plugin version and token count shown are those of the session. No voice: captions (English and French) explain each step. The Moodle interface is in French. “A quiz in one request” dates from 2 January 2027 (version 2.9.4); “A course in one request” and “Cross-check, then follow up” date from 26 and 27 December 2026 (version 2.9.1). The other five date from 9 and 10 December, before 2.7: they do not show the approval page or pseudonymisation.',
     homeTitle: 'A real session, on video',
     homeLead:
       "A teacher asks, in French, to fill an empty course with a careful layout. The assistant builds four weeks of pages and assignments, a final quiz, then a revision game.",

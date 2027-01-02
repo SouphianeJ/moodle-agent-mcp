@@ -68,56 +68,56 @@
     "en": "A quiz in one request"
    },
    "kind": "real session replayed",
-   "plugin": "2.9.1",
-   "plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
-   "session_plugin_commit": "8afdd7a61ba08d275db7fb1f1ce52e0923bb1d4b",
+   "plugin": "2.9.4",
+   "plugin_commit": "867d414b5a89337025d56bf7e53b5bcd6e8f06f0",
+   "session_plugin_commit": "867d414b5a89337025d56bf7e53b5bcd6e8f06f0",
    "moodle": "5.3+ (Build: 20261021)",
-   "session_date": "2026-12-27T08:07:12Z",
+   "session_date": "2027-01-02T04:53:17Z",
    "model": "claude-sonnet-5-5",
    "duration_s": 93,
    "measures": {
-    "tokens_processed": 312146,
+    "tokens_processed": 298506,
     "tokens_by_turn": [
      {
-      "cache_read": 164222,
+      "cache_read": 187268,
       "cache_write_5m": 0,
-      "cache_write_1h": 37266,
-      "cache_write": 37266,
+      "cache_write_1h": 28923,
+      "cache_write": 28923,
       "input": 18,
-      "output": 8688
+      "output": 8487
      },
      {
-      "cache_read": 82263,
+      "cache_read": 60990,
       "cache_write_5m": 0,
-      "cache_write_1h": 17970,
-      "cache_write": 17970,
-      "input": 14,
-      "output": 1705
+      "cache_write_1h": 11742,
+      "cache_write": 11742,
+      "input": 10,
+      "output": 1068
      }
     ],
-    "tool_calls": 26,
-    "duration_s": 72,
-    "runs_ok": 4,
+    "tool_calls": 22,
+    "duration_s": 65,
+    "runs_ok": 5,
     "runs": 5
    },
    "files": {
-    "mp4": "qcm-une-demande-2.9.1.mp4",
-    "webm": "qcm-une-demande-2.9.1.webm",
-    "poster": "qcm-une-demande-2.9.1.poster.webp",
+    "mp4": "qcm-une-demande-2.9.4.mp4",
+    "webm": "qcm-une-demande-2.9.4.webm",
+    "poster": "qcm-une-demande-2.9.4.poster.webp",
     "captions": {
-     "en": "qcm-une-demande-2.9.1.en.vtt",
-     "fr": "qcm-une-demande-2.9.1.fr.vtt"
+     "en": "qcm-une-demande-2.9.4.en.vtt",
+     "fr": "qcm-une-demande-2.9.4.fr.vtt"
     }
    },
    "bytes": {
-    "mp4": 2358765,
-    "webm": 2552099,
-    "poster": 53844
+    "mp4": 2157712,
+    "webm": 2290448,
+    "poster": 54902
    },
    "sha256": {
-    "mp4": "48d37fae881d141171d39c55bcf7780bbd6db72f436138dbe2b1916598702c9c",
-    "webm": "b6a4cd5497c05f5673f104846b0922dd526ac9b181bbe213d39a8a4b761e237d",
-    "poster": "37edf543ad0fc3000da3090b2ab863a054ddb7b45d765b75aa6794945c5f4d56"
+    "mp4": "b837eb8bb8912bfbe6b23f20ff94f284974970cf2cf84706295f1dde15fed098",
+    "webm": "39dc48e224c8eff41eba5f1d27c2c7a0242366a5e0992eb52052f66419c77313",
+    "poster": "3a9ab5d960836c437f2bebc6d75bb8469e6a05e82d9472d8c2d93cc148323d8d"
    }
   },
   {

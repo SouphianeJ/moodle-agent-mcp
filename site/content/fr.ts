@@ -112,7 +112,7 @@ const fr: Dict = {
       },
     ],
     teaser: {
-      title: 'MagicMood en quarante-quatre secondes',
+      title: 'MagicMood en un coup d’œil',
       lead: "Une animation sans son : sept demandes courantes et ce que l'assistant en fait dans Moodle.",
       demos: "Sur un vrai Moodle : les vidéos de démonstration",
       play: 'Lire la vidéo',
@@ -261,7 +261,7 @@ const fr: Dict = {
     lead:
       "Huit courtes vidéos : une demande à l'assistant, les appels qu'il fait au serveur MCP MagicMood, puis le résultat dans Moodle. Chacune est tirée d'une session réelle, rejouée sur un Moodle de démonstration.",
     note:
-      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un cours en une demande », « Un QCM en une demande » et « Croiser, puis relancer » datent des 26 et 27 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
+      "Les cours, les personnes et les données sont fictifs, sur un site créé pour l'occasion. Le modèle, la version du plugin et le nombre de tokens affichés sont ceux de la session. Pas de voix : les sous-titres (français et anglais) expliquent chaque étape. L'interface de Moodle est en français. « Un QCM en une demande » date du 2 janvier 2027 (version 2.9.4) ; « Un cours en une demande » et « Croiser, puis relancer » datent des 26 et 27 décembre 2026 (version 2.9.1). Les cinq autres datent des 9 et 10 décembre, avant la 2.7 : la page d'approbation et la pseudonymisation n'y figurent pas.",
     homeTitle: 'Une session réelle, en vidéo',
     homeLead:
       "Une enseignante demande, en français, de remplir un cours vide avec une mise en page soignée. L'assistant construit quatre semaines de pages et de devoirs, un quiz de synthèse, puis un jeu de révision.",
