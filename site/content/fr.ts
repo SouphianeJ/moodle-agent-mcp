@@ -111,23 +111,14 @@ const fr: Dict = {
         text: "L'assistant agit avec vos permissions Moodle, jamais plus. Près de la moitié des outils d'écriture (155 sur 329) peuvent être annulés si vous le lui demandez. Avant un changement large, il peut prendre un instantané du cours.",
       },
     ],
-    demo: {
-      title: 'Une demande complète, une demande incomplète',
-      lead: "Voici comment se déroule une conversation type. L'assistant suit le plan du scénario que le plugin lui fournit.",
-      who: 'Enseignante',
-      assistant: 'Assistant',
-      request:
-        'Dans mon cours « Gestion de projet », crée le devoir « Rapport d’étape » en section 3, remise en fichier, pour le 12 mars à 23 h 59.',
-      doneTitle: 'Fait, et vérifié',
-      done: [
-        'Cours et sections lus (`course_get`, `course_sections_list`).',
-        'Devoir « Rapport d’étape » créé en section 3 : remise en fichier, date limite le 12 mars à 23 h 59.',
-        '`activity_list` le confirme ; l’opération peut être annulée.',
-      ],
-      followUp: 'Et relance ceux qui sont en retard.',
-      question: 'Une précision avant d’écrire : tous ceux qui n’auront rien remis à la date limite, ou un seul groupe ?',
-      replay: 'Animer la conversation',
-      illustrative: 'Exemple illustratif, sans données réelles.',
+    teaser: {
+      title: 'MagicMood en quarante-quatre secondes',
+      lead: "Une animation sans son : sept demandes courantes et ce que l'assistant en fait dans Moodle.",
+      demos: "Sur un vrai Moodle : les vidéos de démonstration",
+      play: 'Lire la vidéo',
+      pause: 'Mettre la vidéo en pause',
+      label: 'Vidéo de présentation de MagicMood, sans son ; son texte suit la vidéo',
+      wordsTitle: 'Le texte de la vidéo',
     },
     howTitle: 'Comment ça marche',
     how: [

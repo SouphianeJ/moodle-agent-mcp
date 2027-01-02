@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { Conversation } from '@/components/Conversation';
 import { DemoLink, DemoThumb, DemoVideo } from '@/components/DemoVideo';
 import { HeroSparkles } from '@/components/HeroSparkles';
 import { Arrow, Check, FamilyIcon, Shield } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { Proofs } from '@/components/Proofs';
 import { Rich } from '@/components/Rich';
+import { Teaser } from '@/components/Teaser';
+import { teaser, teaserScenes } from '@/content/teaser';
 import { getDict } from '@/lib/dict';
 import { asLocale, href } from '@/lib/i18n';
 import { software, website } from '@/lib/jsonld';
@@ -36,6 +37,7 @@ function HeroTitle({ title, accent }: { title: string; accent: string }) {
 export default async function Home({ params }: Props) {
   const lang = asLocale((await params).lang);
   const t = getDict(lang).home;
+  const words = teaser[lang];
   const families = scenarioFamilies(lang);
   const d = getDict(lang).demos;
   return (
@@ -141,15 +143,32 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      <section className="section chat-section" aria-labelledby="chat">
-        <div className="container chat-grid">
+      <section className="section" aria-labelledby="teaser">
+        <div className="container">
           <div className="section-head">
-            <h2 id="chat">{t.demo.title}</h2>
-            <p className="lead">{t.demo.lead}</p>
+            <h2 id="teaser">{t.teaser.title}</h2>
+            <p className="lead">
+              {t.teaser.lead} <Link href={href(lang, 'demos')}>{t.teaser.demos}</Link>
+            </p>
           </div>
-          <div className="hero-chat">
-            <Conversation t={t.demo} />
-          </div>
+          <Teaser lang={lang} play={t.teaser.play} pause={t.teaser.pause} words={t.teaser.label} />
+          {/* The words of the teaser, for screen readers and search engines: the same file draws them in the video. */}
+          <details className="teaser-words">
+            <summary>{t.teaser.wordsTitle}</summary>
+            <ol>
+              <li>{words.open.join(' ')}</li>
+              <li>{words.plug}</li>
+              {teaserScenes.map((key) => (
+                <li key={key}>
+                  <strong>{words[key].title.join(' ')}</strong> {words[key].ask.join(' ')} {words[key].does.join(lang === 'fr' ? ' ; ' : '; ')}.
+                </li>
+              ))}
+              <li>
+                {words.end.join(' ')} {words.figures(scenarioCount, toolCount)}. {words.badge}.
+              </li>
+              <li>{words.legal.join(' ')}</li>
+            </ol>
+          </details>
         </div>
       </section>
 

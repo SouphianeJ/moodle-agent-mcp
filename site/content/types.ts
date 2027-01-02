@@ -81,19 +81,7 @@ export type Dict = {
     benefitsTitle: string;
     benefits: Step[];
     titleAccent: string;
-    demo: {
-      title: string;
-      lead: string;
-      who: string;
-      assistant: string;
-      request: string;
-      doneTitle: string;
-      done: string[];
-      followUp: string;
-      question: string;
-      replay: string;
-      illustrative: string;
-    };
+    teaser: { title: string; lead: string; demos: string; play: string; pause: string; label: string; wordsTitle: string };
     howTitle: string;
     how: Step[];
     scenariosTitle: string;
