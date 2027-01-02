@@ -14,7 +14,8 @@
   const canvas = document.getElementById('c');
   const g = canvas.getContext('2d');
   await teaser.load();
-  window.frame = (job, w, h, t) => {
+  window.frame = (job, w, h, t, lang = 'fr') => {
+    teaser.setLang(lang);
     if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
     g.globalAlpha = 1;
     if (job === 'teaser') teaser.draw(g, w, h, t);
@@ -27,6 +28,7 @@
   window.ready = true;
   if (!location.search.includes('render')) {
     const tall = location.search.includes('tall');
+    teaser.setLang(location.search.includes('en') ? 'en' : 'fr');
     Object.assign(canvas, tall ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 });
     const tick = (now) => {
       teaser.draw(g, canvas.width, canvas.height, (now / 1000) % teaser.DURATION);

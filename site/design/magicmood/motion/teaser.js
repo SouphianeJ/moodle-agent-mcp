@@ -1,39 +1,15 @@
-// The teaser of MagicMood: 30 seconds, drawn on a 2D canvas of any size, as a pure function of the time in seconds.
-// The words are in TEXT, the timing in SCENES. render.mjs turns it into files.
+// The teaser of MagicMood: 43.6 seconds, in French or English, drawn on a 2D canvas of any size, as a pure function of the
+// time in seconds.
+// The words are in site/content/teaser.ts, the timing in SCENES. render.mjs turns it into files.
 import { burst, clamp, createStage, halo, heroSparkles, loadImage, random, smooth, spark, wandTip, SOURCE_FRAME } from '/engine.js';
+// The words, in French and English: site/content/teaser.ts, also read by the home page.
+import { teaser as TEXTS } from '/text.js';
 
-const TEXT = {
-  open: ['Votre assistant IA,', 'dans Moodle.'],
-  // Nominative use only (LOGOS.md): the assistants are named in words, never shown by their logos.
-  plug: 'Fonctionne avec ChatGPT, Claude, Mistral Vibe…',
-  plugTall: ['Fonctionne avec', 'ChatGPT, Claude,', 'Mistral Vibe…'],
-  tiles: [['ChatGPT'], ['Claude'], ['Mistral', 'Vibe']],
-  screen: 'Moodle',
-  hello: {
-    title: ['Demandez', 'avec vos mots.'],
-    ask: ['« Crée un QCM à partir', 'de mon chapitre 3. »'],
-    does: ['Questions tirées de vos supports', 'Un retour pour chaque réponse', 'Rangé dans votre banque de questions'],
-  },
-  thinking: {
-    title: ['Révisez', 'en jouant.'],
-    ask: ['« Fais-en un escape game', 'de révision. »'],
-    does: ['Escape game, histoire, quiz chronométré', 'Jouable sur mobile', 'Noté si vous le voulez'],
-  },
-  magnifier: {
-    title: ['Repérez', 'ce qui coince.'],
-    ask: ['« Qu’est-ce que la classe', 'n’a pas compris ? »'],
-    does: ['Les questions ratées', 'Les notions à reprendre', 'Les travaux manquants'],
-  },
-  security: {
-    title: ['Gardez', 'la main.'],
-    ask: ['« Prépare les relances,', 'je valide avant l’envoi. »'],
-    does: ['Vos droits Moodle, jamais plus', 'Les messages attendent votre accord', 'Cours fermés à l’IA par défaut'],
-  },
-  end: ['Le plugin libre qui relie votre', 'assistant IA à vos cours Moodle.'],
-  figures: (scenarios, tools) => `${scenarios} scénarios · ${tools} outils`,
-  badge: 'Plugin Moodle libre · GPL v3',
-  legal: ['ChatGPT, Claude, Mistral Vibe et Moodle sont des marques', 'de leurs propriétaires respectifs ; MagicMood en est indépendant.'],
-};
+let TEXT = TEXTS.fr;
+/** The language of the words: fr or en. */
+export function setLang(lang) {
+  TEXT = TEXTS[lang] ?? TEXTS.fr;
+}
 
 const WHITE = '#fff';
 const GOLD = '#FFC043';
@@ -71,7 +47,7 @@ export async function load() {
   };
   A = {
     stage, stars, plug, logo,
-    figures: TEXT.figures(data.count, data.tools),
+    data,
     scenes: { 'hero-desktop': desktop, 'hero-mobile': mobile },
     poses: Object.fromEntries(poses.map((n, i) => [n, rest[i]])),
     wide: crop(0, 1010, 1420, 799, 1920, 1080),
@@ -127,7 +103,9 @@ function bubble(g, list, x, y, size, t, at) {
 }
 
 /** What the assistant does: dark labels with a gold star, one by one. */
-function labels(g, list, x, y, size, t, at) {
+function labels(g, list, x, y, size, t, at, room = Infinity) {
+  // The longest label fits in the room it has: the size shrinks, never the words.
+  size = Math.min(size, size * room / (widest(g, list, `600 ${size}px Poppins`) + size * 3.4));
   const font = `600 ${size}px Poppins`;
   list.forEach((label, i) => {
     const start = at + i * 0.32;
@@ -205,8 +183,9 @@ function opening(g, w, h, t) {
   spark(g, tip, s * 0.36 * flash, flash);
   burst(g, tip, s * 0.6, (t - 0.75) / 1.3, 34);
   veil(g, w, h, tall, 0.75 * light);
-  if (tall) lines(g, TEXT.open, w / 2, h * 0.17, w * 0.088, t, 1.35, { align: 'center' });
-  else lines(g, TEXT.open, w * 0.06, h * 0.4, w * 0.047, t, 1.35);
+  const colours = [WHITE, WHITE, GOLD];
+  if (tall) lines(g, TEXT.open, w / 2, h * 0.15, w * 0.088, t, 1.35, { align: 'center', colours });
+  else lines(g, TEXT.open, w * 0.06, h * 0.33, w * 0.047, t, 1.35, { colours });
 }
 
 /* The picture of the cables, in pixels of its 1536 x 864 preview: where the names go, and the way of the light. */
@@ -292,9 +271,9 @@ function plugging(g, w, h, t) {
 }
 
 /** A pose of the mascot on the clouds, a request, and what the assistant does with it. */
-function act(name) {
-  const { title, ask, does } = TEXT[name];
+function act(key, name) {
   return (g, w, h, t) => {
+    const { title, ask, does } = TEXT[key];
     const tall = h > w;
     const sky = tall ? A.tall : A.wide;
     g.drawImage(sky, ...cover(sky.width, sky.height, w, h, 1.1, 0.5 + 0.03 * t, 0.9 - 0.05 * t));
@@ -331,11 +310,13 @@ function act(name) {
       const left = w * 0.075;
       lines(g, title, left, h * 0.095, w * 0.088, t, 0.15);
       bubble(g, ask, left, h * 0.18, s, t, 0.45);
-      labels(g, does, left, h * 0.285, s * 0.86, t, 1.6);
+      // Under the bubble, however many lines it has.
+      const below = h * 0.18 + ask.length * s * 1.35 + s * 1.9;
+      labels(g, does, left, Math.max(h * 0.285, below), s * 0.86, t, 1.6, w - left * 2);
     } else {
       lines(g, title, w * 0.06, h * 0.2, w * 0.047, t, 0.15);
       bubble(g, ask, w * 0.06, h * 0.37, w * 0.022, t, 0.45);
-      labels(g, does, w * 0.06, h * 0.61, w * 0.0185, t, 1.6);
+      labels(g, does, w * 0.06, h * 0.61, w * 0.0185, t, 1.6, w * 0.5);
     }
   };
 }
@@ -360,22 +341,26 @@ function ending(g, w, h, t) {
   const X = tall ? w / 2 : w * 0.062;
   const align = tall ? 'center' : 'left';
   lines(g, TEXT.end, X, y + lh + s * 1.9, s, t, 0.7, { align, weight: 600, lead: 1.35, colours: [WHITE] });
-  lines(g, [A.figures], X, y + lh + s * 5.1, s * 1.1, t, 1.1, { align, colours: [GOLD] });
+  lines(g, [TEXT.figures(A.data.count, A.data.tools)], X, y + lh + s * 5.1, s * 1.1, t, 1.1, { align, colours: [GOLD] });
   pill(g, TEXT.badge, X, y + lh + s * 6.1, s * 0.86, rise(1.4, 1.9, t), { centre: tall });
   // The notice of the trade marks (LOGOS.md), readable to the end.
   lines(g, TEXT.legal, tall ? w / 2 : w * 0.05, h * (tall ? 0.915 : 0.9), w * (tall ? 0.021 : 0.0135), t, 1.6, { align: tall ? 'center' : 'left', weight: 600, lead: 1.35, colours: [WHITE] });
 }
 
+// Nine scenes: the opening (the wand, then the cables), seven requests, the end. Four poses only: each comes back once.
 const SCENES = [
   [0, opening],
   [3.4, plugging],
-  [8.1, act('hello')],
-  [12.4, act('thinking')],
-  [16.7, act('magnifier')],
-  [21, act('security')],
-  [25.3, ending],
+  [8.1, act('course', 'thinking')],
+  [12.5, act('quiz', 'hello')],
+  [16.9, act('game', 'thinking')],
+  [21.3, act('spot', 'magnifier')],
+  [25.7, act('exam', 'security')],
+  [30.1, act('admin', 'hello')],
+  [34.5, act('keep', 'security')],
+  [38.9, ending],
 ];
-export const DURATION = 30;
+export const DURATION = 43.6;
 const WIPE = 0.32;
 
 /** The picture of the cables with the names of the assistants, everything plugged in. */
