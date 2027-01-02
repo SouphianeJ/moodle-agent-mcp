@@ -1021,7 +1021,7 @@ const en: Dict = {
     noCookies: 'No cookies, no analytics.',
     product: 'MagicMood, MCP server for Moodle · plugin local_mcpcourse',
     trademarks:
-      'ChatGPT, Claude, Mistral Vibe and Moodle are trademarks of their respective owners (OpenAI, Anthropic, Mistral AI, Moodle Pty Ltd); MagicMood is independent of them: not a partner of, nor endorsed or certified by, any of them.',
+      'ChatGPT, Claude, Le Chat and Moodle are trademarks of their respective owners (OpenAI, Anthropic, Mistral AI, Moodle Pty Ltd); MagicMood is independent of them: not a partner of, nor endorsed or certified by, any of them.',
   },
 };
 

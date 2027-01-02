@@ -31,9 +31,9 @@ export const teaser: Record<'fr' | 'en', TeaserText> = {
   fr: {
     open: ['Votre assistant IA,', 'branché sur', 'votre Moodle.'],
     // Nominative use only (LOGOS.md): the assistants are named in words, never shown by their logos.
-    plug: 'Fonctionne avec ChatGPT, Claude, Mistral Vibe…',
-    plugTall: ['Fonctionne avec', 'ChatGPT, Claude,', 'Mistral Vibe…'],
-    tiles: [['ChatGPT'], ['Claude'], ['Mistral', 'Vibe']],
+    plug: 'Fonctionne avec ChatGPT, Claude, Le Chat…',
+    plugTall: ['Fonctionne avec', 'ChatGPT, Claude,', 'Le Chat…'],
+    tiles: [['ChatGPT'], ['Claude'], ['Le Chat']],
     screen: 'Moodle',
     // sequence_design, course_full_build (journal and undo), activity_create, activity_dates_update.
     course: {
@@ -81,13 +81,13 @@ export const teaser: Record<'fr' | 'en', TeaserText> = {
     end: ['Le plugin libre qui branche', 'votre IA sur Moodle.'],
     figures: (scenarios, tools) => `${scenarios} scénarios · ${tools} outils`,
     badge: 'Plugin Moodle libre · GPL v3',
-    legal: ['ChatGPT, Claude, Mistral Vibe et Moodle sont des marques', 'de leurs propriétaires respectifs ; MagicMood en est indépendant.'],
+    legal: ['ChatGPT, Claude, Le Chat et Moodle sont des marques', 'de leurs propriétaires respectifs ; MagicMood en est indépendant.'],
   },
   en: {
     open: ['Your AI assistant,', 'plugged into', 'your Moodle.'],
-    plug: 'Works with ChatGPT, Claude, Mistral Vibe…',
-    plugTall: ['Works with', 'ChatGPT, Claude,', 'Mistral Vibe…'],
-    tiles: [['ChatGPT'], ['Claude'], ['Mistral', 'Vibe']],
+    plug: 'Works with ChatGPT, Claude, Le Chat…',
+    plugTall: ['Works with', 'ChatGPT, Claude,', 'Le Chat…'],
+    tiles: [['ChatGPT'], ['Claude'], ['Le Chat']],
     screen: 'Moodle',
     course: {
       title: ['A course', 'in one request.'],
@@ -127,6 +127,6 @@ export const teaser: Record<'fr' | 'en', TeaserText> = {
     end: ['The free plugin that plugs', 'your AI into Moodle.'],
     figures: (scenarios, tools) => `${scenarios} scenarios · ${tools} tools`,
     badge: 'Free Moodle plugin · GPL v3',
-    legal: ['ChatGPT, Claude, Mistral Vibe and Moodle are trademarks', 'of their respective owners; MagicMood is independent of them.'],
+    legal: ['ChatGPT, Claude, Le Chat and Moodle are trademarks', 'of their respective owners; MagicMood is independent of them.'],
   },
 };
