@@ -16,19 +16,19 @@ export type PageKey = (typeof pages)[number];
 
 /** The day the main text of each page last changed, for the sitemap: change it with the text, never at every deployment. */
 export const updated: Record<PageKey, string> = {
-  '': '2026-12-26',
+  '': '2027-01-02',
   about: '2026-12-26',
   examples: '2026-12-25',
   demos: '2026-12-25',
   scenarios: '2026-12-26',
   security: '2026-12-26',
   approval: '2026-12-26',
-  privacy: '2026-12-26',
+  privacy: '2027-01-02',
   install: '2026-12-26',
   skills: '2026-12-26',
   'model-tests': '2026-12-25',
   study: '2026-12-26',
-  faq: '2026-12-26',
+  faq: '2027-01-02',
   plugins: '2026-12-25',
   legal: '2026-12-25',
 };
