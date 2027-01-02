@@ -39,6 +39,7 @@ Minimal call of each write (placeholder ids 42, 1234: replace the ids and the va
 ```text
 gradebook_category_create {"courseid":42,"fullname":"Homework"}
 gradebook_manual_item_create {"courseid":42,"itemname":"Oral exam","grademax":20}
+gradebook_item_update {"courseid":42,"itemid":10,"grademax":20,"rescale_existing_grades":true}
 gradebook_item_move {"categoryid":3,"cmid":1234}
 gradebook_item_visibility_set {"hidden":true,"cmid":1234}
 gradebook_category_move {"courseid":42,"categoryid":3,"parentcategoryid":10}

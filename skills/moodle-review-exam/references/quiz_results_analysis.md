@@ -8,14 +8,15 @@
 
 Inputs to collect (a required input blocks until the teacher gives it):
 
-- `courseid` (int, required) -> `courseid`
-- `quiz` (int, required) -> `cmid`
+- `courseid` (int, required) -> `courseid`: not asked of the person: course_find from the class or subject named; the test named alone: the course of course_enrolled_list whose activity_list holds it
+- `quiz` (int, required) -> `cmid`: not asked of the person: activity_list {courseid, module: quiz}, the quiz that the name matches
 - `whichattempts` (string, optional) -> `whichattempts`: first, highest, last or all attempts (default: the grading method of the quiz)
 - `attempt` (int, optional) -> `attemptid`: attempt id (quiz_attempts_list), for the review of one student
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
 - read-only
+- the person names the test, the class or the subject, not an id: never ask the person which course or which quiz; find the course with course_find {query: a word of the class or subject}, then the quiz with activity_list {courseid, module: quiz}; the test named alone: course_find searches no activity, so read activity_list {courseid, module: quiz} in each course of the person; ask only when none or several courses or quizzes fit
 - quiz_results_insight_get first: one call gives the summary, the figures and flags of every question and the answers of the questions concerned; quiz_statistics_get and quiz_response_analysis_get only to go further on a question, one student last
 - who chose a wrong answer: quiz_response_students_list {cmid, slot, answerid}, one call per question, never the attempts one by one
 - to read the flags and write the review for the teacher, use the agent skill moodle-review-exam when it is installed: a flag is a signal to check, never a conclusion
@@ -23,7 +24,7 @@ Defaults (a "!" entry is locked: change it only on an explicit request, after co
 
 Steps:
 
-1. Read first (pre): `course_get`, `activity_list`, `quiz_attempts_list`
+1. Read first (pre): `course_find`, `course_get`, `activity_list`, `quiz_attempts_list`
 2. Write (run): `quiz_results_insight_get`, `quiz_statistics_get`, `quiz_response_analysis_get`
 3. When needed (opt): `quiz_question_list?drawn`, `quiz_attempt_review_get?student`, `question_get?review`
 4. Prove the result (check): `quiz_statistics_get`, `quiz_response_students_list?who_chose`
@@ -33,6 +34,7 @@ Guards, before any write:
 
 - personal data: report findings to the teacher only; students by number, by name when the teacher asks who; never contact them from here
 - never add on your own who failed several questions or is in several lists (no name, no count): the list of one wrong answer misses the students who failed otherwise; only when the teacher asks, compute it from every wrong answer of each question (py_run when the site offers it), never by eye
+- when the person limits the answer ("nothing more"), add nothing after what they asked; never write a number that no tool gave
 - read-only: no writes without an explicit request
 - questions are paged (page, perpage): a first page of 20 to 50, the next ones (has_more) only to analyse every question; the review of one attempt (compact) comes last
 - the first reading of the statistics makes Moodle write its statistics cache, as opening the page does

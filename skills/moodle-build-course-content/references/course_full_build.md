@@ -17,6 +17,7 @@ Inputs to collect (a required input blocks until the teacher gives it):
 
 Defaults (a "!" entry is locked: change it only on an explicit request, after confirmation):
 
+- a teaching sequence or unit over weeks or sections of a course, with varied activities: open the plan of the scenario sequence_design instead of this skeleton
 - 4 sections
 - one intro label per section
 - one resource per section
